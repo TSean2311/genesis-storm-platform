@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genesis Stealth Vault - Private NFT Collections</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .stealth-vault {
+            background: linear-gradient(45deg, #0a0a0a, #1a1a2e);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .vault-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .stealth-nft-card {
+            background: rgba(0,0,0,0.8);
+            border: 2px solid #333;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        .stealth-nft-card:hover {
+            border-color: #ffd700;
+            box-shadow: 0 0 20px rgba(255,215,0,0.3);
+        }
+        .stealth-value {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .private-access {
+            color: #00ff88;
+            font-style: italic;
+        }
+        .secret-trait {
+            color: #ff6b6b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body data-bs-theme="dark" class="stealth-vault">
+    <div class="container">
+        <div class="vault-header">
+            <h1><i class="fas fa-lock text-warning"></i> Genesis Stealth Vault</h1>
+            <p class="text-muted">Private NFT Collections - Genesis Storm Exclusive</p>
+            <p class="text-success">🔒 Hidden from Public View</p>
+        </div>
+        
+        <div class="row">
+            {% if stealth_data %}
+                {% for nft_id, nft in stealth_data.stealth_collection.stealth_nfts.items() %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="stealth-nft-card">
+                        <h5>{{ nft.symbol }} {{ nft.name }}</h5>
+                        <p class="text-muted">{{ nft.theme }}</p>
+                        <p><strong>Colors:</strong> {{ nft.colors }}</p>
+                        <p class="stealth-value">Value: {{ nft.stealth_value }}</p>
+                        <p class="private-access">{{ nft.private_utility }}</p>
+                        <p class="secret-trait">🎵 {{ nft.hidden_audio }}</p>
+                        <button class="btn btn-outline-warning btn-sm" onclick="mintStealthNFT({{ nft_id }})">
+                            <i class="fas fa-hammer"></i> Private Mint
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+        
+        <div class="text-center mt-4">
+            <h3 class="stealth-value">Total Stealth Value: $155,500</h3>
+            <p class="text-muted">Tribute to David Bridges & Little Professor Bookstore</p>
+        </div>
+    </div>
+    
+    <script>
+        function mintStealthNFT(nftId) {
+            fetch('/genesis-private/mint-nft', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({nft_id: nftId})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'STEALTH_MINTED') {
+                    alert(`✅ ${data.nft_name} minted privately!\nValue: ${data.stealth_value}\nAccess: ${data.access_granted}`);
+                } else {
+                    alert('Minting failed: ' + data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Minting error occurred');
+            });
+        }
+    </script>
+</body>
+</html>

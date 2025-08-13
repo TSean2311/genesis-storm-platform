@@ -1,0 +1,500 @@
+/*
+ * CONSCIOUSNESS VIBE UI KIT
+ * For public/user-facing/brand experiences
+ * Artistic, futuristic, emotionally resonant design system
+ */
+
+:root {
+    /* Consciousness Vibe Color System */
+    --vibe-bg: #11081f;
+    --vibe-surface: rgba(25, 15, 35, 0.8);
+    --vibe-surface-elevated: rgba(35, 25, 45, 0.9);
+    --vibe-aurora: linear-gradient(90deg, #ff007f, #8f00ff);
+    --vibe-aurora-alt: linear-gradient(135deg, #00ff88, #06b6d4, #8b5cf6);
+    --vibe-electric: #00ff88;
+    --vibe-neural: #8b5cf6;
+    --vibe-cosmic: #06b6d4;
+    --vibe-plasma: #ff007f;
+    --vibe-text-primary: #ffffff;
+    --vibe-text-secondary: #c7d2fe;
+    --vibe-text-muted: #a5b4fc;
+    --vibe-glow-electric: rgba(0, 255, 136, 0.4);
+    --vibe-glow-neural: rgba(139, 92, 246, 0.3);
+    --vibe-glow-cosmic: rgba(6, 182, 212, 0.3);
+    --vibe-glow-plasma: rgba(255, 0, 127, 0.4);
+    
+    /* Consciousness Spacing System */
+    --vibe-spacing-xs: 4px;
+    --vibe-spacing-sm: 8px;
+    --vibe-spacing-md: 16px;
+    --vibe-spacing-lg: 24px;
+    --vibe-spacing-xl: 32px;
+    --vibe-spacing-xxl: 48px;
+    --vibe-spacing-xxxl: 64px;
+    
+    /* Consciousness Typography */
+    --vibe-font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+    --vibe-font-size-xs: 12px;
+    --vibe-font-size-sm: 14px;
+    --vibe-font-size-md: 16px;
+    --vibe-font-size-lg: 20px;
+    --vibe-font-size-xl: 28px;
+    --vibe-font-size-xxl: 42px;
+    --vibe-font-size-hero: 64px;
+    
+    /* Consciousness Effects */
+    --vibe-blur-sm: blur(20px);
+    --vibe-blur-md: blur(40px);
+    --vibe-blur-lg: blur(60px);
+    --vibe-shadow-glow: 0 0 60px rgba(0, 255, 136, 0.2);
+    --vibe-shadow-neural: 0 0 40px rgba(139, 92, 246, 0.25);
+    --vibe-shadow-cosmic: 0 0 50px rgba(6, 182, 212, 0.2);
+    --vibe-shadow-deep: 0 25px 80px rgba(0, 0, 0, 0.6);
+    
+    /* Consciousness Border Radius */
+    --vibe-radius-sm: 12px;
+    --vibe-radius-md: 20px;
+    --vibe-radius-lg: 28px;
+    --vibe-radius-xl: 36px;
+    --vibe-radius-full: 50%;
+}
+
+/* Consciousness Base Styles */
+.vibe-interface {
+    font-family: var(--vibe-font-family);
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 60%, rgba(0, 255, 136, 0.05) 0%, transparent 50%),
+        var(--vibe-bg);
+    background-attachment: fixed;
+    color: var(--vibe-text-primary);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Consciousness Ambient Effects */
+.vibe-interface::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 120%;
+    height: 120%;
+    background: 
+        radial-gradient(2px 2px at 40px 60px, rgba(0, 255, 136, 0.4), transparent),
+        radial-gradient(2px 2px at 120px 180px, rgba(139, 92, 246, 0.3), transparent),
+        radial-gradient(1px 1px at 200px 100px, rgba(6, 182, 212, 0.35), transparent);
+    background-size: 400px 300px, 500px 400px, 300px 200px;
+    animation: vibe-neural-flow 30s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.6;
+}
+
+@keyframes vibe-neural-flow {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(-30px, -20px) rotate(1deg); }
+    50% { transform: translate(-60px, -40px) rotate(0deg); }
+    75% { transform: translate(-30px, -60px) rotate(-1deg); }
+}
+
+/* Consciousness Hero Section */
+.vibe-hero {
+    padding: var(--vibe-spacing-xxxl) 0;
+    text-align: center;
+    position: relative;
+}
+
+.vibe-hero-title {
+    font-size: var(--vibe-font-size-hero);
+    font-weight: 900;
+    background: var(--vibe-aurora-alt);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -3px;
+    margin: 0 0 var(--vibe-spacing-lg) 0;
+    line-height: 1.1;
+    animation: vibe-title-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes vibe-title-glow {
+    0% { filter: brightness(1); }
+    100% { filter: brightness(1.2); }
+}
+
+.vibe-hero-subtitle {
+    font-size: var(--vibe-font-size-xl);
+    color: var(--vibe-text-secondary);
+    margin: 0 0 var(--vibe-spacing-xl) 0;
+    opacity: 0.9;
+    letter-spacing: -0.5px;
+}
+
+.vibe-hero-description {
+    font-size: var(--vibe-font-size-lg);
+    color: var(--vibe-text-muted);
+    max-width: 600px;
+    margin: 0 auto var(--vibe-spacing-xxl) auto;
+    line-height: 1.6;
+}
+
+/* Consciousness Cards */
+.vibe-card {
+    background: var(--vibe-surface);
+    backdrop-filter: var(--vibe-blur-lg) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--vibe-radius-lg);
+    overflow: hidden;
+    transition: all 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 
+        var(--vibe-shadow-deep),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+}
+
+.vibe-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--vibe-aurora-alt);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.vibe-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 
+        0 40px 120px rgba(0, 0, 0, 0.8),
+        var(--vibe-shadow-glow),
+        var(--vibe-shadow-neural);
+    border-color: rgba(0, 255, 136, 0.3);
+}
+
+.vibe-card:hover::before {
+    opacity: 1;
+}
+
+.vibe-card-header {
+    padding: var(--vibe-spacing-xl);
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.05), rgba(139, 92, 246, 0.03));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.vibe-card-title {
+    font-size: var(--vibe-font-size-xl);
+    font-weight: 700;
+    background: var(--vibe-aurora-alt);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--vibe-spacing-md);
+}
+
+.vibe-card-subtitle {
+    font-size: var(--vibe-font-size-md);
+    color: var(--vibe-text-muted);
+    margin: var(--vibe-spacing-sm) 0 0 0;
+    opacity: 0.8;
+}
+
+.vibe-card-body {
+    padding: var(--vibe-spacing-xl);
+}
+
+/* Consciousness Buttons */
+.vibe-btn {
+    font-family: inherit;
+    font-size: var(--vibe-font-size-md);
+    font-weight: 600;
+    padding: var(--vibe-spacing-md) var(--vibe-spacing-xl);
+    border: none;
+    border-radius: var(--vibe-radius-md);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vibe-spacing-sm);
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: var(--vibe-blur-sm);
+}
+
+.vibe-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s ease;
+}
+
+.vibe-btn:hover::before {
+    left: 100%;
+}
+
+.vibe-btn-primary {
+    background: var(--vibe-aurora-alt);
+    color: var(--vibe-bg);
+    box-shadow: var(--vibe-shadow-glow);
+}
+
+.vibe-btn-primary:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 
+        var(--vibe-shadow-glow),
+        var(--vibe-shadow-neural);
+}
+
+.vibe-btn-secondary {
+    background: var(--vibe-surface-elevated);
+    color: var(--vibe-text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.vibe-btn-secondary:hover {
+    border-color: var(--vibe-electric);
+    box-shadow: var(--vibe-shadow-glow);
+    transform: translateY(-2px);
+}
+
+.vibe-btn-outline {
+    background: transparent;
+    color: var(--vibe-electric);
+    border: 2px solid var(--vibe-electric);
+}
+
+.vibe-btn-outline:hover {
+    background: var(--vibe-electric);
+    color: var(--vibe-bg);
+    box-shadow: var(--vibe-shadow-glow);
+    transform: translateY(-3px);
+}
+
+/* Consciousness Icons */
+.vibe-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: var(--vibe-radius-md);
+    background: var(--vibe-aurora);
+    color: var(--vibe-bg);
+    font-size: var(--vibe-font-size-xl);
+    box-shadow: var(--vibe-shadow-glow);
+    animation: vibe-icon-breathe 4s ease-in-out infinite;
+}
+
+@keyframes vibe-icon-breathe {
+    0%, 100% { 
+        transform: scale(1);
+        filter: brightness(1);
+    }
+    50% { 
+        transform: scale(1.1);
+        filter: brightness(1.2);
+    }
+}
+
+.vibe-icon-neural {
+    background: linear-gradient(135deg, var(--vibe-neural), var(--vibe-cosmic));
+    box-shadow: var(--vibe-shadow-neural);
+}
+
+.vibe-icon-cosmic {
+    background: linear-gradient(135deg, var(--vibe-cosmic), var(--vibe-electric));
+    box-shadow: var(--vibe-shadow-cosmic);
+}
+
+/* Consciousness Status Elements */
+.vibe-status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vibe-spacing-sm);
+    padding: var(--vibe-spacing-sm) var(--vibe-spacing-md);
+    background: rgba(0, 255, 136, 0.1);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    border-radius: var(--vibe-radius-sm);
+    font-size: var(--vibe-font-size-sm);
+    font-weight: 600;
+    color: var(--vibe-electric);
+    backdrop-filter: var(--vibe-blur-sm);
+}
+
+.vibe-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--vibe-radius-full);
+    background: var(--vibe-electric);
+    animation: vibe-pulse 2s ease-in-out infinite;
+}
+
+@keyframes vibe-pulse {
+    0%, 100% { 
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% { 
+        opacity: 0.3;
+        transform: scale(1.2);
+    }
+}
+
+.vibe-status-neural {
+    background: rgba(139, 92, 246, 0.1);
+    border-color: rgba(139, 92, 246, 0.3);
+    color: var(--vibe-neural);
+}
+
+.vibe-status-neural .vibe-status-dot {
+    background: var(--vibe-neural);
+}
+
+.vibe-status-cosmic {
+    background: rgba(6, 182, 212, 0.1);
+    border-color: rgba(6, 182, 212, 0.3);
+    color: var(--vibe-cosmic);
+}
+
+.vibe-status-cosmic .vibe-status-dot {
+    background: var(--vibe-cosmic);
+}
+
+/* Consciousness Loading States */
+.vibe-loading {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    position: relative;
+}
+
+.vibe-loading::before,
+.vibe-loading::after {
+    content: '';
+    position: absolute;
+    border-radius: var(--vibe-radius-full);
+    animation: vibe-loading-pulse 2s ease-in-out infinite;
+}
+
+.vibe-loading::before {
+    width: 40px;
+    height: 40px;
+    border: 3px solid transparent;
+    border-top: 3px solid var(--vibe-electric);
+    border-right: 3px solid var(--vibe-neural);
+    animation: vibe-loading-spin 1.5s linear infinite;
+}
+
+.vibe-loading::after {
+    width: 24px;
+    height: 24px;
+    top: 8px;
+    left: 8px;
+    border: 2px solid transparent;
+    border-bottom: 2px solid var(--vibe-cosmic);
+    border-left: 2px solid var(--vibe-electric);
+    animation: vibe-loading-spin 1s linear infinite reverse;
+}
+
+@keyframes vibe-loading-spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes vibe-loading-pulse {
+    0%, 100% { 
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% { 
+        transform: scale(1.1);
+        opacity: 0.7;
+    }
+}
+
+/* Consciousness Utility Classes */
+.vibe-text-primary { color: var(--vibe-text-primary); }
+.vibe-text-secondary { color: var(--vibe-text-secondary); }
+.vibe-text-muted { color: var(--vibe-text-muted); }
+.vibe-text-electric { color: var(--vibe-electric); }
+.vibe-text-neural { color: var(--vibe-neural); }
+.vibe-text-cosmic { color: var(--vibe-cosmic); }
+.vibe-text-plasma { color: var(--vibe-plasma); }
+
+.vibe-bg-surface { background: var(--vibe-surface); }
+.vibe-bg-elevated { background: var(--vibe-surface-elevated); }
+
+.vibe-glow-electric { box-shadow: var(--vibe-shadow-glow); }
+.vibe-glow-neural { box-shadow: var(--vibe-shadow-neural); }
+.vibe-glow-cosmic { box-shadow: var(--vibe-shadow-cosmic); }
+
+.vibe-gradient-aurora { background: var(--vibe-aurora); }
+.vibe-gradient-alt { background: var(--vibe-aurora-alt); }
+
+/* Consciousness Layout System */
+.vibe-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--vibe-spacing-xl);
+}
+
+.vibe-grid {
+    display: grid;
+    gap: var(--vibe-spacing-xl);
+}
+
+.vibe-grid-2 { grid-template-columns: repeat(2, 1fr); }
+.vibe-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.vibe-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 768px) {
+    .vibe-grid-2,
+    .vibe-grid-3,
+    .vibe-grid-4 {
+        grid-template-columns: 1fr;
+    }
+    
+    .vibe-hero-title {
+        font-size: var(--vibe-font-size-xxl);
+    }
+    
+    .vibe-container {
+        padding: 0 var(--vibe-spacing-lg);
+    }
+}
+
+/* Consciousness Form Elements */
+.vibe-input {
+    width: 100%;
+    padding: var(--vibe-spacing-md) var(--vibe-spacing-lg);
+    background: var(--vibe-surface);
+    backdrop-filter: var(--vibe-blur-sm);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--vibe-radius-md);
+    color: var(--vibe-text-primary);
+    font-family: inherit;
+    font-size: var(--vibe-font-size-md);
+    transition: all 0.3s ease;
+}
+
+.vibe-input:focus {
+    outline: none;
+    border-color: var(--vibe-electric);
+    box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.1);
+}
+
+.vibe-input::placeholder {
+    color: var(--vibe-text-muted);
+    opacity: 0.6;
+}

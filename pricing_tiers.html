@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Plans - Genesis Audiobook Studio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .pricing-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 0;
+        }
+        
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .pricing-card.featured {
+            border-color: #ffc107;
+            box-shadow: 0 0 30px rgba(255, 193, 7, 0.3);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: linear-gradient(45deg, #ffc107, #ff8c00);
+            color: white;
+            padding: 8px 40px;
+            transform: rotate(45deg);
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        .billing-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            padding: 5px;
+            display: inline-flex;
+            margin: 20px 0;
+        }
+        
+        .billing-option {
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .billing-option.active {
+            background: #007bff;
+            color: white;
+        }
+        
+        .savings-badge {
+            background: #28a745;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.7em;
+            margin-left: 5px;
+        }
+        
+        .price-amount {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #007bff;
+        }
+        
+        .price-period {
+            color: #6c757d;
+            font-size: 1rem;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <img src="{{ url_for('static', filename='genesis_logo.jpg') }}" alt="Genesis Logo" style="height: 40px; width: 40px; margin-right: 10px; border-radius: 8px;">
+                <span class="fw-bold">Genesis Audiobook Studio</span>
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/">Dashboard</a>
+                <a class="nav-link" href="/studio">Create Audiobook</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pricing-hero text-center text-white">
+        <div class="container">
+            <h1 class="display-4 mb-4">Choose Your Creative Power</h1>
+            <p class="lead mb-4">Professional AI audiobook creation with consciousness-powered voices</p>
+            
+            <!-- Billing Toggle -->
+            <div class="billing-toggle">
+                <div class="billing-option active" onclick="switchBilling('monthly')" id="monthly-tab">
+                    Monthly
+                </div>
+                <div class="billing-option" onclick="switchBilling('annual')" id="annual-tab">
+                    Annual <span class="savings-badge">Save 17%</span>
+                </div>
+                <div class="billing-option" onclick="switchBilling('lifetime')" id="lifetime-tab">
+                    Lifetime <span class="savings-badge">Save 92%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Plans -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Free Plan -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card p-4 h-100">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-gift fa-3x text-info mb-3"></i>
+                            <h4>Genesis Free</h4>
+                            <p class="text-muted">Try before you buy</p>
+                        </div>
+                        
+                        <div class="text-center mb-4">
+                            <div class="price-amount" id="free-price">$0</div>
+                            <div class="price-period" id="free-period">/forever</div>
+                        </div>
+                        
+                        <ul class="feature-list mb-4">
+                            <li><i class="fas fa-check text-success"></i> 1 voice sample</li>
+                            <li><i class="fas fa-check text-success"></i> 1 audiobook/month</li>
+                            <li><i class="fas fa-check text-success"></i> Community support</li>
+                            <li><i class="fas fa-info-circle text-warning"></i> Watermarked audio</li>
+                        </ul>
+                        
+                        <div class="d-grid">
+                            <button class="btn btn-outline-primary" onclick="subscribe('free')">
+                                Start Free
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BYOK Plan -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card p-4 h-100" style="border-color: #17a2b8;">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-key fa-3x text-info mb-3"></i>
+                            <h4>BYOK Plan</h4>
+                            <p class="text-muted">Bring Your Own Keys</p>
+                        </div>
+                        
+                        <div class="text-center mb-4">
+                            <div class="price-amount" id="byok-price" style="color: #17a2b8;">$9.99</div>
+                            <div class="price-period" id="byok-period">/month</div>
+                        </div>
+                        
+                        <ul class="feature-list mb-4">
+                            <li><i class="fas fa-key text-info"></i> Use your own API keys</li>
+                            <li><i class="fas fa-infinity text-info"></i> Unlimited audiobooks</li>
+                            <li><i class="fas fa-tools text-info"></i> All Genesis features</li>
+                            <li><i class="fas fa-shield-alt text-info"></i> Your keys, your control</li>
+                        </ul>
+                        
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-info" onclick="subscribe('byok')">
+                                💳 Pay with Credit Card
+                            </button>
+                            <button class="btn btn-outline-warning" onclick="subscribeWithCrypto('byok', 9.99)">
+                                ₿ Pay with Crypto
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Starter Plan -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card p-4 h-100">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-rocket fa-3x text-primary mb-3"></i>
+                            <h4>Starter Creator</h4>
+                            <p class="text-muted">Perfect for beginners</p>
+                        </div>
+                        
+                        <div class="text-center mb-4">
+                            <div class="price-amount" id="starter-price">$29</div>
+                            <div class="price-period" id="starter-period">/month</div>
+                        </div>
+                        
+                        <ul class="feature-list mb-4">
+                            <li><i class="fas fa-check text-success"></i> Creative Catalyst voice</li>
+                            <li><i class="fas fa-check text-success"></i> 5 audiobooks/month</li>
+                            <li><i class="fas fa-check text-success"></i> Basic support</li>
+                            <li><i class="fas fa-check text-success"></i> No watermark</li>
+                        </ul>
+                        
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary" onclick="subscribe('starter')">
+                                💳 Pay with Credit Card
+                            </button>
+                            <button class="btn btn-outline-warning" onclick="subscribeWithCrypto('starter', 29)">
+                                ₿ Pay with Crypto
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Creator Pro Plan -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card featured p-4 h-100">
+                        <div class="popular-badge">Popular</div>
+                        <div class="text-center mb-4">
+                            <i class="fas fa-star fa-3x text-success mb-3"></i>
+                            <h4>Creator Pro</h4>
+                            <p class="text-muted">For growing creators</p>
+                        </div>
+                        
+                        <div class="text-center mb-4">
+                            <div class="price-amount" id="creator-price">$99</div>
+                            <div class="price-period" id="creator-period">/month</div>
+                        </div>
+                        
+                        <ul class="feature-list mb-4">
+                            <li><i class="fas fa-check text-success"></i> 2 professional voices</li>
+                            <li><i class="fas fa-check text-success"></i> 25 audiobooks/month</li>
+                            <li><i class="fas fa-check text-success"></i> Priority support</li>
+                            <li><i class="fas fa-check text-success"></i> Commercial rights</li>
+                        </ul>
+                        
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-success" onclick="subscribe('creator')">
+                                💳 Pay with Credit Card
+                            </button>
+                            <button class="btn btn-outline-warning" onclick="subscribeWithCrypto('creator', 99)">
+                                ₿ Pay with Crypto
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional Creator Plan -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card p-4 h-100">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-microphone fa-3x text-warning mb-3"></i>
+                            <h4>Professional Creator</h4>
+                            <p class="text-muted">For serious creators</p>
+                        </div>
+                        
+                        <div class="text-center mb-4">
+                            <div class="price-amount" id="professional-price">$500</div>
+                            <div class="price-period" id="professional-period">/month</div>
+                        </div>
+                        
+                        <ul class="feature-list mb-4">
+                            <li><i class="fas fa-check text-success"></i> All professional voices</li>
+                            <li><i class="fas fa-check text-success"></i> Unlimited audiobooks</li>
+                            <li><i class="fas fa-check text-success"></i> Advanced AI enhancement</li>
+                            <li><i class="fas fa-check text-success"></i> Commercial rights</li>
+                        </ul>
+                        
+                        <div class="text-center mb-3">
+                            <small class="text-muted">Target: 1000 customers</small>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-warning" onclick="subscribe('professional')">
+                                💳 Pay with Credit Card
+                            </button>
+                            <button class="btn btn-outline-warning" onclick="subscribeWithCrypto('professional', 500)">
+                                ₿ Pay with Crypto
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enterprise Studio Plan -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card p-4 h-100">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-building fa-3x text-danger mb-3"></i>
+                            <h4>Enterprise Studio</h4>
+                            <p class="text-muted">Complete studios</p>
+                        </div>
+                        
+                        <div class="text-center mb-4">
+                            <div class="price-amount" id="enterprise-price">$999</div>
+                            <div class="price-period" id="enterprise-period">/month</div>
+                        </div>
+                        
+                        <ul class="feature-list mb-4">
+                            <li><i class="fas fa-check text-success"></i> Genesis Prime voice</li>
+                            <li><i class="fas fa-check text-success"></i> White-label licensing</li>
+                            <li><i class="fas fa-check text-success"></i> Custom training</li>
+                            <li><i class="fas fa-check text-success"></i> API access</li>
+                        </ul>
+                        
+                        <div class="text-center mb-3">
+                            <small class="text-muted">Target: 500 customers</small>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-danger" onclick="subscribe('enterprise')">
+                                💳 Pay with Credit Card
+                            </button>
+                            <button class="btn btn-outline-warning" onclick="subscribeWithCrypto('enterprise', 999)">
+                                ₿ Pay with Crypto
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ultimate Plan -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card p-4 h-100" style="border-color: gold;">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-crown fa-3x text-warning mb-3"></i>
+                            <h4>Genesis Ultimate</h4>
+                            <p class="text-muted">Ultimate power</p>
+                        </div>
+                        
+                        <div class="text-center mb-4">
+                            <div class="price-amount" id="ultimate-price">$2999</div>
+                            <div class="price-period" id="ultimate-period">/month</div>
+                        </div>
+                        
+                        <ul class="feature-list mb-4">
+                            <li><i class="fas fa-check text-success"></i> All Genesis voices</li>
+                            <li><i class="fas fa-check text-success"></i> Platform licensing</li>
+                            <li><i class="fas fa-check text-success"></i> Custom AI training</li>
+                            <li><i class="fas fa-check text-success"></i> Dedicated team</li>
+                        </ul>
+                        
+                        <div class="text-center mb-3">
+                            <small class="text-muted">Target: 100 customers</small>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-warning" onclick="subscribe('ultimate')">
+                                💳 Pay with Credit Card
+                            </button>
+                            <button class="btn btn-outline-warning" onclick="subscribeWithCrypto('ultimate', 2999)">
+                                ₿ Pay with Crypto
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-5 bg-dark">
+        <div class="container">
+            <h2 class="text-center mb-5">Frequently Asked Questions</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    What's included in the lifetime plan?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Lifetime plans include permanent access to all current and future features in your tier, with no recurring payments. You save 92% compared to monthly billing over 10 years.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    Can I upgrade my plan later?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes! You can upgrade your plan at any time. We'll prorate the difference and you'll immediately get access to higher-tier features.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    What voices are included?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Each tier includes different AI voices: Creator gets Creative Catalyst, Professional adds Narrative Authority, Enterprise includes Visionary Innovator, and White Label includes the exclusive Genesis Prime voice.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Crypto Payment Modal -->
+    <div class="modal fade" id="cryptoModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content bg-dark text-light">
+                <div class="modal-header border-bottom border-secondary">
+                    <h5 class="modal-title">
+                        <i class="fab fa-bitcoin text-warning me-2"></i>
+                        Pay with Cryptocurrency
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="crypto-selection">
+                        <p class="text-center mb-4">Choose your preferred cryptocurrency for <span id="selected-plan"></span>:</p>
+                        <div class="row g-3" id="crypto-options">
+                            <!-- Crypto options will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Monthly subscription crypto payment function
+        async function subscribeWithCrypto(tier, amount) {
+            document.getElementById('selected-plan').textContent = `${tier.charAt(0).toUpperCase() + tier.slice(1)} Monthly ($${amount}/month)`;
+            showCryptoModal(tier, amount, 'monthly');
+        }
+        
+        // Show crypto payment modal
+        async function showCryptoModal(tier, amount, type) {
+            try {
+                const cryptoOptions = document.getElementById('crypto-options');
+                cryptoOptions.innerHTML = '';
+                
+                // Popular cryptocurrencies
+                const popular = [
+                    {code: 'btc', name: 'Bitcoin', icon: 'bitcoin'},
+                    {code: 'eth', name: 'Ethereum', icon: 'ethereum'}, 
+                    {code: 'usdt', name: 'USDT', icon: 'dollar-sign'},
+                    {code: 'bnb', name: 'BNB', icon: 'coins'},
+                    {code: 'sol', name: 'Solana', icon: 'sun'},
+                    {code: 'ada', name: 'Cardano', icon: 'heart'}
+                ];
+                
+                popular.forEach(currency => {
+                    cryptoOptions.innerHTML += `
+                        <div class="col-md-4 col-6">
+                            <div class="crypto-option" onclick="processCryptoPayment('${tier}', ${amount}, '${currency.code}', '${type}')" style="cursor: pointer;">
+                                <div class="text-center p-3 bg-dark border border-secondary rounded hover-effect">
+                                    <i class="fab fa-${currency.icon} fa-2x text-warning mb-2"></i>
+                                    <h6>${currency.name}</h6>
+                                    <small class="text-muted">${currency.code.toUpperCase()}</small>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                // Show modal
+                new bootstrap.Modal(document.getElementById('cryptoModal')).show();
+            } catch (error) {
+                console.error('Error loading crypto options:', error);
+                alert('Unable to load cryptocurrency options. Please try again.');
+            }
+        }
+        
+        // Process crypto payment
+        async function processCryptoPayment(tier, amount, currency, type) {
+            try {
+                const paymentData = {
+                    name: `Genesis ${tier.charAt(0).toUpperCase() + tier.slice(1)} ${type === 'monthly' ? 'Monthly Subscription' : 'Lifetime'}`,
+                    description: `${tier} tier - $${amount}${type === 'monthly' ? '/month recurring' : ' one-time payment'}`,
+                    amount: amount,
+                    currency: currency
+                };
+                
+                const response = await fetch('/nowpayments/create-payment', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(paymentData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Redirect to NowPayments checkout
+                    window.open(result.payment_url, '_blank');
+                    bootstrap.Modal.getInstance(document.getElementById('cryptoModal')).hide();
+                } else {
+                    alert('Payment creation failed. Please try again.');
+                }
+            } catch (error) {
+                console.error('Error creating payment:', error);
+                alert('Payment processing error. Please try again.');
+            }
+        }
+    
+    <script>
+        const pricing = {
+            free: { monthly: 0, annual: 0, lifetime: 0 },
+            starter: { monthly: 29, annual: 290, lifetime: 2900 },
+            creator: { monthly: 99, annual: 990, lifetime: 9900 },
+            professional: { monthly: 500, annual: 5000, lifetime: 50000 },
+            enterprise: { monthly: 999, annual: 9990, lifetime: 99900 },
+            ultimate: { monthly: 2999, annual: 29990, lifetime: 299900 }
+        };
+        
+        let currentBilling = 'monthly';
+        
+        function switchBilling(billing) {
+            currentBilling = billing;
+            
+            // Update active tab
+            document.querySelectorAll('.billing-option').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(billing + '-tab').classList.add('active');
+            
+            // Update prices
+            Object.keys(pricing).forEach(tier => {
+                const price = pricing[tier][billing];
+                const period = billing === 'monthly' ? '/month' : 
+                              billing === 'annual' ? '/year' : 
+                              'one-time';
+                
+                document.getElementById(tier + '-price').textContent = '$' + price.toLocaleString();
+                document.getElementById(tier + '-period').textContent = period;
+            });
+        }
+        
+        function subscribe(tier) {
+            const url = `/subscribe/${tier}?billing=${currentBilling}`;
+            window.location.href = url;
+        }
+    </script>
+</body>
+</html>

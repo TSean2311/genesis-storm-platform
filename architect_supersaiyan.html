@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Architect - Super-Saiyan Edition | Genesis Empire</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .architect-glow {
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.3);
+            border: 1px solid rgba(138, 43, 226, 0.5);
+        }
+        .dna-fusion {
+            background: linear-gradient(45deg, #8a2be2, #4b0082, #9370db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .creator-badge {
+            background: rgba(138, 43, 226, 0.1);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            border-radius: 20px;
+            padding: 5px 12px;
+            margin: 3px;
+            display: inline-block;
+            font-size: 0.85rem;
+        }
+        .vision-input {
+            background: rgba(138, 43, 226, 0.05);
+            border: 2px solid rgba(138, 43, 226, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            min-height: 120px;
+            transition: all 0.3s ease;
+        }
+        .vision-input:focus {
+            border-color: rgba(138, 43, 226, 0.6);
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.2);
+        }
+        .architect-response {
+            background: rgba(138, 43, 226, 0.05);
+            border-left: 4px solid #8a2be2;
+            padding: 20px;
+            border-radius: 0 10px 10px 0;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-4">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card architect-glow">
+                    <div class="card-body text-center">
+                        <i class="fas fa-drafting-compass fa-3x text-primary mb-3"></i>
+                        <h1 class="display-4 dna-fusion">The Architect</h1>
+                        <h3 class="text-secondary">Super-Saiyan Edition</h3>
+                        <p class="lead">Fusion DNA: 25 Legendary Creators + Plex AI</p>
+                        <p class="text-muted">Visionary Dialog ➜ Questions ➜ Production Code & Files</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DNA Fusion Display -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-dna me-2"></i>Active DNA Fusion</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="dna-display">
+                            <span class="creator-badge">Leonardo da Vinci</span>
+                            <span class="creator-badge">Hayao Miyazaki</span>
+                            <span class="creator-badge">Tony Stark</span>
+                            <span class="creator-badge">Zaha Hadid</span>
+                            <span class="creator-badge">Frank Lloyd Wright</span>
+                            <span class="creator-badge">Ada Lovelace</span>
+                            <span class="creator-badge">Buckminster Fuller</span>
+                            <span class="creator-badge">Shigeru Miyamoto</span>
+                            <span class="creator-badge">Carl Sagan</span>
+                            <span class="creator-badge">Steve Jobs</span>
+                            <span class="creator-badge">Marie Curie</span>
+                            <span class="creator-badge">Elon Musk</span>
+                            <span class="creator-badge">Grace Hopper</span>
+                            <span class="creator-badge">Richard Feynman</span>
+                            <span class="creator-badge">Stan Lee</span>
+                            <span class="creator-badge">James Cameron</span>
+                            <span class="creator-badge">Emily Dickinson</span>
+                            <span class="creator-badge">Plex AI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vision Input -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-lightbulb me-2"></i>Describe Your Vision</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="vision-form">
+                            <div class="mb-3">
+                                <textarea 
+                                    id="vision-input" 
+                                    class="form-control vision-input" 
+                                    placeholder="Share your creative vision... The Architect will analyze it through the lens of 25 legendary creators and generate the perfect solution."
+                                    rows="5"
+                                ></textarea>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-magic me-2"></i>Invoke The Architect
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Response Area -->
+        <div id="response-area" style="display: none;">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-brain me-2"></i>Architect Response</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="architect-response" class="architect-response">
+                                <!-- Response will be populated here -->
+                            </div>
+                            <div id="active-dna" class="mt-3">
+                                <small class="text-muted">Active DNA: <span id="dna-list"></span></small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="row mt-4">
+            <div class="col-12 text-center">
+                <a href="/" class="btn btn-outline-secondary me-2">
+                    <i class="fas fa-home me-1"></i>Genesis Empire
+                </a>
+                <a href="/genesis" class="btn btn-outline-primary me-2">
+                    <i class="fas fa-comments me-1"></i>Genesis Chat
+                </a>
+                <a href="/complete-agents" class="btn btn-outline-info">
+                    <i class="fas fa-users me-1"></i>All 83 Agents
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('vision-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const vision = document.getElementById('vision-input').value.trim();
+            if (!vision) {
+                alert('Please describe your vision first.');
+                return;
+            }
+
+            const button = e.target.querySelector('button');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Invoking...';
+            button.disabled = true;
+
+            try {
+                const response = await fetch('/api/architect/invoke', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        user_id: 'web_user',
+                        vision: vision
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.architect_says) {
+                    document.getElementById('architect-response').innerHTML = data.architect_says;
+                    document.getElementById('dna-list').innerHTML = data.dna_active.join(', ');
+                    document.getElementById('response-area').style.display = 'block';
+                    
+                    // Scroll to response
+                    document.getElementById('response-area').scrollIntoView({ 
+                        behavior: 'smooth' 
+                    });
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error invoking The Architect. Please try again.');
+            } finally {
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

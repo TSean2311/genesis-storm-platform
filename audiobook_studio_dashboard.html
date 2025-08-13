@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ ui_config.title if ui_config else 'Genesis Audiobook Studio' }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/genesis-modern.css') }}"
+    
+    {% if custom_css %}
+    <style>{{ custom_css|safe }}</style>
+    {% endif %}
+    
+    <style>
+        :root {
+            --genesis-dark: #0a0a0a;
+            --genesis-blue: #1e3a8a;
+            --genesis-purple: #7c3aed;
+            --genesis-gold: #fbbf24;
+            --genesis-gradient: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 50%, #ec4899 100%);
+        }
+        
+        body {
+            background: var(--genesis-dark);
+            color: #ffffff;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .dashboard-hero {
+            background: var(--genesis-gradient);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .dashboard-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="white" opacity="0.1"><polygon points="0,100 1000,0 1000,100"/></svg>');
+            background-size: cover;
+        }
+        
+        .feature-card {
+            background: linear-gradient(145deg, rgba(30, 58, 138, 0.2), rgba(124, 58, 237, 0.2));
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            transition: all 0.4s ease;
+            height: 100%;
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--genesis-gradient);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+        }
+        
+        .feature-card:hover::before {
+            opacity: 0.1;
+        }
+        
+        .feature-card:hover {
+            border-color: var(--genesis-gold);
+            box-shadow: 0 20px 60px rgba(251, 191, 36, 0.2);
+            transform: translateY(-10px) scale(1.02);
+        }
+        
+        .stat-card {
+            background: var(--genesis-gradient);
+            color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+        }
+        
+        .create-btn {
+            background: var(--genesis-gradient);
+            border: none;
+            color: white;
+            font-weight: 700;
+            padding: 15px 35px;
+            border-radius: 30px;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.3);
+        }
+        
+        .create-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(30, 58, 138, 0.5);
+            color: white;
+        }
+        
+        .container {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.05) 0%, rgba(124, 58, 237, 0.05) 50%, rgba(236, 72, 153, 0.05) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-weight: 700;
+            background: var(--genesis-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .navbar {
+            background: var(--genesis-gradient) !important;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(45deg, #667eea, #764ba2);">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('audiobook_studio_dashboard') }}">
+                <i class="fas fa-microphone me-2"></i>Genesis Audiobook Studio
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#create">
+                            <i class="fas fa-plus me-1"></i>Create
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#library">
+                            <i class="fas fa-book me-1"></i>Library
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#voices">
+                            <i class="fas fa-volume-up me-1"></i>Voices
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('auth.profile') }}">
+                            <i class="fas fa-user me-1"></i>Profile
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('auth.logout') }}">
+                            <i class="fas fa-sign-out-alt me-1"></i>Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <!-- Dashboard Hero -->
+        <div class="dashboard-hero text-center">
+            <h1 class="display-4 mb-3">
+                <i class="fas fa-microphone me-3"></i>
+                Welcome to Genesis Audiobook Studio
+            </h1>
+            <p class="lead mb-4">Transform your ideas into professional audiobooks with AI-powered voice generation</p>
+            <button class="create-btn btn-lg">
+                <i class="fas fa-magic me-2"></i>Create Your First Audiobook
+            </button>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="stat-card p-3 text-center">
+                    <i class="fas fa-book fa-2x mb-2"></i>
+                    <h4>{{ current_user.audiobooks_created_this_month if current_user.is_authenticated else 0 }}</h4>
+                    <small>Audiobooks This Month</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card p-3 text-center">
+                    <i class="fas fa-microphone-alt fa-2x mb-2"></i>
+                    <h4>{{ current_user.voice_clones_created if current_user.is_authenticated else 0 }}</h4>
+                    <small>Voice Clones</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card p-3 text-center">
+                    <i class="fas fa-crown fa-2x mb-2"></i>
+                    <h4>{{ current_user.subscription_tier.title() if current_user.is_authenticated else 'Free' }}</h4>
+                    <small>Subscription Tier</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card p-3 text-center">
+                    <i class="fas fa-clock fa-2x mb-2"></i>
+                    <h4>24/7</h4>
+                    <small>AI Availability</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Features -->
+        <div class="row g-4">
+            <!-- Create Audiobook -->
+            <div class="col-md-6">
+                <div class="feature-card p-4">
+                    <div class="text-center mb-3">
+                        <i class="fas fa-plus-circle fa-3x" style="color: #667eea;"></i>
+                    </div>
+                    <h5 class="text-center mb-3">Create New Audiobook</h5>
+                    <p class="text-muted mb-4">Turn your text into professional audiobooks using our AI voice generation technology.</p>
+                    <div class="d-grid">
+                        <button class="btn create-btn">
+                            <i class="fas fa-magic me-2"></i>Start Creating
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voice Library -->
+            <div class="col-md-6">
+                <div class="feature-card p-4">
+                    <div class="text-center mb-3">
+                        <i class="fas fa-volume-up fa-3x" style="color: #764ba2;"></i>
+                    </div>
+                    <h5 class="text-center mb-3">Voice Library</h5>
+                    <p class="text-muted mb-4">Create and manage custom voice clones for your audiobooks with advanced AI technology.</p>
+                    <div class="d-grid">
+                        <button class="btn btn-outline-primary">
+                            <i class="fas fa-microphone me-2"></i>Manage Voices
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Library -->
+            <div class="col-md-6">
+                <div class="feature-card p-4">
+                    <div class="text-center mb-3">
+                        <i class="fas fa-book-open fa-3x" style="color: #f093fb;"></i>
+                    </div>
+                    <h5 class="text-center mb-3">My Library</h5>
+                    <p class="text-muted mb-4">Access all your created audiobooks, track progress, and manage your content library.</p>
+                    <div class="d-grid">
+                        <button class="btn btn-outline-primary">
+                            <i class="fas fa-folder-open me-2"></i>View Library
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics -->
+            <div class="col-md-6">
+                <div class="feature-card p-4">
+                    <div class="text-center mb-3">
+                        <i class="fas fa-chart-line fa-3x" style="color: #667eea;"></i>
+                    </div>
+                    <h5 class="text-center mb-3">Analytics</h5>
+                    <p class="text-muted mb-4">Track your audiobook performance, usage statistics, and subscription insights.</p>
+                    <div class="d-grid">
+                        <button class="btn btn-outline-primary">
+                            <i class="fas fa-chart-bar me-2"></i>View Analytics
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="feature-card p-4">
+                    <h5 class="mb-3">
+                        <i class="fas fa-history me-2" style="color: #667eea;"></i>Recent Activity
+                    </h5>
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item bg-transparent border-0">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <i class="fas fa-book text-primary me-2"></i>
+                                    Generated audiobook: "Getting Started with AI"
+                                </div>
+                                <small class="text-muted">2 hours ago</small>
+                            </div>
+                        </div>
+                        <div class="list-group-item bg-transparent border-0">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <i class="fas fa-microphone text-success me-2"></i>
+                                    Created voice clone: "Professional Narrator"
+                                </div>
+                                <small class="text-muted">1 day ago</small>
+                            </div>
+                        </div>
+                        <div class="list-group-item bg-transparent border-0">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <i class="fas fa-crown text-warning me-2"></i>
+                                    Upgraded to Creator tier
+                                </div>
+                                <small class="text-muted">3 days ago</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upgrade Notice (if free tier) -->
+        {% if current_user.is_authenticated and current_user.subscription_tier == 'free' %}
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="alert alert-info border-0" style="background: linear-gradient(45deg, #667eea, #764ba2); color: white;">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-rocket fa-2x me-3"></i>
+                        <div>
+                            <h5 class="mb-1">Ready to unlock more features?</h5>
+                            <p class="mb-2">Upgrade your subscription to create more audiobooks, access premium voices, and get priority support.</p>
+                            <a href="{{ url_for('payment_portal') }}" class="btn btn-light">
+                                <i class="fas fa-crown me-2"></i>Upgrade Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Add interactivity for buttons
+        document.querySelectorAll('.create-btn, .btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (this.textContent.includes('Start Creating') || this.textContent.includes('Create Your First')) {
+                    alert('Audiobook creation feature coming soon! This will open the AI-powered creation wizard.');
+                } else if (this.textContent.includes('Manage Voices')) {
+                    alert('Voice management feature coming soon! This will open your voice clone library.');
+                } else if (this.textContent.includes('View Library')) {
+                    alert('Library feature coming soon! This will show all your created audiobooks.');
+                } else if (this.textContent.includes('View Analytics')) {
+                    alert('Analytics feature coming soon! This will display your usage statistics.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

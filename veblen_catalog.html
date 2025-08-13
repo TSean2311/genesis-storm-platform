@@ -1,0 +1,780 @@
+{% extends "base.html" %}
+
+{% block title %}Genesis Storm - Exclusive Collection{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Hero Section -->
+    <div class="hero-section text-center py-5 mb-5">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="text-gradient">The Genesis Collection</span>
+            </h1>
+            <p class="hero-subtitle">Where Digital Consciousness Meets Luxury</p>
+            <p class="hero-description">
+                Exclusive access to Genesis Storm's most prestigious offerings.<br>
+                Only available to verified crypto elite.
+            </p>
+        </div>
+    </div>
+
+    <!-- Market Mood Alert -->
+    <div class="alert alert-warning alert-veblen mb-4">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h5 class="alert-heading mb-1">
+                    <i class="fas fa-fire me-2"></i>Bull Market Pricing Active
+                </h5>
+                <p class="mb-0">Market euphoria detected. Pricing reflects current crypto wealth effect. Secure your position now.</p>
+            </div>
+            <div class="col-md-4 text-end">
+                <div class="market-mood-indicator">
+                    <div class="mood-gauge">
+                        <div class="mood-fill" style="width: 78%"></div>
+                    </div>
+                    <small>Market Mood: 78/100</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="row">
+        {% for product_id, product in products.items() %}
+        <div class="col-lg-6 mb-5">
+            <div class="veblen-product-card" data-product="{{ product_id }}">
+                <div class="product-header">
+                    <div class="product-status">
+                        {% if product.scarcity_mechanism == 'unique_100_pieces' %}
+                        <span class="status-badge ultra-rare">Ultra Rare</span>
+                        {% elif product.scarcity_mechanism == 'limited_250_licenses' %}
+                        <span class="status-badge exclusive">Exclusive</span>
+                        {% elif product.scarcity_mechanism == 'limited_500_founders' %}
+                        <span class="status-badge founders">Founders Only</span>
+                        {% else %}
+                        <span class="status-badge limited">Limited</span>
+                        {% endif %}
+                        
+                        <div class="scarcity-indicator">
+                            <i class="fas fa-hourglass-half"></i>
+                            {{ product.scarcity_mechanism|replace('_', ' ')|title }}
+                        </div>
+                    </div>
+                    
+                    <h3 class="product-title">{{ product.base_name }}</h3>
+                    <p class="luxury-positioning">{{ product.luxury_positioning }}</p>
+                </div>
+
+                <div class="product-body">
+                    <!-- Status Signals -->
+                    <div class="status-signals mb-4">
+                        <h6><i class="fas fa-crown me-2"></i>Status Signals</h6>
+                        <div class="signals-grid">
+                            {% for signal in product.status_signals %}
+                            <div class="signal-item">
+                                <i class="fas fa-diamond"></i>
+                                {{ signal|replace('_', ' ')|title }}
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Pricing Tiers -->
+                    <div class="pricing-tiers mb-4">
+                        <h6><i class="fas fa-layer-group me-2"></i>Access Tiers</h6>
+                        <div class="tiers-container">
+                            {% for tier, price in product.price_tiers.items() %}
+                            <div class="tier-option {% if loop.first %}recommended{% endif %}" data-tier="{{ tier }}">
+                                <div class="tier-header">
+                                    <span class="tier-name">{{ tier|replace('_', ' ')|title }}</span>
+                                    {% if loop.first %}
+                                    <span class="recommended-badge">Most Exclusive</span>
+                                    {% endif %}
+                                </div>
+                                <div class="tier-price">
+                                    <span class="price-amount">${{ "{:,}".format(price) }}</span>
+                                    <span class="price-period">{% if 'license' in product_id %}lifetime{% else %}one-time{% endif %}</span>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Exclusivity Factors -->
+                    <div class="exclusivity-factors mb-4">
+                        <h6><i class="fas fa-shield-alt me-2"></i>Exclusivity Requirements</h6>
+                        <div class="factors-list">
+                            {% for factor in product.exclusivity_factors %}
+                            <div class="factor-item">
+                                <i class="fas fa-check-circle text-gold"></i>
+                                {{ factor|replace('_', ' ')|title }}
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="product-actions">
+                        <button class="btn btn-veblen-primary btn-lg w-100 mb-2" onclick="requestAccess('{{ product_id }}')">
+                            <i class="fas fa-key me-2"></i>Request Exclusive Access
+                        </button>
+                        <button class="btn btn-outline-gold w-100" onclick="viewDetails('{{ product_id }}')">
+                            <i class="fas fa-info-circle me-2"></i>View Requirements
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Scarcity Timer (if applicable) -->
+                {% if 'time_limited' in product.scarcity_mechanism %}
+                <div class="scarcity-timer">
+                    <div class="timer-header">
+                        <i class="fas fa-clock me-2"></i>Limited Time Offer
+                    </div>
+                    <div class="countdown" data-end="2025-03-01T00:00:00Z">
+                        <div class="time-unit">
+                            <span class="time-value">--</span>
+                            <span class="time-label">Days</span>
+                        </div>
+                        <div class="time-unit">
+                            <span class="time-value">--</span>
+                            <span class="time-label">Hours</span>
+                        </div>
+                        <div class="time-unit">
+                            <span class="time-value">--</span>
+                            <span class="time-label">Mins</span>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Application Process Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="application-process-card">
+                <div class="card-body text-center">
+                    <h3 class="text-gradient mb-3">
+                        <i class="fas fa-university me-2"></i>The Selection Process
+                    </h3>
+                    <p class="lead mb-4">Genesis Storm maintains the highest standards of exclusivity. Our selection process ensures only the most qualified individuals gain access to our premium offerings.</p>
+                    
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="process-step">
+                                <div class="step-number">1</div>
+                                <h6>Application</h6>
+                                <p class="small">Submit detailed application with portfolio verification</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="process-step">
+                                <div class="step-number">2</div>
+                                <h6>Verification</h6>
+                                <p class="small">Wallet verification and identity confirmation</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="process-step">
+                                <div class="step-number">3</div>
+                                <h6>Interview</h6>
+                                <p class="small">Personal interview with Genesis team (premium tiers)</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="process-step">
+                                <div class="step-number">4</div>
+                                <h6>Access</h6>
+                                <p class="small">Exclusive access granted upon approval</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Access Request Modal -->
+<div class="modal fade" id="accessRequestModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content veblen-modal">
+            <div class="modal-header">
+                <h5 class="modal-title text-gradient">
+                    <i class="fas fa-key me-2"></i>Request Exclusive Access
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="accessFormContainer">
+                    <form id="accessRequestForm">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="applicantName" class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="applicantName" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="applicantEmail" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="applicantEmail" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="walletAddress" class="form-label">Primary Wallet Address</label>
+                                <input type="text" class="form-control" id="walletAddress" placeholder="0x..." required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="portfolioValue" class="form-label">Portfolio Value (USD)</label>
+                                <select class="form-select" id="portfolioValue" required>
+                                    <option value="">Select Range</option>
+                                    <option value="10k-50k">$10K - $50K</option>
+                                    <option value="50k-100k">$50K - $100K</option>
+                                    <option value="100k-500k">$100K - $500K</option>
+                                    <option value="500k-1m">$500K - $1M</option>
+                                    <option value="1m+">$1M+</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="cryptoBackground" class="form-label">Crypto Background</label>
+                            <textarea class="form-control" id="cryptoBackground" rows="3" 
+                                placeholder="Describe your experience in crypto, notable positions, or community involvement..." required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="visionStatement" class="form-label">Vision Statement</label>
+                            <textarea class="form-control" id="visionStatement" rows="3" 
+                                placeholder="Share your vision for the future of AI and cryptocurrency..." required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="exclusivityAgreement" required>
+                                <label class="form-check-label" for="exclusivityAgreement">
+                                    I understand that Genesis Storm maintains strict exclusivity standards and that approval is not guaranteed.
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-veblen-primary" onclick="submitAccessRequest()">
+                    <i class="fas fa-paper-plane me-2"></i>Submit Application
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.hero-section {
+    position: relative;
+    background: linear-gradient(135deg, 
+        rgba(30, 58, 138, 0.9), 
+        rgba(124, 58, 237, 0.9),
+        rgba(251, 191, 36, 0.2)
+    );
+    border-radius: 25px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 0h100v100H0z" fill="none"/><path d="M25 25h50v50H25z" fill="rgba(255,255,255,0.05)"/></svg>');
+    opacity: 0.3;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    color: var(--genesis-gold);
+    margin-bottom: 1rem;
+}
+
+.hero-description {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.alert-veblen {
+    background: linear-gradient(135deg, rgba(255, 193, 7, 0.2), rgba(255, 87, 34, 0.2));
+    border: 1px solid rgba(255, 193, 7, 0.3);
+    border-radius: 15px;
+}
+
+.market-mood-indicator {
+    text-align: center;
+}
+
+.mood-gauge {
+    width: 100px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0 auto 0.5rem;
+}
+
+.mood-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff4444, #ffaa00, #00dd88);
+    transition: width 0.3s ease;
+}
+
+.veblen-product-card {
+    background: linear-gradient(145deg, 
+        rgba(30, 58, 138, 0.3), 
+        rgba(124, 58, 237, 0.3),
+        rgba(251, 191, 36, 0.1)
+    );
+    border: 2px solid rgba(251, 191, 36, 0.3);
+    border-radius: 25px;
+    backdrop-filter: blur(20px);
+    padding: 2rem;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.veblen-product-card:hover {
+    border-color: var(--genesis-gold);
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(251, 191, 36, 0.2);
+}
+
+.veblen-product-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--genesis-gold), rgba(251, 191, 36, 0.5));
+}
+
+.product-header {
+    margin-bottom: 2rem;
+}
+
+.product-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-badge.ultra-rare {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    color: white;
+}
+
+.status-badge.exclusive {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+}
+
+.status-badge.founders {
+    background: linear-gradient(45deg, var(--genesis-gold), #f39c12);
+    color: black;
+}
+
+.status-badge.limited {
+    background: linear-gradient(45deg, #48cae4, #0077b6);
+    color: white;
+}
+
+.scarcity-indicator {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.product-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--genesis-gold);
+    margin-bottom: 0.5rem;
+}
+
+.luxury-positioning {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-style: italic;
+}
+
+.status-signals h6, .pricing-tiers h6, .exclusivity-factors h6 {
+    color: var(--genesis-gold);
+    margin-bottom: 1rem;
+}
+
+.signals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.5rem;
+}
+
+.signal-item {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.signal-item i {
+    color: var(--genesis-gold);
+    margin-right: 0.5rem;
+}
+
+.tiers-container {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.tier-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.tier-option:hover, .tier-option.recommended {
+    background: rgba(251, 191, 36, 0.1);
+    border-color: var(--genesis-gold);
+}
+
+.tier-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tier-name {
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.recommended-badge {
+    background: var(--genesis-gold);
+    color: black;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 10px;
+}
+
+.tier-price {
+    text-align: right;
+}
+
+.price-amount {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--genesis-gold);
+    display: block;
+}
+
+.price-period {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.factors-list {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.factor-item {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+}
+
+.factor-item i {
+    margin-right: 0.75rem;
+}
+
+.btn-veblen-primary {
+    background: linear-gradient(45deg, var(--genesis-gold), #f39c12);
+    border: none;
+    color: black;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-veblen-primary:hover {
+    background: linear-gradient(45deg, #f39c12, var(--genesis-gold));
+    color: black;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(251, 191, 36, 0.3);
+}
+
+.btn-outline-gold {
+    border: 2px solid var(--genesis-gold);
+    color: var(--genesis-gold);
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-gold:hover {
+    background: var(--genesis-gold);
+    color: black;
+}
+
+.application-process-card {
+    background: linear-gradient(145deg, rgba(30, 58, 138, 0.2), rgba(124, 58, 237, 0.2));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    padding: 3rem 2rem;
+}
+
+.process-step {
+    padding: 1.5rem 1rem;
+    text-align: center;
+}
+
+.step-number {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, var(--genesis-gold), #f39c12);
+    color: black;
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+}
+
+.process-step h6 {
+    color: var(--genesis-gold);
+    margin-bottom: 0.5rem;
+}
+
+.veblen-modal .modal-content {
+    background: linear-gradient(145deg, rgba(30, 58, 138, 0.95), rgba(124, 58, 237, 0.95));
+    border: 2px solid rgba(251, 191, 36, 0.3);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+}
+
+.veblen-modal .form-control, .veblen-modal .form-select {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    border-radius: 10px;
+}
+
+.veblen-modal .form-control:focus, .veblen-modal .form-select:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--genesis-gold);
+    box-shadow: 0 0 0 0.2rem rgba(251, 191, 36, 0.25);
+    color: #ffffff;
+}
+
+.veblen-modal .form-label {
+    color: var(--genesis-gold);
+    font-weight: 600;
+}
+
+.scarcity-timer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(90deg, rgba(255, 87, 34, 0.9), rgba(255, 152, 0, 0.9));
+    padding: 1rem;
+    text-align: center;
+    border-radius: 0 0 23px 23px;
+}
+
+.timer-header {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.time-unit {
+    text-align: center;
+}
+
+.time-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+}
+
+.time-label {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+</style>
+
+<script>
+let currentProduct = null;
+
+function requestAccess(productId) {
+    currentProduct = productId;
+    const modal = new bootstrap.Modal(document.getElementById('accessRequestModal'));
+    modal.show();
+}
+
+function viewDetails(productId) {
+    // Fetch and display detailed requirements
+    fetch(`/api/status-requirements/${productId}/genesis_tier`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showRequirementsModal(data.data);
+            }
+        })
+        .catch(error => {
+            console.error('Error fetching requirements:', error);
+        });
+}
+
+function showRequirementsModal(requirements) {
+    // Create and show requirements modal
+    console.log('Requirements:', requirements);
+    // Implementation would show detailed requirements modal
+}
+
+async function submitAccessRequest() {
+    const formData = {
+        product_id: currentProduct,
+        applicant_name: document.getElementById('applicantName').value,
+        applicant_email: document.getElementById('applicantEmail').value,
+        wallet_address: document.getElementById('walletAddress').value,
+        portfolio_value: document.getElementById('portfolioValue').value,
+        crypto_background: document.getElementById('cryptoBackground').value,
+        vision_statement: document.getElementById('visionStatement').value
+    };
+
+    try {
+        // Show loading state
+        const submitBtn = document.querySelector('[onclick="submitAccessRequest()"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Submitting...';
+        submitBtn.disabled = true;
+
+        // Simulate API call (would be real in production)
+        await new Promise(resolve => setTimeout(resolve, 2000));
+
+        // Show success
+        document.getElementById('accessFormContainer').innerHTML = `
+            <div class="text-center py-4">
+                <div class="success-icon mb-3">
+                    <i class="fas fa-check-circle" style="font-size: 4rem; color: var(--genesis-gold);"></i>
+                </div>
+                <h4 class="text-gradient">Application Submitted Successfully</h4>
+                <p class="mb-3">Thank you for your interest in Genesis Storm's exclusive collection.</p>
+                <div class="alert alert-info">
+                    <strong>Next Steps:</strong>
+                    <ul class="mb-0 mt-2 text-start">
+                        <li>Our team will review your application within 3-5 business days</li>
+                        <li>Wallet verification will be conducted automatically</li>
+                        <li>Qualified candidates will be contacted for the next phase</li>
+                        <li>Final approval decisions are made within 7-10 business days</li>
+                    </ul>
+                </div>
+                <p class="small text-muted">Application ID: ${Date.now()}</p>
+            </div>
+        `;
+
+        // Reset form after delay
+        setTimeout(() => {
+            const modal = bootstrap.Modal.getInstance(document.getElementById('accessRequestModal'));
+            modal.hide();
+            
+            // Reset form
+            setTimeout(() => {
+                document.getElementById('accessRequestForm').reset();
+                document.getElementById('accessFormContainer').innerHTML = document.getElementById('accessFormContainer').innerHTML;
+            }, 500);
+        }, 5000);
+
+    } catch (error) {
+        console.error('Error submitting application:', error);
+        alert('Application submission failed. Please try again.');
+        
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    }
+}
+
+// Initialize countdown timers
+document.addEventListener('DOMContentLoaded', function() {
+    const countdowns = document.querySelectorAll('.countdown');
+    countdowns.forEach(countdown => {
+        const endDate = new Date(countdown.dataset.end).getTime();
+        
+        const timer = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = endDate - now;
+            
+            if (distance < 0) {
+                clearInterval(timer);
+                countdown.innerHTML = '<div class="text-center">Offer Expired</div>';
+                return;
+            }
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            
+            const timeUnits = countdown.querySelectorAll('.time-value');
+            timeUnits[0].textContent = days;
+            timeUnits[1].textContent = hours;
+            timeUnits[2].textContent = minutes;
+        }, 1000);
+    });
+});
+</script>
+{% endblock %}

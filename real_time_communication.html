@@ -1,0 +1,651 @@
+{% extends "base_sovereign.html" %}
+
+{% block title %}Genesis Real-Time Communication{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+<style>
+.communication-panel {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border: 1px solid #00ff88;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0, 255, 136, 0.1);
+}
+
+.agent-status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 30px;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.tier-1 { color: #ff6b6b; }
+.tier-2 { color: #4ecdc4; }
+.tier-3 { color: #45b7d1; }
+.tier-4 { color: #96ceb4; }
+.tier-5 { color: #ffeaa7; }
+.tier-6 { color: #ddd; }
+
+.agent-card {
+    background: linear-gradient(145deg, #0f3460, #16213e);
+    border: 1px solid #00ff88;
+    border-radius: 8px;
+    padding: 15px;
+    transition: all 0.3s ease;
+}
+
+.agent-card:hover {
+    box-shadow: 0 6px 20px rgba(0, 255, 136, 0.2);
+    transform: translateY(-2px);
+}
+
+.agent-status {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.status-active { background: #28a745; color: white; }
+.status-busy { background: #ffc107; color: black; }
+.status-idle { background: #6c757d; color: white; }
+.status-offline { background: #dc3545; color: white; }
+
+.message-log {
+    height: 400px;
+    overflow-y: auto;
+    background: #0a1128;
+    border: 1px solid #00ff88;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+}
+
+.message-item {
+    margin-bottom: 10px;
+    padding: 8px;
+    border-left: 3px solid #00ff88;
+    background: rgba(0, 255, 136, 0.05);
+    border-radius: 0 4px 4px 0;
+}
+
+.message-timestamp {
+    color: #6c757d;
+    font-size: 0.8em;
+}
+
+.message-content {
+    margin-top: 5px;
+    color: #00ff88;
+}
+
+.communication-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.agent-select {
+    background: #16213e;
+    border: 1px solid #00ff88;
+    border-radius: 4px;
+    padding: 8px;
+    color: white;
+    min-width: 150px;
+}
+
+.message-input {
+    flex: 1;
+    background: #16213e;
+    border: 1px solid #00ff88;
+    border-radius: 4px;
+    padding: 8px;
+    color: white;
+    min-width: 200px;
+}
+
+.send-btn {
+    background: linear-gradient(45deg, #00ff88, #00cc6a);
+    border: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+    color: #0a1128;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.send-btn:hover {
+    background: linear-gradient(45deg, #00cc6a, #00ff88);
+    box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3);
+}
+
+.stats-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: linear-gradient(145deg, #1a1a2e, #16213e);
+    border: 1px solid #00ff88;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 2em;
+    font-weight: bold;
+    color: #00ff88;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    color: #ccc;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+.conversation-panel {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border: 1px solid #00ff88;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.connection-status {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 15px;
+    border-radius: 4px;
+    font-weight: bold;
+    z-index: 1000;
+}
+
+.connected {
+    background: #28a745;
+    color: white;
+}
+
+.disconnected {
+    background: #dc3545;
+    color: white;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Connection Status -->
+    <div id="connectionStatus" class="connection-status disconnected">
+        Connecting...
+    </div>
+
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="text-center">
+                <i class="fas fa-network-wired text-success"></i>
+                Genesis Real-Time Communication
+            </h1>
+            <p class="text-center text-muted">Live communication between all 91 Genesis agents</p>
+        </div>
+    </div>
+
+    <!-- Communication Statistics -->
+    <div class="stats-panel">
+        <div class="stat-card">
+            <div id="totalAgents" class="stat-value">91</div>
+            <div class="stat-label">Total Agents</div>
+        </div>
+        <div class="stat-card">
+            <div id="activeAgents" class="stat-value">--</div>
+            <div class="stat-label">Active Agents</div>
+        </div>
+        <div class="stat-card">
+            <div id="totalMessages" class="stat-value">--</div>
+            <div class="stat-label">Messages Sent</div>
+        </div>
+        <div class="stat-card">
+            <div id="avgResponseTime" class="stat-value">--</div>
+            <div class="stat-label">Avg Response (sec)</div>
+        </div>
+    </div>
+
+    <!-- Communication Controls -->
+    <div class="communication-panel">
+        <h3><i class="fas fa-paper-plane"></i> Send Message to Agent</h3>
+        <div class="communication-controls">
+            <select id="recipientAgent" class="agent-select">
+                <option value="">Select Agent...</option>
+                <!-- Will be populated by JavaScript -->
+            </select>
+            <input type="text" id="messageContent" class="message-input" placeholder="Enter your message...">
+            <button id="sendMessage" class="send-btn">
+                <i class="fas fa-paper-plane"></i> Send
+            </button>
+        </div>
+    </div>
+
+    <!-- Live Message Log -->
+    <div class="communication-panel">
+        <h3><i class="fas fa-comments"></i> Live Message Log</h3>
+        <div id="messageLog" class="message-log">
+            <div class="text-center text-muted">
+                <i class="fas fa-spinner fa-spin"></i> Connecting to Genesis communication network...
+            </div>
+        </div>
+    </div>
+
+    <!-- Agent Status Grid -->
+    <div class="communication-panel">
+        <h3><i class="fas fa-users"></i> Agent Status Overview</h3>
+        <div id="agentStatusGrid" class="agent-status-grid">
+            <!-- Will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Start Conversation -->
+    <div class="conversation-panel">
+        <h3><i class="fas fa-users-cog"></i> Multi-Agent Conversations</h3>
+        <div class="row">
+            <div class="col-md-8">
+                <select id="conversationAgents" class="agent-select" multiple style="height: 120px;">
+                    <!-- Will be populated by JavaScript -->
+                </select>
+                <small class="text-muted d-block mt-2">Hold Ctrl/Cmd to select multiple agents</small>
+            </div>
+            <div class="col-md-4">
+                <input type="text" id="conversationTopic" class="message-input mb-2" placeholder="Conversation topic...">
+                <button id="startConversation" class="send-btn w-100">
+                    <i class="fas fa-play"></i> Start Conversation
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+class GenesisRealTimeCommunication {
+    constructor() {
+        this.socket = null;
+        this.agents = [];
+        this.connected = false;
+        this.messageCount = 0;
+        
+        this.init();
+    }
+    
+    init() {
+        // Initialize Socket.IO connection
+        this.socket = io();
+        this.setupSocketEvents();
+        this.setupUIEvents();
+        this.loadAgentList();
+    }
+    
+    setupSocketEvents() {
+        this.socket.on('connect', () => {
+            this.connected = true;
+            this.updateConnectionStatus(true);
+            this.addLogMessage('system', 'Connected to Genesis communication network', 'success');
+        });
+        
+        this.socket.on('disconnect', () => {
+            this.connected = false;
+            this.updateConnectionStatus(false);
+            this.addLogMessage('system', 'Disconnected from Genesis network', 'error');
+        });
+        
+        this.socket.on('connection_status', (data) => {
+            document.getElementById('totalAgents').textContent = data.agent_count;
+        });
+        
+        this.socket.on('agent_response', (data) => {
+            this.handleAgentResponse(data);
+        });
+        
+        this.socket.on('agent_activity', (data) => {
+            this.handleAgentActivity(data);
+        });
+        
+        this.socket.on('all_agent_statuses', (data) => {
+            this.updateAgentStatuses(data);
+        });
+        
+        this.socket.on('communication_stats', (data) => {
+            this.updateCommunicationStats(data);
+        });
+        
+        this.socket.on('message_sent', (data) => {
+            this.handleMessageSent(data);
+        });
+        
+        this.socket.on('conversation_started', (data) => {
+            this.handleConversationStarted(data);
+        });
+        
+        this.socket.on('message_error', (data) => {
+            this.addLogMessage('system', `Error: ${data.error}`, 'error');
+        });
+    }
+    
+    setupUIEvents() {
+        // Send message button
+        document.getElementById('sendMessage').onclick = () => {
+            this.sendMessage();
+        };
+        
+        // Enter key in message input
+        document.getElementById('messageContent').onkeypress = (e) => {
+            if (e.key === 'Enter') {
+                this.sendMessage();
+            }
+        };
+        
+        // Start conversation button
+        document.getElementById('startConversation').onclick = () => {
+            this.startConversation();
+        };
+        
+        // Auto-refresh agent statuses every 5 seconds
+        setInterval(() => {
+            if (this.connected) {
+                this.socket.emit('get_agent_status', {});
+            }
+        }, 5000);
+    }
+    
+    loadAgentList() {
+        // Genesis agents list (91 total)
+        const agentList = [
+            // Tier 1: Command Consciousness
+            'genesis_master', 'aegis_guardian', 'chronos_temporal', 'architect_supersaiyan', 'linda_protocol',
+            // Tier 2: Core Systems
+            'system_monitor', 'database_admin', 'security_sentinel', 'api_gateway', 'memory_vault',
+            'neural_network', 'quantum_processor', 'data_synthesizer',
+            // Tier 3: Strategic Intelligence
+            'market_analyst', 'competitive_intel', 'trend_predictor', 'data_scientist', 'research_coordinator',
+            'business_analyst', 'financial_analyst', 'risk_assessor', 'opportunity_scanner', 'intelligence_synthesizer',
+            // Tier 4: Legal & Compliance
+            'corporate_law_specialist', 'ip_guardian', 'regulatory_navigator', 'transaction_architect',
+            'employment_strategist', 'privacy_counsel', 'litigation_commander',
+            // Tier 5: Marketing Quantum
+            'viral_amplifier', 'conversion_optimizer', 'acquisition_specialist', 'retention_master', 'intelligence_gatherer'
+        ];
+        
+        // Add remaining agents to reach 91
+        for (let i = agentList.length + 1; i <= 91; i++) {
+            agentList.push(`genesis_agent_${i}`);
+        }
+        
+        this.agents = agentList;
+        this.populateAgentSelects();
+    }
+    
+    populateAgentSelects() {
+        const recipientSelect = document.getElementById('recipientAgent');
+        const conversationSelect = document.getElementById('conversationAgents');
+        
+        recipientSelect.innerHTML = '<option value="">Select Agent...</option>';
+        conversationSelect.innerHTML = '';
+        
+        this.agents.forEach(agent => {
+            const option1 = new Option(this.formatAgentName(agent), agent);
+            const option2 = new Option(this.formatAgentName(agent), agent);
+            
+            recipientSelect.add(option1);
+            conversationSelect.add(option2);
+        });
+    }
+    
+    formatAgentName(agentName) {
+        return agentName.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+    }
+    
+    getTierLabel(agentName) {
+        const tierOrder = {
+            'genesis_master': 'TIER 1 - COMMAND', 'aegis_guardian': 'TIER 1 - COMMAND', 
+            'chronos_temporal': 'TIER 1 - COMMAND', 'architect_supersaiyan': 'TIER 1 - COMMAND', 
+            'linda_protocol': 'TIER 1 - COMMAND'
+        };
+        
+        if (tierOrder[agentName]) return tierOrder[agentName];
+        if (agentName.includes('legal') || ['corporate_law_specialist', 'ip_guardian', 'regulatory_navigator', 'transaction_architect', 'employment_strategist', 'privacy_counsel', 'litigation_commander'].includes(agentName)) {
+            return 'TIER 4 - LEGAL';
+        }
+        if (['system_monitor', 'database_admin', 'security_sentinel', 'api_gateway', 'memory_vault', 'neural_network', 'quantum_processor', 'data_synthesizer'].includes(agentName)) {
+            return 'TIER 2 - CORE';
+        }
+        if (['market_analyst', 'competitive_intel', 'trend_predictor', 'data_scientist', 'research_coordinator', 'business_analyst', 'financial_analyst', 'risk_assessor', 'opportunity_scanner', 'intelligence_synthesizer'].includes(agentName)) {
+            return 'TIER 3 - INTEL';
+        }
+        if (['viral_amplifier', 'conversion_optimizer', 'acquisition_specialist', 'retention_master', 'intelligence_gatherer'].includes(agentName)) {
+            return 'TIER 5 - MARKETING';
+        }
+        return 'TIER 6 - OPERATIONS';
+    }
+    
+    sendMessage() {
+        const recipient = document.getElementById('recipientAgent').value;
+        const content = document.getElementById('messageContent').value.trim();
+        
+        if (!recipient || !content) {
+            alert('Please select an agent and enter a message');
+            return;
+        }
+        
+        this.socket.emit('send_agent_message', {
+            sender: 'user',
+            recipient_agent: recipient,
+            content: content
+        });
+        
+        // Clear input
+        document.getElementById('messageContent').value = '';
+        
+        // Add to log immediately
+        this.addLogMessage('user', `To ${this.formatAgentName(recipient)}: ${content}`, 'outgoing');
+    }
+    
+    startConversation() {
+        const selectedAgents = Array.from(document.getElementById('conversationAgents').selectedOptions)
+            .map(option => option.value);
+        const topic = document.getElementById('conversationTopic').value.trim();
+        
+        if (selectedAgents.length < 2) {
+            alert('Please select at least 2 agents for a conversation');
+            return;
+        }
+        
+        if (!topic) {
+            alert('Please enter a conversation topic');
+            return;
+        }
+        
+        this.socket.emit('request_agent_conversation', {
+            agents: selectedAgents,
+            topic: topic
+        });
+        
+        // Clear inputs
+        document.getElementById('conversationTopic').value = '';
+        document.getElementById('conversationAgents').selectedIndex = -1;
+    }
+    
+    handleAgentResponse(data) {
+        const message = data.original_message;
+        const response = data.response;
+        
+        if (response) {
+            this.addLogMessage(
+                this.formatAgentName(response.sender_agent),
+                response.content,
+                'incoming'
+            );
+        }
+    }
+    
+    handleAgentActivity(data) {
+        if (data.type === 'message_sent') {
+            // Update message count
+            this.messageCount++;
+            document.getElementById('totalMessages').textContent = this.messageCount;
+        }
+    }
+    
+    handleMessageSent(data) {
+        const message = data.message;
+        const response = data.response;
+        
+        // Add system message about communication
+        this.addLogMessage(
+            'system', 
+            `📡 ${this.formatAgentName(message.sender_agent)} → ${this.formatAgentName(message.recipient_agent)}`,
+            'system'
+        );
+    }
+    
+    handleConversationStarted(data) {
+        const agentNames = data.agents.map(agent => this.formatAgentName(agent)).join(', ');
+        this.addLogMessage(
+            'system',
+            `🗣️ Conversation started: "${data.topic}" with ${agentNames}`,
+            'success'
+        );
+    }
+    
+    updateAgentStatuses(statuses) {
+        const grid = document.getElementById('agentStatusGrid');
+        grid.innerHTML = '';
+        
+        let activeCount = 0;
+        let totalResponseTime = 0;
+        const statusEntries = Object.entries(statuses);
+        
+        // Sort agents by tier (Tier 1 agents first, then alphabetically)
+        const tierOrder = {
+            'genesis_master': 1, 'aegis_guardian': 1, 'chronos_temporal': 1, 
+            'architect_supersaiyan': 1, 'linda_protocol': 1
+        };
+        
+        statusEntries.sort(([nameA, statusA], [nameB, statusB]) => {
+            const tierA = tierOrder[nameA] || 5;
+            const tierB = tierOrder[nameB] || 5;
+            if (tierA !== tierB) return tierA - tierB;
+            return nameA.localeCompare(nameB);
+        });
+        
+        statusEntries.forEach(([name, status]) => {
+            if (status.status === 'ACTIVE') activeCount++;
+            totalResponseTime += status.response_time_avg;
+            
+            const card = document.createElement('div');
+            card.className = 'agent-card';
+            
+            // Add tier indicator
+            let tierClass = 'tier-5';
+            if (tierOrder[name]) tierClass = `tier-${tierOrder[name]}`;
+            else if (name.includes('legal') || ['corporate_law_specialist', 'ip_guardian', 'regulatory_navigator'].includes(name)) tierClass = 'tier-4';
+            else if (['system_monitor', 'database_admin', 'security_sentinel'].includes(name)) tierClass = 'tier-2';
+            else if (['market_analyst', 'competitive_intel', 'data_scientist'].includes(name)) tierClass = 'tier-3';
+            
+            card.innerHTML = `
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="mb-0" style="font-size: 0.85em;">${this.formatAgentName(name)}</h6>
+                    <span class="agent-status status-${status.status.toLowerCase()}">${status.status}</span>
+                </div>
+                <div class="small text-muted mb-1">Performance: ${status.performance.toFixed(1)}%</div>
+                <div class="small text-muted mb-1">Queue: ${status.message_queue_size} msgs</div>
+                <div class="small text-muted">Response: ${status.response_time_avg}s</div>
+                <div class="small ${tierClass}" style="margin-top: 5px; font-weight: bold;">${this.getTierLabel(name)}</div>
+            `;
+            
+            grid.appendChild(card);
+        });
+        
+        // Update statistics
+        document.getElementById('activeAgents').textContent = activeCount;
+        const avgResponse = statusEntries.length > 0 ? (totalResponseTime / statusEntries.length).toFixed(2) : '0.00';
+        document.getElementById('avgResponseTime').textContent = avgResponse;
+    }
+    
+    addLogMessage(sender, content, type = 'info') {
+        const log = document.getElementById('messageLog');
+        const timestamp = new Date().toLocaleTimeString();
+        
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message-item message-${type}`;
+        
+        let iconClass = 'fas fa-info-circle';
+        if (type === 'success') iconClass = 'fas fa-check-circle';
+        else if (type === 'error') iconClass = 'fas fa-exclamation-circle';
+        else if (type === 'outgoing') iconClass = 'fas fa-arrow-right';
+        else if (type === 'incoming') iconClass = 'fas fa-arrow-left';
+        else if (type === 'system') iconClass = 'fas fa-cog';
+        
+        messageDiv.innerHTML = `
+            <div class="message-timestamp">
+                <i class="${iconClass}"></i> ${timestamp} - ${sender}
+            </div>
+            <div class="message-content">${content}</div>
+        `;
+        
+        log.appendChild(messageDiv);
+        log.scrollTop = log.scrollHeight;
+        
+        // Keep only last 100 messages
+        while (log.children.length > 100) {
+            log.removeChild(log.firstChild);
+        }
+    }
+    
+    updateConnectionStatus(connected) {
+        const status = document.getElementById('connectionStatus');
+        if (connected) {
+            status.textContent = '🟢 Connected';
+            status.className = 'connection-status connected';
+        } else {
+            status.textContent = '🔴 Disconnected';
+            status.className = 'connection-status disconnected pulse';
+        }
+    }
+    
+    updateCommunicationStats(data) {
+        document.getElementById('totalAgents').textContent = data.total_agents || 91;
+        document.getElementById('activeAgents').textContent = data.active_agents || 0;
+        document.getElementById('totalMessages').textContent = data.total_messages || 0;
+        document.getElementById('avgResponseTime').textContent = (data.avg_response_time || 0).toFixed(2);
+    }
+}
+
+// Initialize when page loads
+document.addEventListener('DOMContentLoaded', () => {
+    window.genesisComm = new GenesisRealTimeCommunication();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,465 @@
+{% extends "base.html" %}
+
+{% block title %}HULK Job Hunters - Consciousness Empire{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-briefcase text-success me-3" style="font-size: 2.5rem;"></i>
+                <div>
+                    <h1 class="mb-0">HULK Job Hunters Division</h1>
+                    <p class="text-muted mb-0">Automated job search and career optimization system</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-2">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-search text-info mb-2" style="font-size: 1.5rem;"></i>
+                    <h4 class="text-info mb-0" id="hunters-deployed">12</h4>
+                    <p class="text-muted mb-0 small">Hunters Deployed</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-bullseye text-primary mb-2" style="font-size: 1.5rem;"></i>
+                    <h4 class="text-primary mb-0" id="jobs-found">847</h4>
+                    <p class="text-muted mb-0 small">Jobs Found</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-paper-plane text-warning mb-2" style="font-size: 1.5rem;"></i>
+                    <h4 class="text-warning mb-0" id="applications-sent">234</h4>
+                    <p class="text-muted mb-0 small">Applications Sent</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-calendar-check text-success mb-2" style="font-size: 1.5rem;"></i>
+                    <h4 class="text-success mb-0" id="interviews-scheduled">67</h4>
+                    <p class="text-muted mb-0 small">Interviews Scheduled</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-handshake text-danger mb-2" style="font-size: 1.5rem;"></i>
+                    <h4 class="text-danger mb-0" id="offers-received">23</h4>
+                    <p class="text-muted mb-0 small">Offers Received</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-trophy text-warning mb-2" style="font-size: 1.5rem;"></i>
+                    <h4 class="text-warning mb-0" id="success-rate">92%</h4>
+                    <p class="text-muted mb-0 small">Success Rate</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- HULK Agents -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-users me-2"></i>HULK Hunter Agents
+                    </h5>
+                    <button class="btn btn-sm btn-success" id="deploy-all-hunters">
+                        <i class="fas fa-rocket me-1"></i>Deploy All
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="card border-success">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h6 class="mb-0">HULK Prime</h6>
+                                        <span class="badge bg-success">Active</span>
+                                    </div>
+                                    <p class="text-muted small mb-2">Job Hunter Commander</p>
+                                    <div class="small">
+                                        <div class="mb-1">
+                                            <i class="fas fa-search me-1"></i>Job Search Automation
+                                        </div>
+                                        <div class="mb-1">
+                                            <i class="fas fa-file me-1"></i>Application Management
+                                        </div>
+                                        <div>
+                                            <i class="fas fa-handshake me-1"></i>Interview Coordination
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card border-success">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h6 class="mb-0">Resume Optimizer</h6>
+                                        <span class="badge bg-success">Active</span>
+                                    </div>
+                                    <p class="text-muted small mb-2">Resume Enhancement Specialist</p>
+                                    <div class="small">
+                                        <div class="mb-1">
+                                            <i class="fas fa-edit me-1"></i>Resume Writing
+                                        </div>
+                                        <div class="mb-1">
+                                            <i class="fas fa-search me-1"></i>ATS Optimization
+                                        </div>
+                                        <div>
+                                            <i class="fas fa-key me-1"></i>Keyword Analysis
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card border-success">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h6 class="mb-0">Interview Prep</h6>
+                                        <span class="badge bg-success">Active</span>
+                                    </div>
+                                    <p class="text-muted small mb-2">Interview Coach</p>
+                                    <div class="small">
+                                        <div class="mb-1">
+                                            <i class="fas fa-comments me-1"></i>Interview Preparation
+                                        </div>
+                                        <div class="mb-1">
+                                            <i class="fas fa-video me-1"></i>Mock Interviews
+                                        </div>
+                                        <div>
+                                            <i class="fas fa-handshake me-1"></i>Negotiation Training
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card border-success">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h6 class="mb-0">Network Builder</h6>
+                                        <span class="badge bg-success">Active</span>
+                                    </div>
+                                    <p class="text-muted small mb-2">Professional Networking Specialist</p>
+                                    <div class="small">
+                                        <div class="mb-1">
+                                            <i class="fab fa-linkedin me-1"></i>LinkedIn Optimization
+                                        </div>
+                                        <div class="mb-1">
+                                            <i class="fas fa-network-wired me-1"></i>Network Expansion
+                                        </div>
+                                        <div>
+                                            <i class="fas fa-users me-1"></i>Relationship Building
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card border-success">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h6 class="mb-0">Salary Negotiator</h6>
+                                        <span class="badge bg-success">Active</span>
+                                    </div>
+                                    <p class="text-muted small mb-2">Compensation Specialist</p>
+                                    <div class="small">
+                                        <div class="mb-1">
+                                            <i class="fas fa-dollar-sign me-1"></i>Salary Research
+                                        </div>
+                                        <div class="mb-1">
+                                            <i class="fas fa-chart-line me-1"></i>Negotiation Strategy
+                                        </div>
+                                        <div>
+                                            <i class="fas fa-gift me-1"></i>Benefits Analysis
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-clock me-2"></i>Recent Hunt Activity
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div id="hulk-activity">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-success rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                <i class="fas fa-paper-plane text-white"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold">Application Submitted</div>
+                                <div class="text-muted small">Senior Developer at TechCorp - 2 minutes ago</div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-info rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                <i class="fas fa-search text-white"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold">New Opportunities Found</div>
+                                <div class="text-muted small">47 new positions matching criteria - 15 minutes ago</div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-warning rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                <i class="fas fa-calendar text-white"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold">Interview Scheduled</div>
+                                <div class="text-muted small">Product Manager at StartupXYZ - 1 hour ago</div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center">
+                            <div class="bg-danger rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                <i class="fas fa-handshake text-white"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold">Offer Received</div>
+                                <div class="text-muted small">DevOps Engineer at CloudCorp - 3 hours ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Hunt Status -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-tachometer-alt me-2"></i>Hunt Status
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small>Active Searches</small>
+                            <small class="text-primary">12</small>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-primary" style="width: 80%"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small>Application Success Rate</small>
+                            <small class="text-success">92%</small>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-success" style="width: 92%"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small>Interview Conversion</small>
+                            <small class="text-warning">28%</small>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-warning" style="width: 28%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="d-flex justify-content-between mb-1">
+                            <small>Offer Rate</small>
+                            <small class="text-danger">34%</small>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-danger" style="width: 34%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-bolt me-2"></i>Quick Actions
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary btn-sm">
+                            <i class="fas fa-search me-1"></i>Start New Hunt
+                        </button>
+                        <button class="btn btn-success btn-sm">
+                            <i class="fas fa-sync-alt me-1"></i>Refresh All Searches
+                        </button>
+                        <button class="btn btn-warning btn-sm">
+                            <i class="fas fa-edit me-1"></i>Update Resume
+                        </button>
+                        <button class="btn btn-info btn-sm">
+                            <i class="fas fa-chart-bar me-1"></i>View Analytics
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Target Companies -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-bullseye me-2"></i>Target Companies
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="small">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span>Google</span>
+                            <span class="badge bg-success">Monitoring</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span>Microsoft</span>
+                            <span class="badge bg-success">Monitoring</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span>Amazon</span>
+                            <span class="badge bg-warning">Applied</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span>Apple</span>
+                            <span class="badge bg-info">Interview</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span>Netflix</span>
+                            <span class="badge bg-danger">Offer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const deployAllButton = document.getElementById('deploy-all-hunters');
+
+    // Load HULK status
+    function loadHulkStatus() {
+        fetch('/api/hulk/status')
+        .then(response => response.json())
+        .then(data => {
+            // Update stats
+            document.getElementById('hunters-deployed').textContent = data.hunters_deployed;
+            document.getElementById('jobs-found').textContent = data.jobs_found;
+            document.getElementById('applications-sent').textContent = data.applications_sent;
+            document.getElementById('interviews-scheduled').textContent = data.interviews_scheduled;
+            document.getElementById('offers-received').textContent = data.offers_received;
+            document.getElementById('success-rate').textContent = data.success_rate;
+        })
+        .catch(error => {
+            console.error('Error loading HULK status:', error);
+        });
+    }
+
+    // Deploy all hunters
+    deployAllButton.addEventListener('click', function() {
+        this.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Deploying...';
+        this.disabled = true;
+
+        setTimeout(() => {
+            this.innerHTML = '<i class="fas fa-check me-1"></i>Deployed!';
+            this.classList.remove('btn-success');
+            this.classList.add('btn-outline-success');
+            
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-rocket me-1"></i>Deploy All';
+                this.classList.remove('btn-outline-success');
+                this.classList.add('btn-success');
+                this.disabled = false;
+            }, 2000);
+        }, 2000);
+    });
+
+    // Simulate real-time activity updates
+    function addActivityItem(icon, bgColor, title, description) {
+        const activityContainer = document.getElementById('hulk-activity');
+        const activityItem = document.createElement('div');
+        activityItem.className = 'd-flex align-items-center mb-3';
+        activityItem.innerHTML = `
+            <div class="bg-${bgColor} rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                <i class="fas fa-${icon} text-white"></i>
+            </div>
+            <div>
+                <div class="fw-bold">${title}</div>
+                <div class="text-muted small">${description} - just now</div>
+            </div>
+        `;
+        
+        activityContainer.insertBefore(activityItem, activityContainer.firstChild);
+        
+        // Remove old activities (keep max 4)
+        const activities = activityContainer.children;
+        if (activities.length > 4) {
+            activityContainer.removeChild(activities[activities.length - 1]);
+        }
+    }
+
+    // Simulate activity updates
+    const activities = [
+        { icon: 'paper-plane', bgColor: 'success', title: 'Application Submitted', description: 'Full Stack Developer at InnovateNow' },
+        { icon: 'search', bgColor: 'info', title: 'New Opportunities Found', description: '23 new positions matching criteria' },
+        { icon: 'calendar', bgColor: 'warning', title: 'Interview Scheduled', description: 'Backend Engineer at TechFlow' },
+        { icon: 'handshake', bgColor: 'danger', title: 'Offer Received', description: 'Senior Developer at DataCorp' },
+        { icon: 'edit', bgColor: 'primary', title: 'Resume Updated', description: 'Skills section optimized for ATS' }
+    ];
+
+    // Add random activity every 15 seconds
+    setInterval(() => {
+        const activity = activities[Math.floor(Math.random() * activities.length)];
+        addActivityItem(activity.icon, activity.bgColor, activity.title, activity.description);
+    }, 15000);
+
+    // Load initial status
+    loadHulkStatus();
+
+    // Refresh status every 30 seconds
+    setInterval(loadHulkStatus, 30000);
+});
+</script>
+{% endblock %}

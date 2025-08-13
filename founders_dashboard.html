@@ -1,0 +1,290 @@
+{% extends "base.html" %}
+
+{% block title %}Genesis Founders - Exclusive Dashboard{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="container-fluid bg-gradient-dark text-white py-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col">
+                <h1 class="h2 mb-0">
+                    <i class="fas fa-crown text-warning me-2"></i>
+                    Founders Exclusive Dashboard
+                </h1>
+                <p class="mb-0 text-light">Welcome to the Genesis Empire inner circle</p>
+            </div>
+            <div class="col-auto">
+                <span class="badge bg-warning text-dark fs-6">FOUNDERS ACCESS</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid py-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-3 mb-4">
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <h6 class="mb-0"><i class="fas fa-user-crown me-2"></i>Founder Status</h6>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-3">
+                        <i class="fas fa-crown text-warning" style="font-size: 3rem;"></i>
+                        <h5 class="mt-2">Elite Member</h5>
+                        <p class="text-muted">Lifetime Access Granted</p>
+                    </div>
+                    <hr>
+                    <div class="mb-3">
+                        <h6 class="text-warning">Your Benefits</h6>
+                        <ul class="list-unstyled small">
+                            <li><i class="fas fa-check text-success me-1"></i> Unlimited Genesis Library</li>
+                            <li><i class="fas fa-check text-success me-1"></i> 15 AI Voice Credits/month</li>
+                            <li><i class="fas fa-check text-success me-1"></i> Private Community</li>
+                            <li><i class="fas fa-check text-success me-1"></i> Monthly Leadership Calls</li>
+                            <li><i class="fas fa-check text-success me-1"></i> 20% Service Discounts</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-bolt me-2"></i>Quick Actions</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('audiobook_studio.dashboard') }}" class="btn btn-primary btn-sm">
+                            <i class="fas fa-headphones me-1"></i> Audiobook Studio
+                        </a>
+                        <a href="{{ url_for('codemaster.dashboard') }}" class="btn btn-info btn-sm">
+                            <i class="fas fa-code me-1"></i> CodeMaster
+                        </a>
+                        <a href="#" class="btn btn-success btn-sm">
+                            <i class="fas fa-users me-1"></i> Founders Community
+                        </a>
+                        <a href="#" class="btn btn-warning btn-sm">
+                            <i class="fas fa-calendar me-1"></i> Book Leadership Call
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-9">
+            <!-- Welcome Message -->
+            <div class="alert alert-warning border-warning">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-crown text-warning me-3" style="font-size: 2rem;"></i>
+                    <div>
+                        <h5 class="alert-heading mb-1">Welcome to the Genesis Founders Circle!</h5>
+                        <p class="mb-0">You're part of an exclusive group of visionaries building the future of AI-powered content creation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="row mb-4">
+                <div class="col-md-3 mb-3">
+                    <div class="card bg-primary text-white">
+                        <div class="card-body text-center">
+                            <i class="fas fa-infinity mb-2" style="font-size: 2rem;"></i>
+                            <h4 class="mb-1">∞</h4>
+                            <p class="mb-0">Lifetime Access</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card bg-success text-white">
+                        <div class="card-body text-center">
+                            <i class="fas fa-microphone mb-2" style="font-size: 2rem;"></i>
+                            <h4 class="mb-1">15</h4>
+                            <p class="mb-0">Voice Credits/month</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card bg-warning text-dark">
+                        <div class="card-body text-center">
+                            <i class="fas fa-percentage mb-2" style="font-size: 2rem;"></i>
+                            <h4 class="mb-1">20%</h4>
+                            <p class="mb-0">Service Discount</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card bg-info text-white">
+                        <div class="card-body text-center">
+                            <i class="fas fa-robot mb-2" style="font-size: 2rem;"></i>
+                            <h4 class="mb-1">91</h4>
+                            <p class="mb-0">AI Agents Access</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Showcase -->
+            <div class="row">
+                <!-- Exclusive Features -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card h-100 border-warning">
+                        <div class="card-header bg-warning text-dark">
+                            <h5 class="mb-0"><i class="fas fa-star me-2"></i>Exclusive Features</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <h6 class="text-warning">Premium AI Voice Generation</h6>
+                                <p class="text-muted mb-2">Access to the most advanced voice synthesis technology</p>
+                                <div class="progress mb-2">
+                                    <div class="progress-bar bg-warning" style="width: 85%"></div>
+                                </div>
+                                <small class="text-muted">15 credits available this month</small>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <h6 class="text-primary">Genesis Library Access</h6>
+                                <p class="text-muted mb-2">Unlimited access to all content and future releases</p>
+                                <span class="badge bg-success">Unlimited</span>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <h6 class="text-info">Priority Support</h6>
+                                <p class="text-muted mb-2">Direct line to the Genesis team</p>
+                                <span class="badge bg-info">4hr Response</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Community & Calls -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card h-100 border-success">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0"><i class="fas fa-users me-2"></i>Community & Calls</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <h6 class="text-success">Next Leadership Call</h6>
+                                <p class="text-muted mb-2">Monthly strategy session with Genesis leadership</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="text-muted">August 15, 2025 - 2:00 PM EST</span>
+                                    <button class="btn btn-success btn-sm">Join Call</button>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <h6 class="text-primary">Founders Forum</h6>
+                                <p class="text-muted mb-2">Connect with fellow founders and share insights</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="text-muted">847 active founders</span>
+                                    <button class="btn btn-primary btn-sm">Visit Forum</button>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <h6 class="text-warning">Revenue Opportunities</h6>
+                                <p class="text-muted mb-2">Exclusive partnership and referral programs</p>
+                                <button class="btn btn-warning btn-sm">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-history me-2"></i>Recent Activity</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-headphones text-primary me-2"></i>
+                                <strong>Audiobook Generated:</strong> "AI Revolution Insights"
+                            </div>
+                            <small class="text-muted">2 hours ago</small>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-code text-info me-2"></i>
+                                <strong>CodeMaster Session:</strong> Python debugging with Claude
+                            </div>
+                            <small class="text-muted">1 day ago</small>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-users text-success me-2"></i>
+                                <strong>Forum Post:</strong> "Voice cloning best practices"
+                            </div>
+                            <small class="text-muted">3 days ago</small>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-crown text-warning me-2"></i>
+                                <strong>Welcome:</strong> Joined Genesis Founders Club
+                            </div>
+                            <small class="text-muted">1 week ago</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.bg-gradient-dark {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+.card {
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.btn-sm {
+    font-size: 0.875rem;
+}
+</style>
+
+<script>
+// Add some interactive elements
+document.addEventListener('DOMContentLoaded', function() {
+    // Animate progress bars
+    const progressBars = document.querySelectorAll('.progress-bar');
+    progressBars.forEach(bar => {
+        const width = bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => {
+            bar.style.width = width;
+            bar.style.transition = 'width 1s ease-in-out';
+        }, 100);
+    });
+    
+    // Add click effects to action buttons
+    const actionButtons = document.querySelectorAll('.btn');
+    actionButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            if (this.href === '#') {
+                e.preventDefault();
+                // Add a temporary "coming soon" effect
+                const originalText = this.textContent;
+                this.textContent = 'Coming Soon!';
+                this.disabled = true;
+                setTimeout(() => {
+                    this.textContent = originalText;
+                    this.disabled = false;
+                }, 2000);
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

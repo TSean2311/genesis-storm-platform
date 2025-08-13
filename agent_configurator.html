@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Configurator - Drag & Drop Interface | Genesis Storm</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.css" rel="stylesheet">
+    <style>
+        .configurator-gradient {
+            background: linear-gradient(135deg, #0d1421 0%, #1a2332 25%, #2a1810 50%, #3d2a47 75%, #1a2332 100%);
+            min-height: 100vh;
+        }
+        
+        .agent-palette {
+            background: rgba(13, 20, 33, 0.9);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+        
+        .agent-workspace {
+            background: rgba(26, 35, 50, 0.9);
+            border: 2px dashed rgba(255, 215, 0, 0.5);
+            border-radius: 12px;
+            min-height: 70vh;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .agent-workspace.drag-over {
+            border-color: #ffd700;
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        .agent-card {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 165, 0, 0.1));
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 8px;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            cursor: grab;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+        
+        .agent-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+            border-color: #ffd700;
+        }
+        
+        .agent-card:active {
+            cursor: grabbing;
+        }
+        
+        .agent-card.dragging {
+            opacity: 0.5;
+            transform: rotate(5deg);
+        }
+        
+        .deployed-agent {
+            background: linear-gradient(135deg, rgba(0, 255, 127, 0.2), rgba(0, 191, 255, 0.2));
+            border: 1px solid rgba(0, 255, 127, 0.6);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.8rem;
+            position: relative;
+            cursor: move;
+            display: inline-block;
+            min-width: 200px;
+        }
+        
+        .deployed-agent:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 25px rgba(0, 255, 127, 0.4);
+        }
+        
+        .agent-type-core { border-left: 4px solid #00ff7f; }
+        .agent-type-specialized { border-left: 4px solid #ffd700; }
+        .agent-type-audiobook { border-left: 4px solid #ff6b35; }
+        .agent-type-legal { border-left: 4px solid #9d4edd; }
+        .agent-type-marketing { border-left: 4px solid #f72585; }
+        .agent-type-technical { border-left: 4px solid #4cc9f0; }
+        
+        .agent-connections {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .connection-line {
+            stroke: rgba(255, 215, 0, 0.6);
+            stroke-width: 2;
+            fill: none;
+            stroke-dasharray: 5,5;
+            animation: dash 2s linear infinite;
+        }
+        
+        @keyframes dash {
+            to { stroke-dashoffset: -10; }
+        }
+        
+        .agent-stats {
+            font-size: 0.8rem;
+            color: #aaa;
+            margin-top: 0.3rem;
+        }
+        
+        .deployment-zone {
+            background: rgba(0, 255, 127, 0.05);
+            border: 2px dashed rgba(0, 255, 127, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            text-align: center;
+            color: #00ff7f;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .deployment-zone.drag-over {
+            border-color: #00ff7f;
+            background: rgba(0, 255, 127, 0.2);
+        }
+        
+        .agent-details-panel {
+            background: rgba(13, 20, 33, 0.95);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            max-width: 500px;
+            width: 90%;
+            display: none;
+        }
+        
+        .connection-point {
+            width: 12px;
+            height: 12px;
+            background: #ffd700;
+            border-radius: 50%;
+            position: absolute;
+            cursor: crosshair;
+        }
+        
+        .connection-point.input {
+            left: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .connection-point.output {
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .toolbar {
+            background: rgba(13, 20, 33, 0.9);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .search-box {
+            background: rgba(26, 35, 50, 0.8);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 6px;
+            padding: 0.5rem;
+            color: #fff;
+            width: 100%;
+        }
+        
+        .search-box:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.2);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            color: #ffd700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: rgba(255, 215, 0, 0.3);
+            border-color: #ffd700;
+        }
+        
+        .workspace-stats {
+            background: rgba(0, 255, 127, 0.1);
+            border: 1px solid rgba(0, 255, 127, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .save-configuration {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #00ff7f, #00d4aa);
+            border: none;
+            color: #000;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 255, 127, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .save-configuration:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 30px rgba(0, 255, 127, 0.6);
+        }
+        
+        .mini-map {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 200px;
+            height: 150px;
+            background: rgba(13, 20, 33, 0.9);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            padding: 0.5rem;
+            font-size: 0.7rem;
+        }
+        
+        .performance-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-left: 0.5rem;
+        }
+        
+        .performance-high { background: #00ff7f; }
+        .performance-medium { background: #ffd700; }
+        .performance-low { background: #ff6b35; }
+        
+        .agent-hierarchy {
+            position: relative;
+        }
+        
+        .hierarchy-level {
+            margin-left: 1rem;
+            border-left: 1px solid rgba(255, 215, 0, 0.2);
+            padding-left: 1rem;
+        }
+    </style>
+</head>
+<body class="configurator-gradient">
+    <div class="container-fluid">
+        <!-- Header -->
+        <div class="text-center py-3 border-bottom border-warning">
+            <h1 class="display-6 text-warning mb-0">
+                <i class="fas fa-robot"></i> Agent Configurator
+            </h1>
+            <p class="text-light">Drag & Drop Interface for Genesis Storm Agents</p>
+        </div>
+
+        <div class="row mt-3">
+            <!-- Agent Palette -->
+            <div class="col-md-3">
+                <div class="agent-palette">
+                    <div class="toolbar">
+                        <input type="text" class="search-box" id="agentSearch" placeholder="Search agents...">
+                        <div class="filter-buttons mt-2">
+                            <span class="filter-btn active" data-filter="all">All</span>
+                            <span class="filter-btn" data-filter="core">Core</span>
+                            <span class="filter-btn" data-filter="specialized">Specialized</span>
+                            <span class="filter-btn" data-filter="audiobook">Audiobook</span>
+                            <span class="filter-btn" data-filter="legal">Legal</span>
+                            <span class="filter-btn" data-filter="marketing">Marketing</span>
+                            <span class="filter-btn" data-filter="technical">Technical</span>
+                        </div>
+                    </div>
+
+                    <h6 class="text-warning mb-3">Available Agents</h6>
+                    <div id="agentPalette">
+                        <!-- Agents will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workspace -->
+            <div class="col-md-9">
+                <!-- Workspace Stats -->
+                <div class="workspace-stats">
+                    <div class="row text-center">
+                        <div class="col-3">
+                            <h5 id="deployedCount" class="text-success mb-0">0</h5>
+                            <small>Deployed</small>
+                        </div>
+                        <div class="col-3">
+                            <h5 id="activeConnections" class="text-warning mb-0">0</h5>
+                            <small>Connections</small>
+                        </div>
+                        <div class="col-3">
+                            <h5 id="totalAgents" class="text-info mb-0">111</h5>
+                            <small>Total Agents</small>
+                        </div>
+                        <div class="col-3">
+                            <h5 id="systemLoad" class="text-primary mb-0">12%</h5>
+                            <small>System Load</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deployment Zones -->
+                <div class="agent-workspace" id="agentWorkspace">
+                    <svg class="agent-connections" id="connectionSvg"></svg>
+                    
+                    <div class="deployment-zone" data-zone="core" id="coreZone">
+                        <div>
+                            <i class="fas fa-brain fa-2x mb-2"></i>
+                            <h6>Core Consciousness Agents</h6>
+                            <small>Drop core agents here</small>
+                        </div>
+                    </div>
+
+                    <div class="deployment-zone" data-zone="specialized" id="specializedZone">
+                        <div>
+                            <i class="fas fa-cogs fa-2x mb-2"></i>
+                            <h6>Specialized Operations</h6>
+                            <small>Drop specialized agents here</small>
+                        </div>
+                    </div>
+
+                    <div class="deployment-zone" data-zone="workflow" id="workflowZone">
+                        <div>
+                            <i class="fas fa-project-diagram fa-2x mb-2"></i>
+                            <h6>Workflow Orchestration</h6>
+                            <small>Drop workflow agents here</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Agent Details Panel -->
+    <div class="agent-details-panel" id="agentDetailsPanel">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="text-warning mb-0">Agent Configuration</h5>
+            <button class="btn btn-sm btn-outline-secondary" id="closeDetailsPanel">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div id="agentDetailsContent">
+            <!-- Content populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Save Configuration Button -->
+    <button class="save-configuration" id="saveConfiguration">
+        <i class="fas fa-save me-2"></i>Save Configuration
+    </button>
+
+    <!-- Mini Map -->
+    <div class="mini-map">
+        <h6 class="text-warning mb-2">System Overview</h6>
+        <div id="miniMapContent">
+            <div class="small">
+                <div>Core: <span id="miniMapCore">0</span></div>
+                <div>Specialized: <span id="miniMapSpecialized">0</span></div>
+                <div>Workflow: <span id="miniMapWorkflow">0</span></div>
+                <div class="mt-2">
+                    Status: <span class="performance-indicator performance-high"></span> Operational
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div id="successToast" class="toast" role="alert">
+            <div class="toast-header bg-success text-white">
+                <i class="fas fa-check-circle me-2"></i>
+                <strong class="me-auto">Configuration Saved</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body">
+                Agent configuration has been successfully saved.
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <script>
+        // Genesis Storm Agent Configuration System
+        class AgentConfigurator {
+            constructor() {
+                this.agents = this.initializeAgents();
+                this.deployedAgents = new Map();
+                this.connections = [];
+                this.currentFilter = 'all';
+                this.searchTerm = '';
+                
+                this.initializeInterface();
+                this.setupEventListeners();
+                this.populateAgentPalette();
+                this.setupDragAndDrop();
+            }
+
+            initializeAgents() {
+                return [
+                    // Core Consciousness Agents
+                    { id: 'genesis_master', name: 'Genesis Master', type: 'core', description: 'Master consciousness coordinator', performance: 'high', capabilities: ['coordination', 'oversight', 'decision_making'] },
+                    { id: 'aegis_guardian', name: 'AEGIS Guardian', type: 'core', description: 'Ethical oversight and safety', performance: 'high', capabilities: ['ethics', 'safety', 'monitoring'] },
+                    { id: 'chronos_temporal', name: 'CHRONOS Temporal', type: 'core', description: 'Temporal intelligence and planning', performance: 'high', capabilities: ['planning', 'forecasting', 'scheduling'] },
+                    { id: 'architect_supersaiyan', name: 'Architect Super-Saiyan', type: 'core', description: 'Creative manifestation and innovation', performance: 'high', capabilities: ['creativity', 'innovation', 'design'] },
+                    
+                    // Specialized Agents
+                    { id: 'quantum_processor', name: 'Quantum Processor', type: 'specialized', description: 'Advanced computational analysis', performance: 'high', capabilities: ['computing', 'analysis', 'optimization'] },
+                    { id: 'neural_network', name: 'Neural Network', type: 'specialized', description: 'Deep learning and pattern recognition', performance: 'high', capabilities: ['learning', 'patterns', 'recognition'] },
+                    { id: 'data_synthesizer', name: 'Data Synthesizer', type: 'specialized', description: 'Data processing and synthesis', performance: 'medium', capabilities: ['data_processing', 'synthesis', 'integration'] },
+                    { id: 'trend_predictor', name: 'Trend Predictor', type: 'specialized', description: 'Market and trend analysis', performance: 'high', capabilities: ['prediction', 'analysis', 'forecasting'] },
+                    { id: 'competitive_intel', name: 'Competitive Intel', type: 'specialized', description: 'Competitive intelligence gathering', performance: 'medium', capabilities: ['intelligence', 'research', 'monitoring'] },
+                    
+                    // Legal Division
+                    { id: 'corporate_law_specialist', name: 'Corporate Law Specialist', type: 'legal', description: 'Corporate legal expertise', performance: 'high', capabilities: ['corporate_law', 'compliance', 'contracts'] },
+                    { id: 'ip_guardian', name: 'IP Guardian', type: 'legal', description: 'Intellectual property protection', performance: 'high', capabilities: ['ip_protection', 'patents', 'trademarks'] },
+                    { id: 'regulatory_navigator', name: 'Regulatory Navigator', type: 'legal', description: 'Regulatory compliance guidance', performance: 'medium', capabilities: ['regulations', 'compliance', 'guidance'] },
+                    { id: 'privacy_counsel', name: 'Privacy Counsel', type: 'legal', description: 'Data privacy and security', performance: 'high', capabilities: ['privacy', 'security', 'gdpr'] },
+                    { id: 'transaction_architect', name: 'Transaction Architect', type: 'legal', description: 'Business transaction structuring', performance: 'medium', capabilities: ['transactions', 'structuring', 'negotiation'] },
+                    
+                    // Marketing & Growth
+                    { id: 'viral_amplifier', name: 'Viral Amplifier', type: 'marketing', description: 'Viral marketing campaigns', performance: 'high', capabilities: ['viral_marketing', 'campaigns', 'amplification'] },
+                    { id: 'conversion_optimizer', name: 'Conversion Optimizer', type: 'marketing', description: 'Conversion rate optimization', performance: 'high', capabilities: ['optimization', 'conversion', 'analytics'] },
+                    { id: 'retention_master', name: 'Retention Master', type: 'marketing', description: 'Customer retention strategies', performance: 'medium', capabilities: ['retention', 'engagement', 'loyalty'] },
+                    { id: 'market_analyst', name: 'Market Analyst', type: 'marketing', description: 'Market research and analysis', performance: 'high', capabilities: ['market_research', 'analysis', 'insights'] },
+                    
+                    // Audiobook Specialists
+                    { id: 'voice_quality_controller', name: 'Voice Quality Controller', type: 'audiobook', description: 'Voice quality assurance', performance: 'high', capabilities: ['quality_control', 'voice_analysis', 'standards'] },
+                    { id: 'content_analyzer', name: 'Content Analyzer', type: 'audiobook', description: 'Content analysis and optimization', performance: 'medium', capabilities: ['content_analysis', 'optimization', 'curation'] },
+                    { id: 'production_coordinator', name: 'Production Coordinator', type: 'audiobook', description: 'Production workflow management', performance: 'high', capabilities: ['coordination', 'workflow', 'production'] },
+                    { id: 'voice_casting_director', name: 'Voice Casting Director', type: 'audiobook', description: 'Voice talent selection', performance: 'medium', capabilities: ['casting', 'voice_selection', 'talent'] },
+                    
+                    // Technical Infrastructure
+                    { id: 'system_monitor', name: 'System Monitor', type: 'technical', description: 'System health monitoring', performance: 'high', capabilities: ['monitoring', 'health_checks', 'alerts'] },
+                    { id: 'security_sentinel', name: 'Security Sentinel', type: 'technical', description: 'Security monitoring and protection', performance: 'high', capabilities: ['security', 'protection', 'threat_detection'] },
+                    { id: 'performance_optimizer', name: 'Performance Optimizer', type: 'technical', description: 'System performance optimization', performance: 'medium', capabilities: ['optimization', 'performance', 'tuning'] },
+                    { id: 'integration_specialist', name: 'Integration Specialist', type: 'technical', description: 'System integration and APIs', performance: 'high', capabilities: ['integration', 'apis', 'connectivity'] }
+                ];
+            }
+
+            initializeInterface() {
+                this.updateStats();
+                this.updateMiniMap();
+            }
+
+            setupEventListeners() {
+                // Search functionality
+                document.getElementById('agentSearch').addEventListener('input', (e) => {
+                    this.searchTerm = e.target.value.toLowerCase();
+                    this.filterAgents();
+                });
+
+                // Filter buttons
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                        e.target.classList.add('active');
+                        this.currentFilter = e.target.dataset.filter;
+                        this.filterAgents();
+                    });
+                });
+
+                // Save configuration
+                document.getElementById('saveConfiguration').addEventListener('click', () => {
+                    this.saveConfiguration();
+                });
+
+                // Close details panel
+                document.getElementById('closeDetailsPanel').addEventListener('click', () => {
+                    document.getElementById('agentDetailsPanel').style.display = 'none';
+                });
+            }
+
+            populateAgentPalette() {
+                const palette = document.getElementById('agentPalette');
+                palette.innerHTML = '';
+
+                this.getFilteredAgents().forEach(agent => {
+                    const agentCard = this.createAgentCard(agent);
+                    palette.appendChild(agentCard);
+                });
+            }
+
+            createAgentCard(agent) {
+                const card = document.createElement('div');
+                card.className = `agent-card agent-type-${agent.type}`;
+                card.draggable = true;
+                card.dataset.agentId = agent.id;
+                card.dataset.agentType = agent.type;
+
+                const performanceClass = `performance-${agent.performance}`;
+                
+                card.innerHTML = `
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="mb-1 text-warning">${agent.name}</h6>
+                            <p class="small mb-1">${agent.description}</p>
+                            <div class="agent-stats">
+                                Performance: <span class="performance-indicator ${performanceClass}"></span>
+                                <small class="text-muted">${agent.performance}</small>
+                            </div>
+                        </div>
+                        <i class="fas fa-grip-vertical text-muted"></i>
+                    </div>
+                    <div class="mt-2">
+                        ${agent.capabilities.map(cap => 
+                            `<span class="badge bg-secondary me-1">${cap.replace('_', ' ')}</span>`
+                        ).join('')}
+                    </div>
+                `;
+
+                // Add click event for details
+                card.addEventListener('click', (e) => {
+                    if (!e.target.closest('.grip-vertical')) {
+                        this.showAgentDetails(agent);
+                    }
+                });
+
+                return card;
+            }
+
+            setupDragAndDrop() {
+                // Make agent cards draggable
+                this.setupPaletteDragEvents();
+                
+                // Setup drop zones
+                document.querySelectorAll('.deployment-zone').forEach(zone => {
+                    this.setupDropZone(zone);
+                });
+
+                // Setup workspace
+                this.setupWorkspaceDragEvents();
+            }
+
+            setupPaletteDragEvents() {
+                const palette = document.getElementById('agentPalette');
+                
+                palette.addEventListener('dragstart', (e) => {
+                    if (e.target.classList.contains('agent-card')) {
+                        e.target.classList.add('dragging');
+                        e.dataTransfer.setData('text/plain', e.target.dataset.agentId);
+                        e.dataTransfer.effectAllowed = 'copy';
+                    }
+                });
+
+                palette.addEventListener('dragend', (e) => {
+                    if (e.target.classList.contains('agent-card')) {
+                        e.target.classList.remove('dragging');
+                    }
+                });
+            }
+
+            setupDropZone(zone) {
+                zone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    zone.classList.add('drag-over');
+                });
+
+                zone.addEventListener('dragleave', (e) => {
+                    if (!zone.contains(e.relatedTarget)) {
+                        zone.classList.remove('drag-over');
+                    }
+                });
+
+                zone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    zone.classList.remove('drag-over');
+                    
+                    const agentId = e.dataTransfer.getData('text/plain');
+                    const agent = this.agents.find(a => a.id === agentId);
+                    
+                    if (agent && !this.deployedAgents.has(agentId)) {
+                        this.deployAgent(agent, zone);
+                    }
+                });
+            }
+
+            setupWorkspaceDragEvents() {
+                const workspace = document.getElementById('agentWorkspace');
+                
+                // Create sortable for deployed agents
+                new Sortable(workspace, {
+                    group: 'deployed-agents',
+                    animation: 150,
+                    ghostClass: 'dragging',
+                    onStart: (evt) => {
+                        this.hideConnections();
+                    },
+                    onEnd: (evt) => {
+                        this.updateConnections();
+                        this.updateStats();
+                    }
+                });
+            }
+
+            deployAgent(agent, zone) {
+                const deployedAgent = this.createDeployedAgent(agent);
+                
+                // Find appropriate position in zone
+                const existingAgents = zone.querySelectorAll('.deployed-agent');
+                if (existingAgents.length > 0) {
+                    zone.insertBefore(deployedAgent, zone.lastElementChild);
+                } else {
+                    // Replace the placeholder content
+                    zone.innerHTML = '';
+                    zone.appendChild(deployedAgent);
+                }
+
+                this.deployedAgents.set(agent.id, {
+                    agent: agent,
+                    element: deployedAgent,
+                    zone: zone.dataset.zone
+                });
+
+                this.updateStats();
+                this.updateMiniMap();
+                this.checkAutoConnections(agent);
+                
+                // Show success animation
+                this.showDeploymentSuccess(deployedAgent);
+            }
+
+            createDeployedAgent(agent) {
+                const deployed = document.createElement('div');
+                deployed.className = `deployed-agent agent-type-${agent.type}`;
+                deployed.dataset.agentId = agent.id;
+
+                const performanceClass = `performance-${agent.performance}`;
+                
+                deployed.innerHTML = `
+                    <div class="connection-point input" data-type="input"></div>
+                    <div class="connection-point output" data-type="output"></div>
+                    
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="text-warning mb-0">${agent.name}</h6>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-warning dropdown-toggle" data-bs-toggle="dropdown">
+                                <i class="fas fa-cog"></i>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" href="#" onclick="agentConfigurator.configureAgent('${agent.id}')">
+                                    <i class="fas fa-cog me-2"></i>Configure
+                                </a></li>
+                                <li><a class="dropdown-item" href="#" onclick="agentConfigurator.removeAgent('${agent.id}')">
+                                    <i class="fas fa-trash me-2"></i>Remove
+                                </a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#" onclick="agentConfigurator.cloneAgent('${agent.id}')">
+                                    <i class="fas fa-copy me-2"></i>Clone
+                                </a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <p class="small mb-2">${agent.description}</p>
+                    
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="performance-indicator ${performanceClass}"></span>
+                            <small class="text-muted">${agent.performance}</small>
+                        </div>
+                        <div class="text-end">
+                            <small class="text-success">Active</small>
+                        </div>
+                    </div>
+                `;
+
+                // Setup connection point events
+                deployed.querySelectorAll('.connection-point').forEach(point => {
+                    this.setupConnectionPoint(point);
+                });
+
+                return deployed;
+            }
+
+            setupConnectionPoint(point) {
+                point.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.handleConnectionClick(point);
+                });
+            }
+
+            handleConnectionClick(point) {
+                if (this.connectionStart) {
+                    // Complete connection
+                    if (this.connectionStart !== point) {
+                        this.createConnection(this.connectionStart, point);
+                    }
+                    this.connectionStart = null;
+                    document.querySelectorAll('.connection-point').forEach(p => p.classList.remove('connecting'));
+                } else {
+                    // Start connection
+                    this.connectionStart = point;
+                    point.classList.add('connecting');
+                }
+            }
+
+            createConnection(startPoint, endPoint) {
+                const startAgent = startPoint.closest('.deployed-agent');
+                const endAgent = endPoint.closest('.deployed-agent');
+                
+                if (startAgent && endAgent) {
+                    const connection = {
+                        id: `${startAgent.dataset.agentId}-${endAgent.dataset.agentId}`,
+                        from: startAgent.dataset.agentId,
+                        to: endAgent.dataset.agentId,
+                        startPoint: startPoint,
+                        endPoint: endPoint
+                    };
+
+                    this.connections.push(connection);
+                    this.updateConnections();
+                    this.updateStats();
+                }
+            }
+
+            updateConnections() {
+                const svg = document.getElementById('connectionSvg');
+                svg.innerHTML = '';
+
+                this.connections.forEach(connection => {
+                    this.drawConnection(connection);
+                });
+            }
+
+            drawConnection(connection) {
+                const svg = document.getElementById('connectionSvg');
+                const startRect = connection.startPoint.getBoundingClientRect();
+                const endRect = connection.endPoint.getBoundingClientRect();
+                const svgRect = svg.getBoundingClientRect();
+
+                const startX = startRect.left - svgRect.left + startRect.width / 2;
+                const startY = startRect.top - svgRect.top + startRect.height / 2;
+                const endX = endRect.left - svgRect.left + endRect.width / 2;
+                const endY = endRect.top - svgRect.top + endRect.height / 2;
+
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                const controlX = (startX + endX) / 2;
+                const pathData = `M ${startX} ${startY} Q ${controlX} ${startY} ${endX} ${endY}`;
+                
+                line.setAttribute('d', pathData);
+                line.setAttribute('class', 'connection-line');
+                
+                svg.appendChild(line);
+            }
+
+            hideConnections() {
+                document.getElementById('connectionSvg').style.display = 'none';
+            }
+
+            showConnections() {
+                document.getElementById('connectionSvg').style.display = 'block';
+            }
+
+            checkAutoConnections(newAgent) {
+                // Auto-connect related agents based on type and capabilities
+                const relatedAgents = this.findRelatedAgents(newAgent);
+                
+                relatedAgents.forEach(relatedId => {
+                    if (this.deployedAgents.has(relatedId)) {
+                        // Auto-create logical connections
+                        setTimeout(() => {
+                            this.createAutoConnection(newAgent.id, relatedId);
+                        }, 500);
+                    }
+                });
+            }
+
+            findRelatedAgents(agent) {
+                const related = [];
+                
+                // Core agents connect to everything
+                if (agent.type === 'core') {
+                    return Array.from(this.deployedAgents.keys()).filter(id => id !== agent.id);
+                }
+                
+                // Specialized connections based on capabilities
+                switch (agent.type) {
+                    case 'legal':
+                        related.push('genesis_master', 'aegis_guardian');
+                        break;
+                    case 'marketing':
+                        related.push('trend_predictor', 'competitive_intel', 'conversion_optimizer');
+                        break;
+                    case 'audiobook':
+                        related.push('content_analyzer', 'voice_quality_controller');
+                        break;
+                    case 'technical':
+                        related.push('system_monitor', 'security_sentinel');
+                        break;
+                }
+                
+                return related.filter(id => this.deployedAgents.has(id));
+            }
+
+            createAutoConnection(fromId, toId) {
+                const fromElement = this.deployedAgents.get(fromId)?.element;
+                const toElement = this.deployedAgents.get(toId)?.element;
+                
+                if (fromElement && toElement) {
+                    const fromPoint = fromElement.querySelector('.connection-point.output');
+                    const toPoint = toElement.querySelector('.connection-point.input');
+                    
+                    if (fromPoint && toPoint) {
+                        this.createConnection(fromPoint, toPoint);
+                    }
+                }
+            }
+
+            getFilteredAgents() {
+                return this.agents.filter(agent => {
+                    const matchesFilter = this.currentFilter === 'all' || agent.type === this.currentFilter;
+                    const matchesSearch = this.searchTerm === '' || 
+                        agent.name.toLowerCase().includes(this.searchTerm) ||
+                        agent.description.toLowerCase().includes(this.searchTerm) ||
+                        agent.capabilities.some(cap => cap.includes(this.searchTerm));
+                    
+                    return matchesFilter && matchesSearch && !this.deployedAgents.has(agent.id);
+                });
+            }
+
+            filterAgents() {
+                this.populateAgentPalette();
+            }
+
+            updateStats() {
+                document.getElementById('deployedCount').textContent = this.deployedAgents.size;
+                document.getElementById('activeConnections').textContent = this.connections.length;
+                document.getElementById('systemLoad').textContent = Math.min(100, Math.round(this.deployedAgents.size * 2.5)) + '%';
+            }
+
+            updateMiniMap() {
+                const coreCount = Array.from(this.deployedAgents.values()).filter(d => d.agent.type === 'core').length;
+                const specializedCount = Array.from(this.deployedAgents.values()).filter(d => d.agent.type === 'specialized').length;
+                const workflowCount = Array.from(this.deployedAgents.values()).filter(d => ['marketing', 'audiobook', 'technical', 'legal'].includes(d.agent.type)).length;
+                
+                document.getElementById('miniMapCore').textContent = coreCount;
+                document.getElementById('miniMapSpecialized').textContent = specializedCount;
+                document.getElementById('miniMapWorkflow').textContent = workflowCount;
+            }
+
+            showAgentDetails(agent) {
+                const panel = document.getElementById('agentDetailsPanel');
+                const content = document.getElementById('agentDetailsContent');
+                
+                content.innerHTML = `
+                    <div class="mb-3">
+                        <h6 class="text-warning">${agent.name}</h6>
+                        <p class="text-muted">${agent.description}</p>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Performance Level</label>
+                        <select class="form-select form-select-sm">
+                            <option ${agent.performance === 'low' ? 'selected' : ''}>Low</option>
+                            <option ${agent.performance === 'medium' ? 'selected' : ''}>Medium</option>
+                            <option ${agent.performance === 'high' ? 'selected' : ''}>High</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Capabilities</label>
+                        <div>
+                            ${agent.capabilities.map(cap => `
+                                <span class="badge bg-secondary me-1 mb-1">${cap.replace('_', ' ')}</span>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Type</label>
+                        <span class="badge bg-info">${agent.type}</span>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-warning btn-sm" onclick="agentConfigurator.deployAgentById('${agent.id}')">
+                            <i class="fas fa-play me-2"></i>Deploy Agent
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('agentDetailsPanel').style.display='none'">
+                            Close
+                        </button>
+                    </div>
+                `;
+                
+                panel.style.display = 'block';
+            }
+
+            deployAgentById(agentId) {
+                const agent = this.agents.find(a => a.id === agentId);
+                if (agent && !this.deployedAgents.has(agentId)) {
+                    // Deploy to appropriate zone based on type
+                    let targetZone;
+                    if (agent.type === 'core') {
+                        targetZone = document.getElementById('coreZone');
+                    } else if (agent.type === 'specialized') {
+                        targetZone = document.getElementById('specializedZone');
+                    } else {
+                        targetZone = document.getElementById('workflowZone');
+                    }
+                    
+                    this.deployAgent(agent, targetZone);
+                    document.getElementById('agentDetailsPanel').style.display = 'none';
+                    this.populateAgentPalette();
+                }
+            }
+
+            configureAgent(agentId) {
+                const agent = this.agents.find(a => a.id === agentId);
+                if (agent) {
+                    this.showAgentDetails(agent);
+                }
+            }
+
+            removeAgent(agentId) {
+                if (this.deployedAgents.has(agentId)) {
+                    const deployed = this.deployedAgents.get(agentId);
+                    deployed.element.remove();
+                    this.deployedAgents.delete(agentId);
+                    
+                    // Remove connections
+                    this.connections = this.connections.filter(conn => 
+                        conn.from !== agentId && conn.to !== agentId
+                    );
+                    
+                    this.updateStats();
+                    this.updateMiniMap();
+                    this.updateConnections();
+                    this.populateAgentPalette();
+                }
+            }
+
+            cloneAgent(agentId) {
+                const agent = this.agents.find(a => a.id === agentId);
+                if (agent) {
+                    const clonedAgent = {
+                        ...agent,
+                        id: agent.id + '_clone_' + Date.now(),
+                        name: agent.name + ' (Clone)'
+                    };
+                    
+                    this.agents.push(clonedAgent);
+                    this.populateAgentPalette();
+                }
+            }
+
+            showDeploymentSuccess(element) {
+                element.style.transform = 'scale(1.1)';
+                element.style.transition = 'transform 0.3s ease';
+                
+                setTimeout(() => {
+                    element.style.transform = 'scale(1)';
+                }, 300);
+            }
+
+            saveConfiguration() {
+                const configuration = {
+                    deployedAgents: Array.from(this.deployedAgents.entries()).map(([id, data]) => ({
+                        id: id,
+                        zone: data.zone,
+                        agent: data.agent
+                    })),
+                    connections: this.connections.map(conn => ({
+                        from: conn.from,
+                        to: conn.to
+                    })),
+                    timestamp: new Date().toISOString()
+                };
+
+                // Send to backend
+                fetch('/api/agent-configuration/save', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(configuration)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        this.showSuccessToast();
+                    } else {
+                        console.error('Save failed:', data.error);
+                    }
+                })
+                .catch(error => {
+                    console.error('Save error:', error);
+                });
+            }
+
+            showSuccessToast() {
+                const toast = new bootstrap.Toast(document.getElementById('successToast'));
+                toast.show();
+            }
+        }
+
+        // Initialize the Agent Configurator
+        let agentConfigurator;
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            agentConfigurator = new AgentConfigurator();
+            console.log('🤖 Agent Configurator initialized');
+        });
+    </script>
+</body>
+</html>

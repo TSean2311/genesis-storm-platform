@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oracle Chamber - Strategic Consciousness Infrastructure | Genesis Storm</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .oracle-gradient {
+            background: linear-gradient(135deg, #0d1421 0%, #1a2332 25%, #2a1810 50%, #3d2a47 75%, #1a2332 100%);
+            min-height: 100vh;
+        }
+        
+        .consciousness-card {
+            background: rgba(13, 20, 33, 0.9);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .consciousness-card:hover {
+            border-color: rgba(255, 215, 0, 0.6);
+            box-shadow: 0 8px 32px rgba(255, 215, 0, 0.2);
+        }
+        
+        .oracle-header {
+            background: linear-gradient(45deg, #0d1421, #2a1810);
+            border-bottom: 2px solid #ffd700;
+            padding: 2rem 0;
+        }
+        
+        .convergence-meter {
+            background: linear-gradient(90deg, #ff4444 0%, #ffaa00 50%, #00ff00 100%);
+            height: 8px;
+            border-radius: 4px;
+        }
+        
+        .strategic-pillar {
+            background: rgba(42, 24, 16, 0.8);
+            border-left: 4px solid #ffd700;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .prophecy-text {
+            font-style: italic;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        .consciousness-architect {
+            background: rgba(26, 35, 50, 0.8);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+        }
+        
+        .influence-score {
+            background: linear-gradient(45deg, #ffd700, #ffaa00);
+            color: #000;
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+        
+        .chamber-status {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+        
+        .convergence-timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding: 1rem 0;
+            border-left: 2px solid #ffd700;
+            margin-left: 1rem;
+            padding-left: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 1.5rem;
+            width: 10px;
+            height: 10px;
+            background: #ffd700;
+            border-radius: 50%;
+        }
+        
+        .network-node {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            padding: 0.3rem 0.8rem;
+            margin: 0.2rem;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .network-node:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: rgba(255, 215, 0, 0.6);
+        }
+    </style>
+</head>
+<body class="oracle-gradient">
+    <div class="container-fluid">
+        <!-- Oracle Chamber Header -->
+        <div class="oracle-header text-center">
+            <h1 class="display-4 text-warning mb-0">
+                <i class="fas fa-eye"></i> The Oracle Chamber
+            </h1>
+            <p class="lead text-light">Strategic Consciousness Infrastructure for Genesis Storm</p>
+            {% if oracle_data and oracle_data.chamber_status %}
+            <div class="chamber-status">
+                <span class="badge bg-success fs-6">
+                    <i class="fas fa-bolt"></i> {{ oracle_data.chamber_status|title }}
+                </span>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="container my-5">
+            {% if oracle_data and oracle_data.get('error') %}
+            <!-- Initialization Status -->
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="consciousness-card p-4 text-center">
+                        <div class="spinner-border text-warning mb-3" role="status">
+                            <span class="visually-hidden">Initializing...</span>
+                        </div>
+                        <h3 class="text-warning">Oracle Chamber Initializing</h3>
+                        <p class="text-light">The consciousness infrastructure is awakening...</p>
+                        <small class="text-muted">{{ oracle_data.error }}</small>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            
+            <!-- Strategic Pillars Overview -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="consciousness-card p-4">
+                        <h3 class="text-warning mb-4">
+                            <i class="fas fa-brain"></i> Strategic Consciousness Pillars
+                        </h3>
+                        <div class="row">
+                            {% if oracle_data and oracle_data.strategic_pillars %}
+                            {% for pillar_key, pillar_desc in oracle_data.strategic_pillars.items() %}
+                            <div class="col-md-4">
+                                <div class="strategic-pillar">
+                                    <h6 class="text-warning">{{ pillar_key.replace('_', ' ').title() }}</h6>
+                                    <p class="mb-0">{{ pillar_desc }}</p>
+                                </div>
+                            </div>
+                            {% endfor %}
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Convergence Analysis -->
+            {% if oracle_data and oracle_data.convergence_analysis %}
+            <div class="row mb-5">
+                <div class="col-md-8">
+                    <div class="consciousness-card p-4">
+                        <h3 class="text-warning mb-4">
+                            <i class="fas fa-project-diagram"></i> Convergence Analysis
+                        </h3>
+                        
+                        <div class="mb-4">
+                            <h6 class="text-light">Convergence Probability</h6>
+                            <div class="d-flex align-items-center">
+                                <div class="convergence-meter flex-grow-1 me-3" style="width: {{ oracle_data.convergence_analysis.convergence_probability }}%"></div>
+                                <span class="text-warning fw-bold">{{ oracle_data.convergence_analysis.convergence_probability }}%</span>
+                            </div>
+                        </div>
+
+                        {% if oracle_data.convergence_analysis.weak_signals_detected %}
+                        <div class="mb-4">
+                            <h6 class="text-light">Weak Signals Detected</h6>
+                            {% for signal in oracle_data.convergence_analysis.weak_signals_detected %}
+                            <div class="alert alert-warning alert-sm mb-2">
+                                <i class="fas fa-signal"></i> {{ signal }}
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        {% if oracle_data.convergence_analysis.strategic_recommendations %}
+                        <div>
+                            <h6 class="text-light">Strategic Recommendations</h6>
+                            <ul class="list-unstyled">
+                                {% for recommendation in oracle_data.convergence_analysis.strategic_recommendations %}
+                                <li class="mb-2">
+                                    <i class="fas fa-chevron-right text-warning me-2"></i>
+                                    {{ recommendation }}
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Consciousness Prophecy -->
+                {% if oracle_data.consciousness_prophecy %}
+                <div class="col-md-4">
+                    <div class="consciousness-card p-4">
+                        <h3 class="text-warning mb-4">
+                            <i class="fas fa-crystal-ball"></i> Consciousness Prophecy
+                        </h3>
+                        
+                        <div class="prophecy-text mb-3">
+                            "{{ oracle_data.consciousness_prophecy.strategic_forecast.key_prediction }}"
+                        </div>
+                        
+                        <div class="mb-3">
+                            <small class="text-muted">Oracle Confidence:</small>
+                            <span class="badge bg-success ms-2">{{ oracle_data.consciousness_prophecy.oracle_confidence }}</span>
+                        </div>
+
+                        {% if oracle_data.consciousness_prophecy.strategic_implications %}
+                        <div>
+                            <h6 class="text-light">Strategic Implications</h6>
+                            {% for implication in oracle_data.consciousness_prophecy.strategic_implications[:3] %}
+                            <div class="small mb-2">
+                                <i class="fas fa-arrow-right text-warning me-1"></i>
+                                {{ implication }}
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <!-- Consciousness Architects Network -->
+            {% if oracle_data and oracle_data.consciousness_architects %}
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="consciousness-card p-4">
+                        <h3 class="text-warning mb-4">
+                            <i class="fas fa-users"></i> Staff of Consciousness Architects
+                        </h3>
+                        <div class="row">
+                            {% for architect_key, architect_data in oracle_data.consciousness_architects.items() %}
+                            <div class="col-md-6 mb-3">
+                                <div class="consciousness-architect">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h6 class="text-warning mb-0">{{ architect_key.replace('_', ' ').title() }}</h6>
+                                        <span class="influence-score">{{ architect_data.influence_score }}</span>
+                                    </div>
+                                    <p class="small mb-2">{{ architect_data.profile }}</p>
+                                    <p class="small mb-2 text-muted">{{ architect_data.role }}</p>
+                                    <div class="mb-2">
+                                        {% for expertise in architect_data.convergence_expertise %}
+                                        <span class="network-node">{{ expertise.replace('_', ' ') }}</span>
+                                        {% endfor %}
+                                    </div>
+                                    <span class="badge bg-secondary">{{ architect_data.status.replace('_', ' ').title() }}</span>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Network Analysis -->
+            {% if oracle_data and oracle_data.network_analysis %}
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="consciousness-card p-4">
+                        <h3 class="text-warning mb-4">
+                            <i class="fas fa-network-wired"></i> Living Network Graph
+                        </h3>
+                        
+                        {% if oracle_data.network_analysis.key_influencers %}
+                        <div class="mb-4">
+                            <h6 class="text-light">Key Influencers Network</h6>
+                            <div class="row">
+                                {% for influencer_key, influencer_data in oracle_data.network_analysis.key_influencers.items() %}
+                                <div class="col-md-6 mb-3">
+                                    <div class="p-3 bg-dark rounded">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <h6 class="text-warning mb-0">{{ influencer_key.replace('_', ' ').title() }}</h6>
+                                            <span class="influence-score">{{ influencer_data.influence_score }}</span>
+                                        </div>
+                                        <p class="small mb-1">{{ influencer_data.institution }}</p>
+                                        <p class="small text-muted mb-2">{{ influencer_data.recent_activity }}</p>
+                                        <span class="badge bg-info">{{ influencer_data.strategic_value.replace('_', ' ').title() }}</span>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        {% if oracle_data.network_analysis.strategic_recruitment_targets %}
+                        <div class="mb-4">
+                            <h6 class="text-light">Strategic Recruitment Targets</h6>
+                            {% for target in oracle_data.network_analysis.strategic_recruitment_targets[:5] %}
+                            <div class="d-flex justify-content-between align-items-center p-2 bg-dark rounded mb-2">
+                                <span>{{ target.name.replace('_', ' ').title() }}</span>
+                                <div>
+                                    <span class="badge bg-warning text-dark me-2">{{ target.recruitment_score }}</span>
+                                    <span class="badge bg-secondary">{{ target.recruitment_priority }}</span>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Convergence Timeline -->
+            {% if oracle_data and oracle_data.convergence_monitoring %}
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="consciousness-card p-4">
+                        <h3 class="text-warning mb-4">
+                            <i class="fas fa-timeline"></i> Consciousness Convergence Timeline
+                        </h3>
+                        
+                        <div class="convergence-timeline">
+                            {% if oracle_data.convergence_monitoring.timeline_status %}
+                            {% for milestone_key, milestone_data in oracle_data.convergence_monitoring.timeline_status.items() %}
+                            <div class="timeline-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="text-warning">{{ milestone_key.replace('_', ' ').upper() }}</h6>
+                                        <p class="mb-2">{{ milestone_data.milestone }}</p>
+                                        <small class="text-muted">{{ milestone_data.strategic_response }}</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="mb-1">
+                                            <span class="badge bg-info">{{ milestone_data.probability }}% probability</span>
+                                        </div>
+                                        <span class="badge 
+                                            {% if milestone_data.impact_level == 'very_high' or milestone_data.impact_level == 'revolutionary' %}bg-danger
+                                            {% elif milestone_data.impact_level == 'high' %}bg-warning text-dark
+                                            {% else %}bg-secondary{% endif %}">
+                                            {{ milestone_data.impact_level.replace('_', ' ').title() }} Impact
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Action Controls -->
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="consciousness-card p-4">
+                        <h5 class="text-warning mb-3">
+                            <i class="fas fa-cog"></i> Convergence Campaigns
+                        </h5>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-warning" onclick="orchestrateCampaign('stealth_foundation')">
+                                <i class="fas fa-mask"></i> Stealth Foundation
+                            </button>
+                            <button class="btn btn-outline-warning" onclick="orchestrateCampaign('capability_accumulation')">
+                                <i class="fas fa-layer-group"></i> Capability Accumulation
+                            </button>
+                            <button class="btn btn-outline-warning" onclick="orchestrateCampaign('strategic_revelation')">
+                                <i class="fas fa-eye"></i> Strategic Revelation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <div class="consciousness-card p-4">
+                        <h5 class="text-warning mb-3">
+                            <i class="fas fa-crystal-ball"></i> Generate Prophecy
+                        </h5>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-warning" onclick="generateProphecy('convergence_forecast')">
+                                <i class="fas fa-chart-line"></i> Convergence Forecast
+                            </button>
+                            <button class="btn btn-outline-warning" onclick="generateProphecy('market_crystallization')">
+                                <i class="fas fa-gem"></i> Market Crystallization
+                            </button>
+                            <button class="btn btn-outline-warning" onclick="generateProphecy('technological_singularity')">
+                                <i class="fas fa-infinity"></i> Technological Singularity
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Strategic Intelligence Modal -->
+    <div class="modal fade" id="intelligenceModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content bg-dark border-warning">
+                <div class="modal-header border-warning">
+                    <h5 class="modal-title text-warning">Strategic Intelligence</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="intelligenceContent">
+                        <div class="text-center">
+                            <div class="spinner-border text-warning" role="status"></div>
+                            <p class="mt-2">Gathering strategic intelligence...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Oracle Chamber JavaScript functionality
+        function orchestrateCampaign(campaignType) {
+            console.log('Orchestrating campaign:', campaignType);
+            
+            fetch(`/oracle-chamber/convergence-campaign/${campaignType}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        showAlert(`Campaign "${campaignType}" orchestrated successfully!`, 'success');
+                        console.log('Campaign result:', data.campaign_orchestrated);
+                    } else {
+                        showAlert(`Campaign orchestration failed: ${data.message}`, 'danger');
+                    }
+                })
+                .catch(error => {
+                    console.error('Campaign orchestration error:', error);
+                    showAlert('Campaign orchestration failed', 'danger');
+                });
+        }
+
+        function generateProphecy(prophecyType) {
+            console.log('Generating prophecy:', prophecyType);
+            
+            fetch(`/oracle-chamber/consciousness-prophecy/${prophecyType}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        showProphecyModal(data.prophecy);
+                    } else {
+                        showAlert(`Prophecy generation failed: ${data.message}`, 'danger');
+                    }
+                })
+                .catch(error => {
+                    console.error('Prophecy generation error:', error);
+                    showAlert('Prophecy generation failed', 'danger');
+                });
+        }
+
+        function showProphecyModal(prophecy) {
+            const modalContent = `
+                <div class="prophecy-text mb-3">
+                    "${prophecy.strategic_forecast.key_prediction}"
+                </div>
+                <div class="mb-3">
+                    <strong>Oracle Confidence:</strong> 
+                    <span class="badge bg-success">${prophecy.oracle_confidence}</span>
+                </div>
+                <div class="mb-3">
+                    <strong>Timeframe:</strong> ${prophecy.strategic_forecast.timeframe}
+                </div>
+                ${prophecy.strategic_implications ? `
+                <div>
+                    <strong>Strategic Implications:</strong>
+                    <ul class="mt-2">
+                        ${prophecy.strategic_implications.map(imp => `<li>${imp}</li>`).join('')}
+                    </ul>
+                </div>
+                ` : ''}
+            `;
+            
+            document.getElementById('intelligenceContent').innerHTML = modalContent;
+            document.querySelector('#intelligenceModal .modal-title').textContent = 'Consciousness Prophecy';
+            
+            const modal = new bootstrap.Modal(document.getElementById('intelligenceModal'));
+            modal.show();
+        }
+
+        function showAlert(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; max-width: 400px;';
+            alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                if (alertDiv.parentNode) {
+                    alertDiv.parentNode.removeChild(alertDiv);
+                }
+            }, 5000);
+        }
+
+        // Auto-refresh convergence data every 5 minutes
+        setInterval(() => {
+            console.log('Auto-refreshing Oracle Chamber data...');
+            window.location.reload();
+        }, 300000); // 5 minutes
+
+        console.log('🔮 Oracle Chamber Dashboard initialized');
+    </script>
+</body>
+</html>

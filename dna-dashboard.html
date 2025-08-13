@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DNA Knowledge Dashboard | Genesis Storm</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .dna-search-hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+        }
+        .legend-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .legend-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border-color: var(--bs-primary);
+        }
+        .legend-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--bs-primary), var(--bs-info));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin: 0 auto;
+        }
+        .influence-score {
+            background: linear-gradient(45deg, var(--bs-warning), var(--bs-success));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+        }
+        .knowledge-source-badge {
+            font-size: 0.8rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            margin: 0.2rem;
+            display: inline-block;
+        }
+        .source-youtube { background-color: #ff0000; color: white; }
+        .source-academic { background-color: #007bff; color: white; }
+        .source-web { background-color: #28a745; color: white; }
+        .source-book { background-color: #6f42c1; color: white; }
+        .search-filters {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-brain me-2"></i>Genesis Storm
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/">Dashboard</a>
+                <a class="nav-link active" href="/dna-dashboard">DNA Knowledge</a>
+                <a class="nav-link" href="/agent-console">Agents</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- DNA Search Hero -->
+    <section class="dna-search-hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-3 fw-bold text-white mb-4">
+                        <i class="fas fa-dna me-3"></i>DNA Knowledge Dashboard
+                    </h1>
+                    <p class="lead text-light mb-4">
+                        Explore 1,100 legendary minds with comprehensive knowledge from YouTube transcripts, 
+                        academic papers, and complete works. Each legend's wisdom is instantly accessible.
+                    </p>
+                    
+                    <!-- Enhanced Search -->
+                    <div class="row">
+                        <div class="col-lg-10 mx-auto">
+                            <div class="input-group input-group-lg mb-4">
+                                <input type="text" class="form-control" id="legendSearch" 
+                                       placeholder="Search legends by name, domain, or expertise...">
+                                <button class="btn btn-primary px-4" type="button" id="searchBtn">
+                                    <i class="fas fa-search me-2"></i>Search
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Filters & Stats -->
+    <section class="py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="search-filters">
+                        <div class="row align-items-center">
+                            <div class="col-md-4">
+                                <label class="form-label text-light">Domain Filter</label>
+                                <select class="form-select" id="domainFilter">
+                                    <option value="">All Domains</option>
+                                    <option value="science">Science & Innovation</option>
+                                    <option value="business">Business & Leadership</option>
+                                    <option value="arts">Arts & Creativity</option>
+                                    <option value="philosophy">Philosophy & Wisdom</option>
+                                    <option value="technology">Technology & Computing</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-light">Era</label>
+                                <select class="form-select" id="eraFilter">
+                                    <option value="">All Eras</option>
+                                    <option value="ancient">Ancient (Before 500 CE)</option>
+                                    <option value="classical">Classical (500-1500)</option>
+                                    <option value="renaissance">Renaissance (1400-1600)</option>
+                                    <option value="enlightenment">Enlightenment (1600-1800)</option>
+                                    <option value="industrial">Industrial (1800-1900)</option>
+                                    <option value="modern">Modern (1900+)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-light">Knowledge Sources</label>
+                                <div class="d-flex flex-wrap">
+                                    <div class="form-check me-3">
+                                        <input class="form-check-input" type="checkbox" id="sourceYoutube" checked>
+                                        <label class="form-check-label text-light" for="sourceYoutube">YouTube</label>
+                                    </div>
+                                    <div class="form-check me-3">
+                                        <input class="form-check-input" type="checkbox" id="sourceAcademic" checked>
+                                        <label class="form-check-label text-light" for="sourceAcademic">Academic</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="sourceBooks" checked>
+                                        <label class="form-check-label text-light" for="sourceBooks">Books</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center text-lg-end">
+                        <div class="text-light">
+                            <h4><span id="totalLegends">1,100</span> Legends</h4>
+                            <p class="mb-0">
+                                <i class="fas fa-video text-danger me-2"></i><span id="totalVideos">50,000+</span> Videos<br>
+                                <i class="fas fa-file-alt text-info me-2"></i><span id="totalPapers">25,000+</span> Papers<br>
+                                <i class="fas fa-book text-success me-2"></i><span id="totalBooks">10,000+</span> Works
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DNA Legends Grid -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row" id="legendsGrid">
+                <!-- Legends will be populated here -->
+            </div>
+            
+            <!-- Loading State -->
+            <div class="text-center py-5" id="loadingState">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading legends...</span>
+                </div>
+                <p class="mt-3 text-muted">Loading DNA legends...</p>
+            </div>
+            
+            <!-- Load More Button -->
+            <div class="text-center mt-5">
+                <button class="btn btn-outline-primary btn-lg" id="loadMoreBtn" style="display: none;">
+                    <i class="fas fa-plus me-2"></i>Load More Legends
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legend Detail Modal -->
+    <div class="modal fade" id="legendModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-dark">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title text-white" id="legendModalTitle">Legend Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="legendModalBody">
+                    <!-- Legend details will be populated here -->
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="activateLegendBtn">
+                        <i class="fas fa-brain me-2"></i>Activate in Agents
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sample legend data - in production this would come from the API
+        const sampleLegends = [
+            {
+                name: "Albert Einstein",
+                domain: "Science & Innovation",
+                era: "modern",
+                expertise: ["Physics", "Mathematics", "Philosophy"],
+                influence_score: 98,
+                avatar_icon: "🧠",
+                knowledge_sources: {
+                    youtube: 147,
+                    academic: 892,
+                    books: 23
+                },
+                brief_desc: "Revolutionary physicist who developed the theory of relativity"
+            },
+            {
+                name: "Steve Jobs",
+                domain: "Business & Leadership",
+                era: "modern",
+                expertise: ["Innovation", "Design", "Leadership"],
+                influence_score: 94,
+                avatar_icon: "💡",
+                knowledge_sources: {
+                    youtube: 203,
+                    academic: 156,
+                    books: 12
+                },
+                brief_desc: "Visionary entrepreneur who revolutionized technology and design"
+            },
+            {
+                name: "Leonardo da Vinci",
+                domain: "Arts & Creativity",
+                era: "renaissance",
+                expertise: ["Art", "Engineering", "Science"],
+                influence_score: 97,
+                avatar_icon: "🎨",
+                knowledge_sources: {
+                    youtube: 89,
+                    academic: 456,
+                    books: 34
+                },
+                brief_desc: "Renaissance polymath who mastered art, science, and engineering"
+            }
+        ];
+
+        let currentLegends = [];
+        let currentPage = 0;
+        const legendsPerPage = 12;
+
+        function renderLegendCard(legend) {
+            const totalSources = legend.knowledge_sources.youtube + 
+                               legend.knowledge_sources.academic + 
+                               legend.knowledge_sources.books;
+            
+            return `
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="legend-card p-4 h-100" onclick="showLegendDetails('${legend.name}')">
+                        <div class="text-center mb-3">
+                            <div class="legend-avatar mb-3">
+                                ${legend.avatar_icon}
+                            </div>
+                            <h5 class="text-white mb-1">${legend.name}</h5>
+                            <p class="text-muted mb-2">${legend.domain}</p>
+                            <div class="influence-score">Influence Score: ${legend.influence_score}/100</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <p class="text-light small">${legend.brief_desc}</p>
+                        </div>
+                        
+                        <div class="mb-3">
+                            ${legend.expertise.map(skill => 
+                                `<span class="badge bg-primary me-1 mb-1">${skill}</span>`
+                            ).join('')}
+                        </div>
+                        
+                        <div class="text-center">
+                            <small class="text-muted">Knowledge Sources: ${totalSources}</small><br>
+                            ${legend.knowledge_sources.youtube > 0 ? 
+                                `<span class="knowledge-source-badge source-youtube">
+                                    <i class="fab fa-youtube me-1"></i>${legend.knowledge_sources.youtube}
+                                </span>` : ''}
+                            ${legend.knowledge_sources.academic > 0 ? 
+                                `<span class="knowledge-source-badge source-academic">
+                                    <i class="fas fa-graduation-cap me-1"></i>${legend.knowledge_sources.academic}
+                                </span>` : ''}
+                            ${legend.knowledge_sources.books > 0 ? 
+                                `<span class="knowledge-source-badge source-book">
+                                    <i class="fas fa-book me-1"></i>${legend.knowledge_sources.books}
+                                </span>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function loadLegends() {
+            document.getElementById('loadingState').style.display = 'block';
+            
+            // Simulate API call
+            setTimeout(() => {
+                currentLegends = [...sampleLegends];
+                displayLegends();
+                document.getElementById('loadingState').style.display = 'none';
+            }, 1000);
+        }
+
+        function displayLegends() {
+            const grid = document.getElementById('legendsGrid');
+            const startIndex = currentPage * legendsPerPage;
+            const endIndex = Math.min(startIndex + legendsPerPage, currentLegends.length);
+            
+            if (currentPage === 0) {
+                grid.innerHTML = '';
+            }
+            
+            for (let i = startIndex; i < endIndex; i++) {
+                grid.innerHTML += renderLegendCard(currentLegends[i]);
+            }
+            
+            // Show/hide load more button
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            if (endIndex < currentLegends.length) {
+                loadMoreBtn.style.display = 'block';
+            } else {
+                loadMoreBtn.style.display = 'none';
+            }
+        }
+
+        function showLegendDetails(legendName) {
+            const legend = sampleLegends.find(l => l.name === legendName);
+            if (!legend) return;
+            
+            document.getElementById('legendModalTitle').textContent = legend.name;
+            document.getElementById('legendModalBody').innerHTML = `
+                <div class="row">
+                    <div class="col-md-4 text-center">
+                        <div class="legend-avatar mb-3" style="width: 120px; height: 120px; font-size: 3rem;">
+                            ${legend.avatar_icon}
+                        </div>
+                        <h4 class="text-white">${legend.name}</h4>
+                        <p class="text-muted">${legend.domain}</p>
+                        <div class="influence-score h5">Score: ${legend.influence_score}/100</div>
+                    </div>
+                    <div class="col-md-8">
+                        <h6 class="text-primary mb-3">Biography & Expertise</h6>
+                        <p class="text-light">${legend.brief_desc}</p>
+                        
+                        <h6 class="text-primary mb-3 mt-4">Areas of Expertise</h6>
+                        <div class="mb-4">
+                            ${legend.expertise.map(skill => 
+                                `<span class="badge bg-primary me-2 mb-2">${skill}</span>`
+                            ).join('')}
+                        </div>
+                        
+                        <h6 class="text-primary mb-3">Knowledge Sources Available</h6>
+                        <div class="row">
+                            <div class="col-4 text-center">
+                                <div class="knowledge-source-badge source-youtube d-block mb-2">
+                                    <i class="fab fa-youtube me-2"></i>YouTube Videos
+                                </div>
+                                <h5 class="text-white">${legend.knowledge_sources.youtube}</h5>
+                            </div>
+                            <div class="col-4 text-center">
+                                <div class="knowledge-source-badge source-academic d-block mb-2">
+                                    <i class="fas fa-graduation-cap me-2"></i>Academic Papers
+                                </div>
+                                <h5 class="text-white">${legend.knowledge_sources.academic}</h5>
+                            </div>
+                            <div class="col-4 text-center">
+                                <div class="knowledge-source-badge source-book d-block mb-2">
+                                    <i class="fas fa-book me-2"></i>Books & Works
+                                </div>
+                                <h5 class="text-white">${legend.knowledge_sources.books}</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            new bootstrap.Modal(document.getElementById('legendModal')).show();
+        }
+
+        // Event listeners
+        document.getElementById('loadMoreBtn').addEventListener('click', () => {
+            currentPage++;
+            displayLegends();
+        });
+
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            const query = document.getElementById('legendSearch').value.toLowerCase();
+            if (query) {
+                currentLegends = sampleLegends.filter(legend => 
+                    legend.name.toLowerCase().includes(query) ||
+                    legend.domain.toLowerCase().includes(query) ||
+                    legend.expertise.some(exp => exp.toLowerCase().includes(query))
+                );
+            } else {
+                currentLegends = [...sampleLegends];
+            }
+            currentPage = 0;
+            displayLegends();
+        });
+
+        document.getElementById('legendSearch').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                document.getElementById('searchBtn').click();
+            }
+        });
+
+        // Initialize
+        loadLegends();
+    </script>
+</body>
+</html>

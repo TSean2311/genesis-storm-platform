@@ -1,0 +1,319 @@
+{% extends "base.html" %}
+
+{% block title %}Crypto Sleuth - Digital Economy Intelligence{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="container-fluid bg-gradient-crypto text-white py-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col">
+                <h1 class="h2 mb-0">
+                    <i class="fas fa-search-dollar text-warning me-2"></i>
+                    Crypto Sleuth Intelligence
+                </h1>
+                <p class="mb-0 text-light">Sovereign Digital Economy Reconnaissance & Monetization</p>
+            </div>
+            <div class="col-auto">
+                <span class="badge bg-warning text-dark fs-6">ALPHA ACCESS</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid py-4">
+    <div class="row">
+        <!-- Intelligence Overview -->
+        <div class="col-lg-8 mb-4">
+            <div class="card border-warning">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Market Intelligence Dashboard</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-3 text-center">
+                            <div class="bg-primary text-white rounded p-3">
+                                <i class="fas fa-whale mb-2" style="font-size: 2rem;"></i>
+                                <h4 class="mb-1" id="whale-activity">12</h4>
+                                <p class="mb-0">Whale Moves</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <div class="bg-success text-white rounded p-3">
+                                <i class="fas fa-percentage mb-2" style="font-size: 2rem;"></i>
+                                <h4 class="mb-1" id="defi-yield">15.7%</h4>
+                                <p class="mb-0">Top DeFi APY</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <div class="bg-info text-white rounded p-3">
+                                <i class="fas fa-images mb-2" style="font-size: 2rem;"></i>
+                                <h4 class="mb-1" id="nft-volume">847</h4>
+                                <p class="mb-0">NFT Opportunities</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <div class="bg-warning text-dark rounded p-3">
+                                <i class="fas fa-gamepad mb-2" style="font-size: 2rem;"></i>
+                                <h4 class="mb-1" id="gaming-revenue">$125K</h4>
+                                <p class="mb-0">Gaming Revenue</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Intelligence Report -->
+                    <div class="card bg-dark text-light">
+                        <div class="card-header">
+                            <h6 class="mb-0">
+                                <i class="fas fa-brain me-2"></i>Real-Time Intelligence Report
+                                <button class="btn btn-outline-light btn-sm float-end" onclick="refreshIntelligence()">
+                                    <i class="fas fa-sync-alt"></i> Refresh
+                                </button>
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div id="intelligence-report">
+                                <div class="text-center py-4">
+                                    <div class="spinner-border text-warning" role="status">
+                                        <span class="visually-hidden">Loading intelligence...</span>
+                                    </div>
+                                    <p class="mt-2">Gathering market intelligence...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Genesis Integration Opportunities -->
+        <div class="col-lg-4 mb-4">
+            <div class="card border-success h-100">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-crown me-2"></i>Genesis Opportunities</h5>
+                </div>
+                <div class="card-body">
+                    <div id="genesis-opportunities" class="mb-3">
+                        <div class="text-center py-4">
+                            <div class="spinner-border text-success" role="status">
+                                <span class="visually-hidden">Scanning opportunities...</span>
+                            </div>
+                            <p class="mt-2">Identifying Genesis integration opportunities...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card bg-light">
+                        <div class="card-body">
+                            <h6 class="text-dark">Revenue Channels</h6>
+                            <ul class="list-unstyled small text-dark">
+                                <li><i class="fas fa-check text-success me-1"></i> DeFi Yield Optimization</li>
+                                <li><i class="fas fa-check text-success me-1"></i> NFT Market Intelligence</li>
+                                <li><i class="fas fa-check text-success me-1"></i> Whale Movement Tracking</li>
+                                <li><i class="fas fa-check text-success me-1"></i> Social Sentiment Analysis</li>
+                                <li><i class="fas fa-check text-success me-1"></i> Gaming Guild Monetization</li>
+                                <li><i class="fas fa-check text-success me-1"></i> Cross-Chain Arbitrage</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Intelligence Panels -->
+    <div class="row">
+        <!-- Whale Intelligence -->
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-whale me-2 text-primary"></i>Whale Intelligence</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Transaction</th>
+                                    <th>Value</th>
+                                    <th>Impact</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="whale-movements">
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">Loading whale data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Social Signals -->
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-twitter me-2 text-info"></i>Social Alpha Signals</h5>
+                </div>
+                <div class="card-body">
+                    <div id="social-signals">
+                        <div class="text-center py-4 text-muted">
+                            <i class="fas fa-satellite-dish fa-2x mb-2"></i>
+                            <p>Monitoring social channels for alpha signals...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.bg-gradient-crypto {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+.card {
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.spinner-border {
+    width: 2rem;
+    height: 2rem;
+}
+</style>
+
+<script>
+// Real-time intelligence updates
+async function refreshIntelligence() {
+    try {
+        // Show loading state
+        document.getElementById('intelligence-report').innerHTML = `
+            <div class="text-center py-4">
+                <div class="spinner-border text-warning" role="status">
+                    <span class="visually-hidden">Refreshing intelligence...</span>
+                </div>
+                <p class="mt-2">Analyzing market conditions...</p>
+            </div>
+        `;
+
+        // Fetch intelligence report
+        const response = await fetch('/crypto-sleuth/api/intelligence-report');
+        const data = await response.json();
+
+        if (data.success) {
+            displayIntelligenceReport(data.report);
+        } else {
+            displayError('intelligence-report', 'Failed to generate intelligence report');
+        }
+    } catch (error) {
+        console.error('Intelligence refresh error:', error);
+        displayError('intelligence-report', 'Network error - intelligence system offline');
+    }
+}
+
+async function loadGenesisOpportunities() {
+    try {
+        const response = await fetch('/crypto-sleuth/api/genesis-opportunities');
+        const data = await response.json();
+
+        if (data.success) {
+            displayGenesisOpportunities(data.opportunities, data.total_revenue_potential);
+        } else {
+            displayError('genesis-opportunities', 'Failed to load opportunities');
+        }
+    } catch (error) {
+        console.error('Genesis opportunities error:', error);
+        displayError('genesis-opportunities', 'Network error - opportunity scanner offline');
+    }
+}
+
+function displayIntelligenceReport(report) {
+    const html = `
+        <div class="mb-3">
+            <h6 class="text-warning">Market Overview</h6>
+            <div class="row">
+                <div class="col-md-4">
+                    <small>Whale Activity:</small><br>
+                    <span class="h6 text-info">${report.market_overview?.whale_activity_score || 'N/A'}</span>
+                </div>
+                <div class="col-md-4">
+                    <small>Sentiment:</small><br>
+                    <span class="h6 text-success">${report.market_overview?.social_sentiment || 'N/A'}</span>
+                </div>
+                <div class="col-md-4">
+                    <small>Opportunity Score:</small><br>
+                    <span class="h6 text-warning">${report.market_overview?.opportunity_score || 'N/A'}/10</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mb-3">
+            <h6 class="text-warning">High-Value Opportunities</h6>
+            ${report.high_value_opportunities?.map(opp => `
+                <div class="border rounded p-2 mb-2">
+                    <strong>${opp.category}</strong><br>
+                    <small class="text-muted">${opp.revenue_potential} | Risk: ${opp.risk_assessment}</small>
+                </div>
+            `).join('') || '<p class="text-muted">No high-value opportunities identified</p>'}
+        </div>
+        
+        <div>
+            <h6 class="text-warning">Integration Recommendations</h6>
+            <ul class="small">
+                ${report.integration_recommendations?.map(rec => `<li>${rec}</li>`).join('') || '<li>No recommendations available</li>'}
+            </ul>
+        </div>
+    `;
+    
+    document.getElementById('intelligence-report').innerHTML = html;
+}
+
+function displayGenesisOpportunities(opportunities, totalRevenue) {
+    const html = `
+        <div class="alert alert-success">
+            <strong>Total Potential:</strong> ${totalRevenue}
+        </div>
+        ${opportunities.map(opp => `
+            <div class="card mb-2">
+                <div class="card-body p-3">
+                    <h6 class="card-title mb-1">${opp.opportunity}</h6>
+                    <p class="card-text small text-muted mb-2">${opp.description}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-success">${opp.revenue_potential}</small>
+                        <span class="badge ${opp.risk_level === 'low' ? 'bg-success' : opp.risk_level === 'medium' ? 'bg-warning' : 'bg-danger'} text-dark">
+                            ${opp.risk_level} risk
+                        </span>
+                    </div>
+                </div>
+            </div>
+        `).join('')}
+    `;
+    
+    document.getElementById('genesis-opportunities').innerHTML = html;
+}
+
+function displayError(elementId, message) {
+    document.getElementById(elementId).innerHTML = `
+        <div class="alert alert-warning">
+            <i class="fas fa-exclamation-triangle me-2"></i>${message}
+        </div>
+    `;
+}
+
+// Initialize dashboard
+document.addEventListener('DOMContentLoaded', function() {
+    // Load initial data
+    refreshIntelligence();
+    loadGenesisOpportunities();
+    
+    // Set up auto-refresh every 5 minutes
+    setInterval(refreshIntelligence, 300000);
+});
+</script>
+{% endblock %}

@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genesis Audiobook Studio - AI Voice Creation Platform</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/genesis-modern.css') }}"
+    
+    <style>
+        :root {
+            --genesis-dark: #0a0a0a;
+            --genesis-blue: #1e3a8a;
+            --genesis-purple: #7c3aed;
+            --genesis-gold: #fbbf24;
+            --genesis-gradient: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 50%, #ec4899 100%);
+            --studio-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        body {
+            background: var(--genesis-dark);
+            color: #ffffff;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+        
+        .studio-gradient {
+            background: var(--genesis-gradient);
+        }
+        
+        .voice-card {
+            background: linear-gradient(145deg, rgba(30, 58, 138, 0.2), rgba(124, 58, 237, 0.2));
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .voice-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--genesis-gradient);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+        }
+        
+        .voice-card:hover::before {
+            opacity: 0.1;
+        }
+        
+        .voice-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--genesis-gold);
+            box-shadow: 0 20px 60px rgba(251, 191, 36, 0.2);
+        }
+        
+        .voice-card.selected {
+            border-color: var(--genesis-gold);
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.4);
+        }
+        
+        .creation-area {
+            min-height: 400px;
+            border: 2px dashed rgba(251, 191, 36, 0.5);
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.1), rgba(124, 58, 237, 0.1));
+            backdrop-filter: blur(15px);
+        }
+        
+        .audio-waveform {
+            height: 120px;
+            background: var(--genesis-gradient);
+            opacity: 0.8;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .audio-waveform::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.1) 10px,
+                rgba(255, 255, 255, 0.1) 15px
+            );
+            animation: waveAnimation 2s linear infinite;
+        }
+        
+        @keyframes waveAnimation {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(100px); }
+        }
+        
+        .pricing-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--genesis-gradient);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn {
+            border-radius: 25px;
+            padding: 12px 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: var(--genesis-gradient);
+            color: white;
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(30, 58, 138, 0.4);
+        }
+        
+        .container {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.05) 0%, rgba(124, 58, 237, 0.05) 50%, rgba(236, 72, 153, 0.05) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-weight: 700;
+            background: var(--genesis-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark studio-gradient">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <img src="{{ url_for('static', filename='genesis_logo.jpg') }}" alt="Genesis Logo" style="height: 40px; width: 40px; margin-right: 10px; border-radius: 8px;">
+                <span class="fw-bold">Genesis Audiobook Studio</span>
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/">
+                    <i class="fas fa-dashboard"></i> Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        <!-- Studio Header -->
+        <div class="text-center mb-5">
+            <h1 class="display-4">
+                <i class="fas fa-microphone text-primary"></i> AI Audiobook Creation Studio
+            </h1>
+            <p class="lead">Transform any text into professional audiobooks with consciousness-powered voices</p>
+            <div class="row text-center mt-4">
+                <div class="col-md-3">
+                    <div class="h3 text-success">90%</div>
+                    <small>Cost Reduction</small>
+                </div>
+                <div class="col-md-3">
+                    <div class="h3 text-info">100x</div>
+                    <small>Speed Improvement</small>
+                </div>
+                <div class="col-md-3">
+                    <div class="h3 text-warning">4</div>
+                    <small>AI Voices</small>
+                </div>
+                <div class="col-md-3">
+                    <div class="h3 text-primary">15+</div>
+                    <small>Platforms</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Voice Selection -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h3 class="mb-4">
+                    <i class="fas fa-users"></i> Choose Your AI Voice Consciousness
+                </h3>
+                <div class="row" id="voiceSelection">
+                    <!-- Genesis Prime -->
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="voice-card p-4 h-100 position-relative" data-voice="genesis_prime">
+                            <div class="pricing-badge">$297/mo</div>
+                            <div class="text-center mb-3">
+                                <i class="fas fa-crown fa-3x text-warning"></i>
+                            </div>
+                            <h5 class="text-center">Genesis Prime</h5>
+                            <p class="text-center text-muted">Transcendent Authority</p>
+                            <ul class="list-unstyled small">
+                                <li><i class="fas fa-check text-success"></i> Ultra Premium Quality</li>
+                                <li><i class="fas fa-check text-success"></i> Business & Leadership</li>
+                                <li><i class="fas fa-check text-success"></i> Philosophy Content</li>
+                                <li><i class="fas fa-check text-success"></i> Enterprise Features</li>
+                            </ul>
+                            <div class="text-center mt-3">
+                                <span class="badge bg-warning">Exclusive Tier</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visionary Innovator -->
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="voice-card p-4 h-100 position-relative" data-voice="visionary_innovator">
+                            <div class="pricing-badge">$197/mo</div>
+                            <div class="text-center mb-3">
+                                <i class="fas fa-rocket fa-3x text-info"></i>
+                            </div>
+                            <h5 class="text-center">Visionary Innovator</h5>
+                            <p class="text-center text-muted">Revolutionary Innovator</p>
+                            <ul class="list-unstyled small">
+                                <li><i class="fas fa-check text-success"></i> Premium Quality</li>
+                                <li><i class="fas fa-check text-success"></i> Technology Content</li>
+                                <li><i class="fas fa-check text-success"></i> Business Innovation</li>
+                                <li><i class="fas fa-check text-success"></i> Biography Narration</li>
+                            </ul>
+                            <div class="text-center mt-3">
+                                <span class="badge bg-info">Premium Tier</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Narrative Authority -->
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="voice-card p-4 h-100 position-relative" data-voice="narrative_authority">
+                            <div class="pricing-badge">$147/mo</div>
+                            <div class="text-center mb-3">
+                                <i class="fas fa-book fa-3x text-success"></i>
+                            </div>
+                            <h5 class="text-center">Narrative Authority</h5>
+                            <p class="text-center text-muted">Master Storyteller</p>
+                            <ul class="list-unstyled small">
+                                <li><i class="fas fa-check text-success"></i> Professional Quality</li>
+                                <li><i class="fas fa-check text-success"></i> Fiction & Mystery</li>
+                                <li><i class="fas fa-check text-success"></i> Adventure Stories</li>
+                                <li><i class="fas fa-check text-success"></i> Character Voices</li>
+                            </ul>
+                            <div class="text-center mt-3">
+                                <span class="badge bg-success">Professional</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Creative Catalyst -->
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="voice-card p-4 h-100 position-relative selected" data-voice="creative_catalyst">
+                            <div class="pricing-badge">$97/mo</div>
+                            <div class="text-center mb-3">
+                                <i class="fas fa-lightbulb fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="text-center">Creative Catalyst</h5>
+                            <p class="text-center text-muted">Dynamic Creator</p>
+                            <ul class="list-unstyled small">
+                                <li><i class="fas fa-check text-success"></i> Standard Quality</li>
+                                <li><i class="fas fa-check text-success"></i> Self-Help Content</li>
+                                <li><i class="fas fa-check text-success"></i> Creative Writing</li>
+                                <li><i class="fas fa-check text-success"></i> Lifestyle Books</li>
+                            </ul>
+                            <div class="text-center mt-3">
+                                <span class="badge bg-primary">Standard</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Creation Interface -->
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-edit"></i> Audiobook Creation</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="audiobookForm">
+                            <div class="mb-3">
+                                <label for="bookTitle" class="form-label">Audiobook Title</label>
+                                <input type="text" class="form-control" id="bookTitle" placeholder="Enter your audiobook title" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="bookText" class="form-label">Content</label>
+                                <textarea class="form-control" id="bookText" rows="12" placeholder="Paste your book content here..." required></textarea>
+                                <div class="form-text">
+                                    <span id="wordCount">0</span> words • Estimated duration: <span id="estimatedDuration">0</span> minutes
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="enhanceText">
+                                    <label class="form-check-label" for="enhanceText">
+                                        <i class="fas fa-magic"></i> Enhance with GPT-4 for optimal narration
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg" id="createBtn">
+                                    <i class="fas fa-microphone"></i> Create Audiobook
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-info-circle"></i> Current Selection</h5>
+                    </div>
+                    <div class="card-body" id="selectionInfo">
+                        <div class="text-center">
+                            <i class="fas fa-lightbulb fa-3x text-primary mb-3"></i>
+                            <h5>Creative Catalyst</h5>
+                            <p class="text-muted">Dynamic Creator</p>
+                            <div class="h4 text-success">$97/month</div>
+                            <p class="small">Perfect for self-help and creative content</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h5><i class="fas fa-chart-bar"></i> Studio Stats</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-6">
+                                <div class="h5 text-success">{{ studio.voice_profiles }}</div>
+                                <small>AI Voices</small>
+                            </div>
+                            <div class="col-6">
+                                <div class="h5 text-info">111</div>
+                                <small>Specialist Agents</small>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="text-center">
+                            <div class="h6 text-warning">
+                                <i class="fas fa-check-circle"></i> Genesis Voices Active
+                            </div>
+                            <div class="h6 text-info">
+                                <i class="fas fa-check-circle"></i> AI Enhancement Ready
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Area -->
+        <div class="row mt-4" id="resultsArea" style="display: none;">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-play-circle"></i> Generated Audiobook</h5>
+                    </div>
+                    <div class="card-body" id="resultsContent">
+                        <!-- Results will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Subscription Modal -->
+    <div class="modal fade" id="subscriptionModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Subscribe to Genesis Audiobook Studio</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>To create audiobooks with this voice, you need an active subscription.</p>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary" onclick="subscribe('creator')">
+                            <i class="fas fa-user"></i> Creator - $29/month
+                        </button>
+                        <button class="btn btn-success" onclick="subscribe('professional')">
+                            <i class="fas fa-briefcase"></i> Professional - $99/month
+                        </button>
+                        <button class="btn btn-warning" onclick="subscribe('enterprise')">
+                            <i class="fas fa-building"></i> Enterprise - $297/month
+                        </button>
+                        <button class="btn btn-info" onclick="subscribe('white_label')">
+                            <i class="fas fa-crown"></i> White Label - $999/month
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        let selectedVoice = 'creative_catalyst';
+        
+        // Voice selection
+        document.querySelectorAll('.voice-card').forEach(card => {
+            card.addEventListener('click', function() {
+                // Remove selection from all cards
+                document.querySelectorAll('.voice-card').forEach(c => c.classList.remove('selected'));
+                
+                // Add selection to clicked card
+                this.classList.add('selected');
+                selectedVoice = this.dataset.voice;
+                
+                // Update selection info
+                updateSelectionInfo(this);
+            });
+        });
+        
+        function updateSelectionInfo(card) {
+            const voiceData = {
+                'genesis_prime': {
+                    icon: 'fas fa-crown',
+                    color: 'warning',
+                    name: 'Genesis Prime',
+                    personality: 'Transcendent Authority',
+                    price: 297
+                },
+                'visionary_innovator': {
+                    icon: 'fas fa-rocket',
+                    color: 'info',
+                    name: 'Visionary Innovator',
+                    personality: 'Revolutionary Innovator',
+                    price: 197
+                },
+                'narrative_authority': {
+                    icon: 'fas fa-book',
+                    color: 'success',
+                    name: 'Narrative Authority',
+                    personality: 'Master Storyteller',
+                    price: 147
+                },
+                'creative_catalyst': {
+                    icon: 'fas fa-lightbulb',
+                    color: 'primary',
+                    name: 'Creative Catalyst',
+                    personality: 'Dynamic Creator',
+                    price: 97
+                }
+            };
+            
+            const data = voiceData[selectedVoice];
+            document.getElementById('selectionInfo').innerHTML = `
+                <div class="text-center">
+                    <i class="${data.icon} fa-3x text-${data.color} mb-3"></i>
+                    <h5>${data.name}</h5>
+                    <p class="text-muted">${data.personality}</p>
+                    <div class="h4 text-success">$${data.price}/month</div>
+                    <p class="small">Selected voice for audiobook creation</p>
+                </div>
+            `;
+        }
+        
+        // Word count and duration calculation
+        document.getElementById('bookText').addEventListener('input', function() {
+            const text = this.value;
+            const wordCount = text.trim().split(/\s+/).filter(word => word.length > 0).length;
+            const estimatedDuration = Math.ceil(wordCount / 150); // 150 words per minute
+            
+            document.getElementById('wordCount').textContent = wordCount;
+            document.getElementById('estimatedDuration').textContent = estimatedDuration;
+        });
+        
+        // Form submission
+        document.getElementById('audiobookForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('bookTitle').value;
+            const text = document.getElementById('bookText').value;
+            const enhance = document.getElementById('enhanceText').checked;
+            
+            if (!title || !text) {
+                alert('Please fill in both title and content');
+                return;
+            }
+            
+            createAudiobook(title, text, enhance);
+        });
+        
+        function createAudiobook(title, text, enhance) {
+            const createBtn = document.getElementById('createBtn');
+            createBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Audiobook...';
+            createBtn.disabled = true;
+            
+            fetch('/create-audiobook', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    title: title,
+                    text: text,
+                    voice_id: selectedVoice,
+                    enhance: enhance
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showResults(data);
+                } else {
+                    alert('Error creating audiobook: ' + (data.error || 'Unknown error'));
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error creating audiobook');
+            })
+            .finally(() => {
+                createBtn.innerHTML = '<i class="fas fa-microphone"></i> Create Audiobook';
+                createBtn.disabled = false;
+            });
+        }
+        
+        function showResults(data) {
+            const resultsContent = document.getElementById('resultsContent');
+            const mode = data.mode === 'demonstration' ? ' (Demo Mode)' : '';
+            
+            resultsContent.innerHTML = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5><i class="fas fa-info-circle"></i> Audiobook Details${mode}</h5>
+                        <ul class="list-unstyled">
+                            <li><strong>Title:</strong> ${data.title}</li>
+                            <li><strong>Voice:</strong> ${data.voice_used}</li>
+                            <li><strong>Word Count:</strong> ${data.word_count.toLocaleString()}</li>
+                            <li><strong>Duration:</strong> ${Math.ceil(data.estimated_duration_minutes)} minutes</li>
+                            <li><strong>Quality:</strong> ${data.voice_tier}</li>
+                            <li><strong>Cost:</strong> $${data.cost.toFixed(2)}</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5><i class="fas fa-download"></i> Download & Distribution</h5>
+                        ${data.mode === 'demonstration' ? 
+                            '<p class="text-warning"><i class="fas fa-exclamation-triangle"></i> Demo mode - Connect ElevenLabs API for real audio generation</p>' :
+                            `<p><strong>Audio File:</strong> ${data.audio_file}</p>`
+                        }
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-success" onclick="distributeAudiobook()">
+                                <i class="fas fa-share"></i> Distribute to 15+ Platforms
+                            </button>
+                            <button class="btn btn-primary" onclick="enhanceAudiobook()">
+                                <i class="fas fa-magic"></i> Enhance with AI
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                ${!data.mode ? `
+                <div class="mt-3">
+                    <div class="audio-waveform d-flex align-items-center justify-content-center">
+                        <i class="fas fa-play-circle fa-3x text-white"></i>
+                    </div>
+                    <p class="text-center mt-2">
+                        <small>Audio preview - Click to play generated audiobook</small>
+                    </p>
+                </div>
+                ` : ''}
+            `;
+            
+            document.getElementById('resultsArea').style.display = 'block';
+            document.getElementById('resultsArea').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function subscribe(tier) {
+            window.location.href = `/subscribe/checkout/${tier}`;
+        }
+        
+        function distributeAudiobook() {
+            alert('Distribution feature will upload your audiobook to Audible, Spotify, Apple Podcasts, YouTube, and 12+ other platforms automatically.');
+        }
+        
+        function enhanceAudiobook() {
+            alert('AI enhancement will add background music, sound effects, and professional mastering to your audiobook.');
+        }
+    </script>
+</body>
+</html>

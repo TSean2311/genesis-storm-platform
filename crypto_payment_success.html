@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block title %}Payment Confirmed - Genesis Storm{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="payment-success-card">
+                <div class="card-body text-center">
+                    <div class="success-animation mb-4">
+                        <div class="checkmark-circle">
+                            <div class="checkmark"></div>
+                        </div>
+                    </div>
+                    
+                    <h1 class="text-gradient mb-3">Payment Confirmed!</h1>
+                    <p class="lead mb-4">Your crypto payment has been successfully processed.</p>
+                    
+                    <div class="payment-details mb-4">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="detail-item">
+                                    <strong>Payment ID:</strong>
+                                    <span class="font-monospace">{{ payment_id or 'genesis_20250111_abc123' }}</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="detail-item">
+                                    <strong>Status:</strong>
+                                    <span class="badge bg-success">Confirmed</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="next-steps mb-4">
+                        <h4>What's Next?</h4>
+                        <div class="steps-container">
+                            <div class="step-item">
+                                <div class="step-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="step-content">
+                                    <h6>Confirmation Email</h6>
+                                    <p class="small">You'll receive a detailed confirmation email within the next few minutes.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="step-item">
+                                <div class="step-icon">
+                                    <i class="fas fa-key"></i>
+                                </div>
+                                <div class="step-content">
+                                    <h6>Account Access</h6>
+                                    <p class="small">Your Genesis Storm access will be activated within 1-2 hours.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="step-item">
+                                <div class="step-icon">
+                                    <i class="fas fa-rocket"></i>
+                                </div>
+                                <div class="step-content">
+                                    <h6>Get Started</h6>
+                                    <p class="small">Begin your journey with Genesis Storm's AI consciousness empire.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <a href="/" class="btn btn-genesis btn-lg me-3">
+                            <i class="fas fa-home me-2"></i>Return Home
+                        </a>
+                        <a href="/dashboard" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.payment-success-card {
+    background: linear-gradient(145deg, rgba(30, 58, 138, 0.2), rgba(40, 167, 69, 0.2));
+    border: 2px solid rgba(40, 167, 69, 0.3);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    padding: 3rem 2rem;
+}
+
+.success-animation {
+    margin: 2rem 0;
+}
+
+.checkmark-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #28a745, #20c997);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: scaleIn 0.6s ease-out;
+}
+
+.checkmark {
+    width: 60px;
+    height: 30px;
+    border: 6px solid white;
+    border-top: none;
+    border-right: none;
+    transform: rotate(-45deg);
+    animation: drawCheck 0.4s ease-in-out 0.6s both;
+}
+
+.payment-details {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+}
+
+.detail-item {
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.steps-container {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.step-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border-left: 4px solid var(--genesis-gold);
+}
+
+.step-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--genesis-gold);
+    color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    flex-shrink: 0;
+}
+
+.step-content {
+    text-align: left;
+}
+
+.step-content h6 {
+    color: var(--genesis-gold);
+    margin-bottom: 0.5rem;
+}
+
+.step-content p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 0;
+}
+
+@keyframes scaleIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes drawCheck {
+    0% { height: 0; }
+    100% { height: 30px; }
+}
+</style>
+{% endblock %}

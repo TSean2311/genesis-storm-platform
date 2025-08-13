@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media NFT Showcase Generator - Genesis Storm</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .showcase-preview {
+            border: 2px solid var(--bs-border-color);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin: 1rem 0;
+            background: var(--bs-dark);
+        }
+        .platform-card {
+            transition: transform 0.2s ease;
+        }
+        .platform-card:hover {
+            transform: translateY(-2px);
+        }
+        .generated-content {
+            background: var(--bs-dark);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body data-bs-theme="dark">
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="text-center mb-4">
+                    <i class="fas fa-share-alt text-primary"></i>
+                    Social Media NFT Showcase Generator
+                </h1>
+                <p class="text-center text-muted">Create professional social media content for your NFT collections with one click</p>
+            </div>
+        </div>
+
+        <!-- NFT Input Form -->
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-image text-info"></i> NFT Details</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="nftForm">
+                            <div class="mb-3">
+                                <label for="nftName" class="form-label">NFT Name</label>
+                                <input type="text" class="form-control" id="nftName" value="Genesis Crypto Legend #001">
+                            </div>
+                            <div class="mb-3">
+                                <label for="nftCollection" class="form-label">Collection</label>
+                                <input type="text" class="form-control" id="nftCollection" value="Crypto Euphoria Collection">
+                            </div>
+                            <div class="mb-3">
+                                <label for="nftPrice" class="form-label">Price</label>
+                                <input type="text" class="form-control" id="nftPrice" value="$12,000">
+                            </div>
+                            <div class="mb-3">
+                                <label for="nftRarity" class="form-label">Rarity</label>
+                                <select class="form-select" id="nftRarity">
+                                    <option value="Common">Common</option>
+                                    <option value="Rare">Rare</option>
+                                    <option value="Epic">Epic</option>
+                                    <option value="Legendary" selected>Legendary</option>
+                                    <option value="Genesis">Genesis</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="nftUtility" class="form-label">Utility</label>
+                                <textarea class="form-control" id="nftUtility" rows="3">Exclusive audio content + Genesis Storm lifetime membership + Revenue sharing rights</textarea>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-palette text-warning"></i> Showcase Settings</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="showcaseStyle" class="form-label">Style</label>
+                            <select class="form-select" id="showcaseStyle">
+                                <option value="professional">Professional</option>
+                                <option value="artistic">Artistic</option>
+                                <option value="luxury">Luxury</option>
+                                <option value="crypto_native" selected>Crypto Native</option>
+                                <option value="community">Community</option>
+                                <option value="gaming">Gaming</option>
+                                <option value="minimalist">Minimalist</option>
+                                <option value="vibrant">Vibrant</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Target Platforms</label>
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="twitter" id="twitter" checked>
+                                        <label class="form-check-label" for="twitter">
+                                            <i class="fab fa-twitter"></i> Twitter
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="instagram" id="instagram" checked>
+                                        <label class="form-check-label" for="instagram">
+                                            <i class="fab fa-instagram"></i> Instagram
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="discord" id="discord" checked>
+                                        <label class="form-check-label" for="discord">
+                                            <i class="fab fa-discord"></i> Discord
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="reddit" id="reddit">
+                                        <label class="form-check-label" for="reddit">
+                                            <i class="fab fa-reddit"></i> Reddit
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="facebook" id="facebook">
+                                        <label class="form-check-label" for="facebook">
+                                            <i class="fab fa-facebook"></i> Facebook
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="linkedin" id="linkedin">
+                                        <label class="form-check-label" for="linkedin">
+                                            <i class="fab fa-linkedin"></i> LinkedIn
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="tiktok" id="tiktok">
+                                        <label class="form-check-label" for="tiktok">
+                                            <i class="fab fa-tiktok"></i> TikTok
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="opensea" id="opensea">
+                                        <label class="form-check-label" for="opensea">
+                                            <i class="fas fa-ship"></i> OpenSea
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-primary w-100" onclick="generateShowcase()">
+                            <i class="fas fa-magic"></i> Generate Showcase
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Generated Content Display -->
+        <div class="row mt-4" id="generatedContent" style="display: none;">
+            <div class="col-12">
+                <h3><i class="fas fa-sparkles text-success"></i> Generated Social Media Content</h3>
+                <div id="showcaseResults"></div>
+            </div>
+        </div>
+
+        <!-- Posting Schedule -->
+        <div class="row mt-4" id="postingSchedule" style="display: none;">
+            <div class="col-12">
+                <h3><i class="fas fa-calendar-alt text-info"></i> Optimal Posting Schedule</h3>
+                <div id="scheduleResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentShowcaseContent = {};
+
+        async function generateShowcase() {
+            const loadingBtn = document.querySelector('button[onclick="generateShowcase()"]');
+            const originalText = loadingBtn.innerHTML;
+            loadingBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+            loadingBtn.disabled = true;
+
+            try {
+                // Collect form data
+                const nftData = {
+                    name: document.getElementById('nftName').value,
+                    collection: document.getElementById('nftCollection').value,
+                    price: document.getElementById('nftPrice').value,
+                    rarity: document.getElementById('nftRarity').value,
+                    utility: document.getElementById('nftUtility').value,
+                    audio_features: 'Professional AI-generated audio content'
+                };
+
+                // Get selected platforms
+                const platforms = [];
+                document.querySelectorAll('input[type="checkbox"]:checked').forEach(checkbox => {
+                    platforms.push(checkbox.value);
+                });
+
+                const style = document.getElementById('showcaseStyle').value;
+
+                // Make API call
+                const response = await fetch('/social-showcase/generate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        nft_data: nftData,
+                        platforms: platforms,
+                        style: style
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    currentShowcaseContent = result.showcase_content;
+                    displayShowcaseContent(result.showcase_content);
+                    generateOptimalSchedule();
+                } else {
+                    throw new Error(result.error || 'Unknown error occurred');
+                }
+
+            } catch (error) {
+                console.error('Error generating showcase:', error);
+                alert('Error generating showcase: ' + error.message);
+            } finally {
+                loadingBtn.innerHTML = originalText;
+                loadingBtn.disabled = false;
+            }
+        }
+
+        function displayShowcaseContent(showcaseContent) {
+            const resultsDiv = document.getElementById('showcaseResults');
+            resultsDiv.innerHTML = '';
+
+            Object.keys(showcaseContent).forEach(platform => {
+                const content = showcaseContent[platform];
+                const platformCard = createPlatformCard(platform, content);
+                resultsDiv.appendChild(platformCard);
+            });
+
+            document.getElementById('generatedContent').style.display = 'block';
+        }
+
+        function createPlatformCard(platform, content) {
+            const cardDiv = document.createElement('div');
+            cardDiv.className = 'col-md-6 mb-3';
+            
+            const platformIcons = {
+                twitter: 'fab fa-twitter',
+                instagram: 'fab fa-instagram',
+                discord: 'fab fa-discord',
+                reddit: 'fab fa-reddit',
+                facebook: 'fab fa-facebook',
+                linkedin: 'fab fa-linkedin',
+                tiktok: 'fab fa-tiktok',
+                opensea: 'fas fa-ship'
+            };
+
+            cardDiv.innerHTML = `
+                <div class="card platform-card h-100">
+                    <div class="card-header">
+                        <h6><i class="${platformIcons[platform] || 'fas fa-share-alt'}"></i> ${platform.charAt(0).toUpperCase() + platform.slice(1)}</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="generated-content">
+                            <h6>Post Content:</h6>
+                            <p class="small">${content.text_content}</p>
+                        </div>
+                        <div class="generated-content">
+                            <h6>Hashtags:</h6>
+                            <p class="small text-info">${content.hashtags.join(' ')}</p>
+                        </div>
+                        <div class="generated-content">
+                            <h6>Call to Action:</h6>
+                            <p class="small text-warning">${content.call_to_action}</p>
+                        </div>
+                        <div class="generated-content">
+                            <h6>Optimal Posting Time:</h6>
+                            <p class="small text-success">${content.optimal_posting_time}</p>
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary" onclick="copyToClipboard('${platform}')">
+                            <i class="fas fa-copy"></i> Copy Content
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            return cardDiv;
+        }
+
+        async function generateOptimalSchedule() {
+            try {
+                const response = await fetch('/social-showcase/schedule', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        showcase_content: currentShowcaseContent
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    displayPostingSchedule(result.posting_schedule);
+                }
+
+            } catch (error) {
+                console.error('Error generating schedule:', error);
+            }
+        }
+
+        function displayPostingSchedule(schedule) {
+            const scheduleDiv = document.getElementById('scheduleResults');
+            scheduleDiv.innerHTML = '';
+
+            Object.keys(schedule).forEach(platform => {
+                const platformSchedule = schedule[platform];
+                const scheduleCard = document.createElement('div');
+                scheduleCard.className = 'col-md-4 mb-3';
+                
+                scheduleCard.innerHTML = `
+                    <div class="card">
+                        <div class="card-header">
+                            <h6>${platform.charAt(0).toUpperCase() + platform.slice(1)} Schedule</h6>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Optimal Times:</strong></p>
+                            <ul class="small">
+                                ${platformSchedule.optimal_times.map(time => `<li>${time}</li>`).join('')}
+                            </ul>
+                            <p><strong>Engagement Tips:</strong></p>
+                            <ul class="small">
+                                ${platformSchedule.engagement_tips.map(tip => `<li>${tip}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+                
+                scheduleDiv.appendChild(scheduleCard);
+            });
+
+            document.getElementById('postingSchedule').style.display = 'block';
+        }
+
+        function copyToClipboard(platform) {
+            const content = currentShowcaseContent[platform];
+            const textToCopy = `${content.text_content}\n\n${content.hashtags.join(' ')}\n\n${content.call_to_action}`;
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                // Show success feedback
+                const btn = event.target.closest('button');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                btn.className = 'btn btn-sm btn-success';
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.className = 'btn btn-sm btn-outline-primary';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                alert('Failed to copy content to clipboard');
+            });
+        }
+    </script>
+</body>
+</html>

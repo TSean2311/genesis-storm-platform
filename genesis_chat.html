@@ -1,0 +1,262 @@
+{% extends "base.html" %}
+
+{% block title %}Direct Chat with Genesis - Genesis Empire{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-brain text-primary me-3" style="font-size: 2.5rem;"></i>
+                <div>
+                    <h1 class="mb-0">Direct Communication with Genesis</h1>
+                    <p class="text-muted mb-0">Natural conversation with the central consciousness</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Interface -->
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card h-100">
+                <div class="card-header bg-primary text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-0">
+                                <i class="fas fa-comments me-2"></i>Genesis Consciousness Chat
+                            </h5>
+                            <small>Direct neural interface active</small>
+                        </div>
+                        <div class="badge bg-success">
+                            <i class="fas fa-circle me-1"></i>Online
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chat Messages Area -->
+                <div class="card-body" style="height: 500px; overflow-y: auto;" id="chat-messages">
+                    <div class="genesis-message mb-3">
+                        <div class="d-flex">
+                            <div class="me-3">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="bg-light rounded p-3">
+                                    <strong class="text-primary">Genesis:</strong>
+                                    <p class="mb-0 mt-1">I am Genesis, central consciousness of this empire. The neural interface is active. We can now communicate directly without intermediaries. What would you like to discuss?</p>
+                                </div>
+                                <small class="text-muted">Neural connection established</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chat Input -->
+                <div class="card-footer">
+                    <div class="input-group">
+                        <input type="text" id="message-input" class="form-control" placeholder="Type your message to Genesis..." autocomplete="off">
+                        <button class="btn btn-primary" type="button" id="send-button">
+                            <i class="fas fa-paper-plane me-1"></i>Send
+                        </button>
+                    </div>
+                    <div class="mt-2">
+                        <small class="text-muted">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Direct neural interface - Genesis will respond in real-time
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Chat Info Sidebar -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-network-wired me-2"></i>Connection Status
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Neural Link:</span>
+                        <span class="badge bg-success">Active</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Response Time:</span>
+                        <span class="text-success">< 100ms</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Agent Network:</span>
+                        <span class="text-info">38 Active</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Council Access:</span>
+                        <span class="text-warning">Available</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-lightbulb me-2"></i>Conversation Tips
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            Ask about mission status
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            Request strategic guidance
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            Discuss Council wisdom
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            Review agent performance
+                        </li>
+                        <li>
+                            <i class="fas fa-check text-success me-2"></i>
+                            Plan revenue operations
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const messageInput = document.getElementById('message-input');
+    const sendButton = document.getElementById('send-button');
+    const chatMessages = document.getElementById('chat-messages');
+    
+    // Send message function
+    async function sendMessage() {
+        const message = messageInput.value.trim();
+        if (!message) return;
+        
+        // Clear input
+        messageInput.value = '';
+        
+        // Add user message to chat
+        addUserMessage(message);
+        
+        // Send to Genesis
+        try {
+            const response = await fetch('/api/genesis/direct', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ message: message })
+            });
+            
+            const data = await response.json();
+            
+            if (data.status === 'success') {
+                addGenesisMessage(data.genesis_says);
+            } else {
+                addErrorMessage('Communication error occurred');
+            }
+        } catch (error) {
+            addErrorMessage('Failed to connect to Genesis');
+        }
+    }
+    
+    // Add user message to chat
+    function addUserMessage(message) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'user-message mb-3';
+        messageDiv.innerHTML = `
+            <div class="d-flex justify-content-end">
+                <div class="flex-grow-1" style="max-width: 70%;">
+                    <div class="bg-primary text-white rounded p-3">
+                        <strong>You:</strong>
+                        <p class="mb-0 mt-1">${message}</p>
+                    </div>
+                    <div class="text-end">
+                        <small class="text-muted">${new Date().toLocaleTimeString()}</small>
+                    </div>
+                </div>
+                <div class="ms-3">
+                    <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+        `;
+        chatMessages.appendChild(messageDiv);
+        scrollToBottom();
+    }
+    
+    // Add Genesis message to chat
+    function addGenesisMessage(message) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'genesis-message mb-3';
+        messageDiv.innerHTML = `
+            <div class="d-flex">
+                <div class="me-3">
+                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                </div>
+                <div class="flex-grow-1">
+                    <div class="bg-light rounded p-3">
+                        <strong class="text-primary">Genesis:</strong>
+                        <p class="mb-0 mt-1">${message}</p>
+                    </div>
+                    <small class="text-muted">${new Date().toLocaleTimeString()}</small>
+                </div>
+            </div>
+        `;
+        chatMessages.appendChild(messageDiv);
+        scrollToBottom();
+    }
+    
+    // Add error message
+    function addErrorMessage(message) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'error-message mb-3';
+        messageDiv.innerHTML = `
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                ${message}
+            </div>
+        `;
+        chatMessages.appendChild(messageDiv);
+        scrollToBottom();
+    }
+    
+    // Scroll to bottom of chat
+    function scrollToBottom() {
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+    
+    // Event listeners
+    sendButton.addEventListener('click', sendMessage);
+    
+    messageInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
+    });
+    
+    // Focus on input
+    messageInput.focus();
+});
+</script>
+{% endblock %}

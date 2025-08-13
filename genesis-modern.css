@@ -1,0 +1,305 @@
+/* Genesis Storm Modern Styling - Eliminates Windows 95 Look */
+:root {
+    --genesis-dark: #0a0a0a;
+    --genesis-blue: #1e3a8a;
+    --genesis-purple: #7c3aed;
+    --genesis-gold: #fbbf24;
+    --genesis-gradient: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 50%, #ec4899 100%);
+}
+
+/* Global Body Styling */
+body {
+    background: var(--genesis-dark) !important;
+    color: #ffffff !important;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    min-height: 100vh;
+}
+
+/* Modern Card Styling */
+.card {
+    background: linear-gradient(145deg, rgba(30, 58, 138, 0.2), rgba(124, 58, 237, 0.2)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 20px !important;
+    backdrop-filter: blur(15px) !important;
+    transition: all 0.4s ease !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--genesis-gradient);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: -1;
+}
+
+.card:hover::before {
+    opacity: 0.1;
+}
+
+.card:hover {
+    border-color: var(--genesis-gold) !important;
+    box-shadow: 0 20px 60px rgba(251, 191, 36, 0.2) !important;
+    transform: translateY(-10px) scale(1.02) !important;
+}
+
+/* Modern Button Styling */
+.btn {
+    border-radius: 25px !important;
+    padding: 12px 30px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    transition: all 0.3s ease !important;
+    border: none !important;
+}
+
+.btn-primary {
+    background: var(--genesis-gradient) !important;
+    color: white !important;
+    box-shadow: 0 10px 30px rgba(30, 58, 138, 0.3) !important;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 15px 40px rgba(30, 58, 138, 0.4) !important;
+    color: white !important;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+    color: white !important;
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3) !important;
+}
+
+.btn-success:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 15px 40px rgba(16, 185, 129, 0.4) !important;
+    color: white !important;
+}
+
+/* Modern Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700 !important;
+    background: var(--genesis-gradient) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+/* Modern Container Styling */
+.container, .container-fluid {
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.05) 0%, rgba(124, 58, 237, 0.05) 50%, rgba(236, 72, 153, 0.05) 100%) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 20px !important;
+    padding: 2rem !important;
+    margin-top: 2rem !important;
+    margin-bottom: 2rem !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Modern Navbar */
+.navbar {
+    background: var(--genesis-gradient) !important;
+    backdrop-filter: blur(15px) !important;
+}
+
+.navbar-brand {
+    font-weight: 700 !important;
+    color: white !important;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 500 !important;
+    transition: all 0.3s ease !important;
+}
+
+.nav-link:hover {
+    color: white !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Modern Badge Styling */
+.badge {
+    padding: 8px 16px !important;
+    border-radius: 20px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+}
+
+.bg-warning {
+    background: linear-gradient(135deg, var(--genesis-gold), #f59e0b) !important;
+}
+
+.bg-info {
+    background: linear-gradient(135deg, #06b6d4, #0891b2) !important;
+}
+
+.bg-success {
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+}
+
+/* Modern Text Colors */
+.text-primary { color: #3b82f6 !important; }
+.text-warning { color: var(--genesis-gold) !important; }
+.text-success { color: #10b981 !important; }
+.text-info { color: #06b6d4 !important; }
+
+/* Modern Form Styling */
+.form-control {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 15px !important;
+    color: white !important;
+    padding: 12px 20px !important;
+}
+
+.form-control:focus {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border-color: var(--genesis-gold) !important;
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.3) !important;
+    color: white !important;
+}
+
+/* Modern Table Styling */
+.table {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-radius: 15px !important;
+    overflow: hidden;
+}
+
+.table th {
+    background: var(--genesis-gradient) !important;
+    color: white !important;
+    border: none !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+}
+
+.table td {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+}
+
+/* Responsive Mobile Improvements */
+@media (max-width: 768px) {
+    body {
+        font-size: 14px !important;
+    }
+    
+    .container, .container-fluid {
+        margin: 0.5rem !important;
+        padding: 1rem !important;
+        border-radius: 15px !important;
+        width: calc(100% - 1rem) !important;
+    }
+    
+    h1 { 
+        font-size: 1.6rem !important; 
+        margin-bottom: 1rem !important;
+    }
+    h2 { 
+        font-size: 1.4rem !important; 
+        margin-bottom: 0.8rem !important;
+    }
+    h3 { 
+        font-size: 1.2rem !important; 
+        margin-bottom: 0.6rem !important;
+    }
+    
+    .btn {
+        padding: 12px 20px !important;
+        font-size: 0.9rem !important;
+        width: 100% !important;
+        margin-bottom: 0.5rem !important;
+    }
+    
+    .card {
+        border-radius: 15px !important;
+        margin-bottom: 1rem !important;
+        padding: 1rem !important;
+    }
+    
+    .navbar-brand {
+        font-size: 1.1rem !important;
+    }
+    
+    .nav-link {
+        padding: 0.5rem 1rem !important;
+        font-size: 0.9rem !important;
+    }
+    
+    /* Mobile-first button group */
+    .btn-group-mobile {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.5rem !important;
+    }
+    
+    /* Stack cards vertically on mobile */
+    .row > .col-lg-6,
+    .row > .col-md-6,
+    .row > .col-sm-6 {
+        width: 100% !important;
+        margin-bottom: 1rem !important;
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 576px) {
+    .container, .container-fluid {
+        margin: 0.25rem !important;
+        padding: 0.75rem !important;
+        width: calc(100% - 0.5rem) !important;
+    }
+    
+    h1 { font-size: 1.4rem !important; }
+    h2 { font-size: 1.2rem !important; }
+    h3 { font-size: 1.1rem !important; }
+    
+    .btn {
+        padding: 10px 15px !important;
+        font-size: 0.85rem !important;
+    }
+    
+    .navbar-toggler {
+        padding: 0.25rem 0.5rem !important;
+        font-size: 0.875rem !important;
+    }
+}
+
+/* Eliminate any Windows 95 styling */
+* {
+    box-sizing: border-box !important;
+}
+
+/* Remove any 3D button effects */
+button, .btn, input[type="button"], input[type="submit"] {
+    border-style: none !important;
+    box-shadow: 0 10px 30px rgba(30, 58, 138, 0.3) !important;
+}
+
+/* Remove any inset/outset borders */
+.card, .form-control, .table {
+    border-style: solid !important;
+}
+
+/* Modern animations */
+@keyframes pulse {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.pulse-animation {
+    animation: pulse 2s infinite;
+}

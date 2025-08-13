@@ -1,0 +1,511 @@
+<!-- Crypto Market Mood Visualization Widget -->
+<div class="crypto-mood-widget">
+    <div class="row">
+        <!-- Main Mood Indicator -->
+        <div class="col-lg-4 mb-4">
+            <div class="card crypto-mood-card h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title">
+                        <i class="fas fa-chart-line"></i> Market Mood
+                    </h5>
+                    <div class="mood-circle-container">
+                        <div class="mood-circle" id="moodCircle">
+                            <div class="mood-score" id="moodScore">--</div>
+                            <div class="mood-label" id="moodLabel">Loading...</div>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <div class="trading-signal" id="tradingSignal">
+                            <span class="signal-text">ANALYZING...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fear & Greed Index -->
+        <div class="col-lg-4 mb-4">
+            <div class="card crypto-mood-card h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title">
+                        <i class="fas fa-thermometer-half"></i> Fear & Greed
+                    </h5>
+                    <div class="fear-greed-gauge">
+                        <div class="gauge-container">
+                            <div class="gauge-bg"></div>
+                            <div class="gauge-fill" id="fearGreedGauge"></div>
+                            <div class="gauge-pointer" id="fearGreedPointer"></div>
+                        </div>
+                        <div class="fear-greed-value" id="fearGreedValue">--</div>
+                        <div class="fear-greed-text" id="fearGreedText">Loading...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Market Performance -->
+        <div class="col-lg-4 mb-4">
+            <div class="card crypto-mood-card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-coins"></i> Top Cryptos
+                    </h5>
+                    <div class="crypto-list" id="cryptoList">
+                        <div class="text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Market Sentiment Analysis -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card crypto-mood-card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-brain"></i> Market Psychology Analysis
+                    </h5>
+                    <div class="sentiment-analysis" id="sentimentAnalysis">
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <span id="sentimentText">Analyzing market sentiment...</span>
+                        </div>
+                    </div>
+                    <div class="market-indicators mt-3">
+                        <div class="row text-center">
+                            <div class="col-md-3">
+                                <div class="indicator-item">
+                                    <div class="indicator-value" id="positiveRatio">--%</div>
+                                    <div class="indicator-label">Positive Assets</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="indicator-item">
+                                    <div class="indicator-value" id="avgChange">--%</div>
+                                    <div class="indicator-label">Avg 24h Change</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="indicator-item">
+                                    <div class="indicator-value" id="moodTrend">--</div>
+                                    <div class="indicator-label">Trend</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="indicator-item">
+                                    <div class="indicator-value" id="lastUpdate">--</div>
+                                    <div class="indicator-label">Last Update</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.crypto-mood-widget {
+    margin: 2rem 0;
+}
+
+.crypto-mood-card {
+    background: linear-gradient(145deg, rgba(30, 58, 138, 0.2), rgba(124, 58, 237, 0.2));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    transition: all 0.3s ease;
+}
+
+.crypto-mood-card:hover {
+    border-color: var(--genesis-gold);
+    box-shadow: 0 15px 40px rgba(251, 191, 36, 0.2);
+    transform: translateY(-5px);
+}
+
+/* Mood Circle */
+.mood-circle-container {
+    display: flex;
+    justify-content: center;
+    margin: 1rem 0;
+}
+
+.mood-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #ff4444 0deg 72deg,
+        #ff8800 72deg 144deg,
+        #ffdd00 144deg 216deg,
+        #88dd00 216deg 288deg,
+        #00dd88 288deg 360deg
+    );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.5s ease;
+}
+
+.mood-circle::before {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: var(--genesis-dark);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.mood-score {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--genesis-gold);
+    z-index: 2;
+}
+
+.mood-label {
+    font-size: 0.8rem;
+    color: #ffffff;
+    z-index: 2;
+    text-align: center;
+}
+
+/* Trading Signal */
+.trading-signal {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.trading-signal.strong-buy {
+    background: linear-gradient(135deg, #00ff88, #00cc66);
+    color: #000;
+}
+
+.trading-signal.buy {
+    background: linear-gradient(135deg, #88ff00, #66cc00);
+    color: #000;
+}
+
+.trading-signal.hold {
+    background: linear-gradient(135deg, #ffdd00, #ccaa00);
+    color: #000;
+}
+
+.trading-signal.sell {
+    background: linear-gradient(135deg, #ff8800, #cc6600);
+    color: #fff;
+}
+
+.trading-signal.strong-sell {
+    background: linear-gradient(135deg, #ff4444, #cc0000);
+    color: #fff;
+}
+
+/* Fear & Greed Gauge */
+.fear-greed-gauge {
+    position: relative;
+    margin: 1rem 0;
+}
+
+.gauge-container {
+    width: 120px;
+    height: 60px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.gauge-bg {
+    width: 120px;
+    height: 120px;
+    border: 8px solid #333;
+    border-radius: 50%;
+    position: absolute;
+    top: -60px;
+    background: conic-gradient(
+        #ff4444 0deg 36deg,
+        #ff8800 36deg 72deg,
+        #ffdd00 72deg 108deg,
+        #88dd00 108deg 144deg,
+        #00dd88 144deg 180deg
+    );
+}
+
+.gauge-pointer {
+    position: absolute;
+    top: 45px;
+    left: 50%;
+    width: 2px;
+    height: 50px;
+    background: var(--genesis-gold);
+    transform-origin: bottom center;
+    transform: translateX(-50%) rotate(0deg);
+    transition: transform 0.5s ease;
+    z-index: 3;
+}
+
+.fear-greed-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--genesis-gold);
+    text-align: center;
+    margin-top: 0.5rem;
+}
+
+.fear-greed-text {
+    font-size: 0.9rem;
+    color: #ffffff;
+    text-align: center;
+}
+
+/* Crypto List */
+.crypto-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.crypto-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.crypto-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.crypto-name {
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.crypto-symbol {
+    font-size: 0.8rem;
+    color: #888;
+    text-transform: uppercase;
+}
+
+.crypto-change {
+    font-weight: bold;
+    padding: 0.2rem 0.5rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+}
+
+.crypto-change.positive {
+    background: rgba(0, 255, 136, 0.2);
+    color: #00ff88;
+}
+
+.crypto-change.negative {
+    background: rgba(255, 68, 68, 0.2);
+    color: #ff4444;
+}
+
+/* Market Indicators */
+.indicator-item {
+    padding: 0.5rem;
+}
+
+.indicator-value {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--genesis-gold);
+}
+
+.indicator-label {
+    font-size: 0.8rem;
+    color: #888;
+    text-transform: uppercase;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .mood-circle {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .mood-circle::before {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .mood-score {
+        font-size: 1.2rem;
+    }
+    
+    .gauge-container {
+        width: 100px;
+        height: 50px;
+    }
+    
+    .gauge-bg {
+        width: 100px;
+        height: 100px;
+        top: -50px;
+    }
+}
+</style>
+
+<script>
+class CryptoMoodWidget {
+    constructor() {
+        this.updateInterval = 60000; // 1 minute
+        this.init();
+    }
+
+    init() {
+        this.updateMoodData();
+        setInterval(() => this.updateMoodData(), this.updateInterval);
+    }
+
+    async updateMoodData() {
+        try {
+            const [moodResponse, cryptosResponse] = await Promise.all([
+                fetch('/api/crypto-mood'),
+                fetch('/api/top-cryptos')
+            ]);
+
+            if (moodResponse.ok) {
+                const moodData = await moodResponse.json();
+                if (moodData.success) {
+                    this.updateMoodDisplay(moodData.data);
+                }
+            }
+
+            if (cryptosResponse.ok) {
+                const cryptosData = await cryptosResponse.json();
+                if (cryptosData.success) {
+                    this.updateCryptosList(cryptosData.data);
+                }
+            }
+        } catch (error) {
+            console.error('Failed to update crypto mood data:', error);
+            this.showError();
+        }
+    }
+
+    updateMoodDisplay(data) {
+        // Update mood circle
+        const moodScore = document.getElementById('moodScore');
+        const moodLabel = document.getElementById('moodLabel');
+        const moodCircle = document.getElementById('moodCircle');
+        
+        if (moodScore) moodScore.textContent = data.mood_score;
+        if (moodLabel) moodLabel.textContent = data.mood_state;
+
+        // Update circle rotation based on mood score
+        if (moodCircle) {
+            const rotation = (data.mood_score / 100) * 360;
+            moodCircle.style.transform = `rotate(${rotation}deg)`;
+        }
+
+        // Update Fear & Greed gauge
+        const fearGreedValue = document.getElementById('fearGreedValue');
+        const fearGreedText = document.getElementById('fearGreedText');
+        const fearGreedPointer = document.getElementById('fearGreedPointer');
+        
+        if (fearGreedValue) fearGreedValue.textContent = data.fear_greed_index;
+        if (fearGreedText) fearGreedText.textContent = data.fear_greed_classification;
+        
+        if (fearGreedPointer) {
+            const angle = (data.fear_greed_index / 100) * 180 - 90;
+            fearGreedPointer.style.transform = `translateX(-50%) rotate(${angle}deg)`;
+        }
+
+        // Update trading signal
+        const tradingSignal = document.getElementById('tradingSignal');
+        if (tradingSignal) {
+            tradingSignal.textContent = data.trading_signal;
+            tradingSignal.className = `trading-signal ${data.trading_signal.toLowerCase().replace(' ', '-')}`;
+        }
+
+        // Update sentiment analysis
+        const sentimentText = document.getElementById('sentimentText');
+        if (sentimentText) {
+            sentimentText.textContent = data.market_sentiment;
+        }
+
+        // Update market indicators
+        const positiveRatio = document.getElementById('positiveRatio');
+        const avgChange = document.getElementById('avgChange');
+        const lastUpdate = document.getElementById('lastUpdate');
+        
+        if (positiveRatio && data.market_performance) {
+            const ratio = (data.market_performance.positive_ratio * 100).toFixed(0);
+            positiveRatio.textContent = `${ratio}%`;
+        }
+        
+        if (avgChange && data.market_performance) {
+            const change = data.market_performance.avg_24h_change.toFixed(1);
+            avgChange.textContent = `${change > 0 ? '+' : ''}${change}%`;
+            avgChange.style.color = change > 0 ? '#00ff88' : '#ff4444';
+        }
+        
+        if (lastUpdate) {
+            const time = new Date(data.timestamp).toLocaleTimeString();
+            lastUpdate.textContent = time;
+        }
+    }
+
+    updateCryptosList(cryptos) {
+        const cryptoList = document.getElementById('cryptoList');
+        if (!cryptoList || !cryptos) return;
+
+        const html = cryptos.slice(0, 6).map(crypto => {
+            const change = crypto.price_change_percentage_24h || 0;
+            const changeClass = change >= 0 ? 'positive' : 'negative';
+            const changeText = `${change >= 0 ? '+' : ''}${change.toFixed(1)}%`;
+            
+            return `
+                <div class="crypto-item">
+                    <div>
+                        <div class="crypto-name">${crypto.name}</div>
+                        <div class="crypto-symbol">${crypto.symbol}</div>
+                    </div>
+                    <div class="crypto-change ${changeClass}">
+                        ${changeText}
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        cryptoList.innerHTML = html;
+    }
+
+    showError() {
+        const elements = ['moodScore', 'moodLabel', 'fearGreedValue', 'fearGreedText'];
+        elements.forEach(id => {
+            const element = document.getElementById(id);
+            if (element) element.textContent = 'Error';
+        });
+
+        const cryptoList = document.getElementById('cryptoList');
+        if (cryptoList) {
+            cryptoList.innerHTML = '<div class="text-center text-danger">Failed to load data</div>';
+        }
+    }
+}
+
+// Initialize widget when DOM is loaded
+document.addEventListener('DOMContentLoaded', () => {
+    new CryptoMoodWidget();
+});
+</script>

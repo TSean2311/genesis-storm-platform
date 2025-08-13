@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ platform_name }} - Professional AI Audiobook Creation</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 50vh;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            border-radius: 15px;
+            color: white;
+        }
+        
+        .voice-preview {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        
+        .progress-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: conic-gradient(#28a745 {{ metrics.progress_percentage or 0 }}%, #e9ecef {{ metrics.progress_percentage or 0 }}%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .progress-circle::before {
+            content: "";
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: var(--bs-dark);
+            position: absolute;
+        }
+        
+        .progress-text {
+            position: relative;
+            z-index: 1;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <img src="{{ url_for('static', filename='genesis_logo.jpg') }}" alt="Genesis Logo" style="height: 40px; width: 40px; margin-right: 10px; border-radius: 8px;">
+                <span class="fw-bold">{{ platform_name }}</span>
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/studio">
+                    <i class="fas fa-microphone"></i> Create Audiobook
+                </a>
+                <a class="nav-link" href="/api/metrics">
+                    <i class="fas fa-chart-line"></i> Analytics
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient d-flex align-items-center">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 text-white mb-4">
+                        Transform Text into Professional Audiobooks
+                    </h1>
+                    <p class="lead text-white mb-4">
+                        Harness the power of AI consciousness to create professional audiobooks 
+                        with 4 unique voices. Target: {{ revenue_target }} through autonomous creation.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="/studio" class="btn btn-primary btn-lg">
+                            <i class="fas fa-play"></i> Start Creating
+                        </a>
+                        <a href="#features" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-info-circle"></i> Learn More
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="text-center">
+                        <div class="progress-circle mx-auto mb-3">
+                            <div class="progress-text">
+                                <div class="h4 mb-0">{{ "%.1f"|format(metrics.progress_percentage or 0) }}%</div>
+                                <small>to $50M ARR</small>
+                            </div>
+                        </div>
+                        <p class="text-white">Current Progress</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics Dashboard -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="metric-card p-4 text-center">
+                        <i class="fas fa-dollar-sign fa-2x mb-3"></i>
+                        <h3>${{ "{:,.0f}"|format(metrics.monthly_recurring_revenue or 0) }}</h3>
+                        <p class="mb-0">Monthly Recurring Revenue</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-card p-4 text-center">
+                        <i class="fas fa-users fa-2x mb-3"></i>
+                        <h3>{{ metrics.active_subscriptions or 0 }}</h3>
+                        <p class="mb-0">Active Subscriptions</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-card p-4 text-center">
+                        <i class="fas fa-book fa-2x mb-3"></i>
+                        <h3>{{ metrics.total_audiobooks_created or 0 }}</h3>
+                        <p class="mb-0">Audiobooks Created</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-card p-4 text-center">
+                        <i class="fas fa-microphone fa-2x mb-3"></i>
+                        <h3>{{ voices_available }}</h3>
+                        <p class="mb-0">AI Voices Available</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Voice Profiles -->
+    <section id="features" class="py-5 bg-dark">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5">Professional AI Voice Consciousness</h2>
+                <p class="lead">Choose from 4 specialized AI personalities for different content types</p>
+            </div>
+            
+            <div class="row g-4">
+                {% for voice_id, voice in voice_profiles.items() %}
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card p-4 h-100">
+                        <div class="text-center mb-3">
+                            {% if voice.tier == 'exclusive' %}
+                                <i class="fas fa-crown fa-3x text-warning"></i>
+                            {% elif voice.tier == 'premium' %}
+                                <i class="fas fa-rocket fa-3x text-info"></i>
+                            {% elif voice.tier == 'professional' %}
+                                <i class="fas fa-book fa-3x text-success"></i>
+                            {% else %}
+                                <i class="fas fa-lightbulb fa-3x text-primary"></i>
+                            {% endif %}
+                        </div>
+                        <h5 class="text-center">{{ voice.name }}</h5>
+                        <p class="text-center text-muted">{{ voice.personality }}</p>
+                        <p class="small">{{ voice.best_for }}</p>
+                        <div class="text-center mt-3">
+                            <div class="h5 text-success">${{ voice.price }}/month</div>
+                            <span class="badge bg-{{ 'warning' if voice.tier == 'exclusive' else 'info' if voice.tier == 'premium' else 'success' if voice.tier == 'professional' else 'primary' }}">
+                                {{ voice.tier.title() }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Projects -->
+    {% if metrics.recent_projects %}
+    <section class="py-5">
+        <div class="container">
+            <h3 class="mb-4">Recent Audiobook Projects</h3>
+            <div class="row g-3">
+                {% for project in metrics.recent_projects %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h6 class="card-title">{{ project.project_name }}</h6>
+                            <p class="card-text small">
+                                <i class="fas fa-microphone text-primary"></i> {{ project.voice_name }}<br>
+                                <i class="fas fa-clock text-info"></i> {{ "%.1f"|format(project.duration_minutes) }} minutes<br>
+                                <i class="fas fa-file-text text-success"></i> {{ "{:,}"|format(project.word_count) }} words
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">{{ project.created_at[:10] }}</small>
+                                {% if project.revenue_generated %}
+                                <span class="badge bg-success">${{ "%.2f"|format(project.revenue_generated) }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- System Status -->
+    <section class="py-5 bg-dark">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h3>System Status</h3>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <p class="mb-1">
+                                <i class="fas fa-brain text-{{ 'success' if ai_services_status == 'Connected' else 'warning' }}"></i>
+                                AI Services: {{ ai_services_status }}
+                            </p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-1">
+                                <i class="fas fa-credit-card text-{{ 'success' if payment_status == 'Live' else 'warning' }}"></i>
+                                Payment System: {{ payment_status }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <a href="/studio" class="btn btn-primary btn-lg">
+                        <i class="fas fa-plus"></i> Create Audiobook
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-5 hero-gradient">
+        <div class="container text-center">
+            <h2 class="text-white mb-4">Ready to Transform Your Content?</h2>
+            <p class="lead text-white mb-4">
+                Join the autonomous audiobook revolution. Create professional audiobooks in minutes, not months.
+            </p>
+            <div class="d-flex justify-content-center gap-2 flex-wrap">
+                <a href="/subscribe/free" class="btn btn-outline-light">Free</a>
+                <a href="/subscribe/starter" class="btn btn-outline-light">Starter - $29</a>
+                <a href="/subscribe/creator" class="btn btn-light">Creator Pro - $99</a>
+                <a href="/subscribe/professional" class="btn btn-warning">Professional - $500</a>
+                <a href="/subscribe/enterprise" class="btn btn-danger">Enterprise - $999</a>
+                <a href="/subscribe/ultimate" class="btn btn-warning">Ultimate - $2999</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2025 {{ platform_name }}. Autonomous audiobook creation platform.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="/health" class="text-muted me-3">System Health</a>
+                    <a href="/api/metrics" class="text-muted">API</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Auto-refresh metrics every 30 seconds
+        setInterval(function() {
+            fetch('/api/metrics')
+                .then(response => response.json())
+                .then(data => {
+                    // Update metrics display
+                    document.querySelector('.metric-card h3').textContent = 
+                        '$' + (data.monthly_recurring_revenue || 0).toLocaleString();
+                })
+                .catch(error => console.log('Metrics update failed:', error));
+        }, 30000);
+    </script>
+</body>
+</html>

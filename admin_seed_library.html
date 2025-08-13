@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Seeding - Genesis Audiobook Studio Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .admin-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px 0;
+        }
+        
+        .seed-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .seed-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .status-indicator {
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 10px;
+        }
+        
+        .status-pending { background-color: #ffc107; }
+        .status-processing { background-color: #007bff; }
+        .status-complete { background-color: #28a745; }
+        .status-error { background-color: #dc3545; }
+        
+        .progress-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-headphones text-primary"></i> Genesis Admin
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/">Dashboard</a>
+                <a class="nav-link" href="/library">Library</a>
+                <a class="nav-link active" href="/admin/seed-library">Seed Library</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="admin-hero text-center text-white">
+        <div class="container">
+            <h1 class="display-4 mb-3">Library Seeding System</h1>
+            <p class="lead mb-0">Rapidly populate your audiobook library with content</p>
+        </div>
+    </section>
+
+    <!-- Seeding Options -->
+    <section class="py-5">
+        <div class="container">
+            <!-- Progress Display -->
+            <div class="progress-container" id="progressContainer">
+                <h5 class="text-white mb-3">Seeding Progress</h5>
+                <div class="progress mb-3">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                         id="seedProgress" style="width: 0%"></div>
+                </div>
+                <div id="seedStatus" class="text-white"></div>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Public Domain Collection -->
+                <div class="col-lg-6">
+                    <div class="seed-card p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-book fa-2x text-primary me-3"></i>
+                            <div>
+                                <h4 class="mb-1">Public Domain Classics</h4>
+                                <small class="text-muted">Copyright-free literary masterpieces</small>
+                            </div>
+                        </div>
+                        
+                        <p class="text-light mb-3">
+                            Instantly add 8 classic audiobooks including Pride and Prejudice, 
+                            Sherlock Holmes, Alice in Wonderland, and more legendary works.
+                        </p>
+                        
+                        <div class="mb-3">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="status-indicator status-pending" id="publicDomainStatus"></span>
+                                <span class="text-white">Ready to seed</span>
+                            </div>
+                            <small class="text-muted">
+                                • 8 classic titles<br>
+                                • Multiple genres<br>
+                                • Professional AI narration<br>
+                                • Instant availability
+                            </small>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button class="btn btn-primary btn-lg" onclick="seedPublicDomain()" id="seedPublicBtn">
+                                <i class="fas fa-seedling"></i> Seed Public Domain (8 books)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Indie Authors Collection -->
+                <div class="col-lg-6">
+                    <div class="seed-card p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-users fa-2x text-success me-3"></i>
+                            <div>
+                                <h4 class="mb-1">Indie Author Showcase</h4>
+                                <small class="text-muted">Fresh contemporary content</small>
+                            </div>
+                        </div>
+                        
+                        <p class="text-light mb-3">
+                            Add cutting-edge indie titles covering business, sci-fi, lifestyle, 
+                            and dystopian fiction from emerging authors.
+                        </p>
+                        
+                        <div class="mb-3">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="status-indicator status-pending" id="indieAuthorsStatus"></span>
+                                <span class="text-white">Ready to seed</span>
+                            </div>
+                            <small class="text-muted">
+                                • 4 contemporary titles<br>
+                                • Business & Sci-Fi focus<br>
+                                • Modern storytelling<br>
+                                • Revenue sharing ready
+                            </small>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button class="btn btn-success btn-lg" onclick="seedIndieAuthors()" id="seedIndieBtn">
+                                <i class="fas fa-rocket"></i> Seed Indie Authors (4 books)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bulk Actions -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="seed-card p-4 text-center">
+                        <h5 class="text-white mb-3">Bulk Operations</h5>
+                        <div class="d-flex justify-content-center gap-3">
+                            <button class="btn btn-warning btn-lg" onclick="seedAll()" id="seedAllBtn">
+                                <i class="fas fa-magic"></i> Seed Everything (12 books)
+                            </button>
+                            <button class="btn btn-outline-light" onclick="clearLibrary()" id="clearBtn">
+                                <i class="fas fa-trash"></i> Clear Library
+                            </button>
+                            <a href="/library" class="btn btn-info btn-lg">
+                                <i class="fas fa-eye"></i> View Library
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Strategy Guide -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="seed-card p-4">
+                        <h5 class="text-white mb-3">
+                            <i class="fas fa-lightbulb text-warning"></i> Library Growth Strategy
+                        </h5>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <h6 class="text-primary">Phase 1: Foundation</h6>
+                                <small class="text-muted">
+                                    Start with public domain classics for instant credibility 
+                                    and zero licensing costs.
+                                </small>
+                            </div>
+                            <div class="col-md-3">
+                                <h6 class="text-success">Phase 2: Modern Content</h6>
+                                <small class="text-muted">
+                                    Add indie authors with revenue sharing to attract 
+                                    contemporary audiences.
+                                </small>
+                            </div>
+                            <div class="col-md-3">
+                                <h6 class="text-warning">Phase 3: Partnerships</h6>
+                                <small class="text-muted">
+                                    Reach out to publishers and content creators for 
+                                    exclusive distribution deals.
+                                </small>
+                            </div>
+                            <div class="col-md-3">
+                                <h6 class="text-info">Phase 4: User Generated</h6>
+                                <small class="text-muted">
+                                    Enable users to upload and monetize their own 
+                                    content for explosive growth.
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        function updateStatus(elementId, status, text) {
+            const element = document.getElementById(elementId);
+            element.className = `status-indicator status-${status}`;
+            element.nextElementSibling.textContent = text;
+        }
+        
+        function showProgress(show = true) {
+            document.getElementById('progressContainer').style.display = show ? 'block' : 'none';
+        }
+        
+        function updateProgress(percentage, message) {
+            document.getElementById('seedProgress').style.width = percentage + '%';
+            document.getElementById('seedStatus').textContent = message;
+        }
+        
+        async function seedPublicDomain() {
+            const btn = document.getElementById('seedPublicBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Seeding...';
+            
+            updateStatus('publicDomainStatus', 'processing', 'Seeding in progress...');
+            showProgress();
+            updateProgress(0, 'Starting public domain seeding...');
+            
+            try {
+                const response = await fetch('/api/seed/public-domain', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                
+                const result = await response.json();
+                
+                updateProgress(100, `Complete! Added ${result.created_count} books`);
+                
+                if (result.success) {
+                    updateStatus('publicDomainStatus', 'complete', `${result.created_count} books added`);
+                    btn.innerHTML = '<i class="fas fa-check"></i> Complete';
+                    btn.className = 'btn btn-success btn-lg';
+                } else {
+                    updateStatus('publicDomainStatus', 'error', 'Seeding failed');
+                    btn.innerHTML = '<i class="fas fa-exclamation"></i> Error';
+                    btn.className = 'btn btn-danger btn-lg';
+                }
+            } catch (error) {
+                updateStatus('publicDomainStatus', 'error', 'Network error');
+                btn.innerHTML = '<i class="fas fa-exclamation"></i> Error';
+                btn.className = 'btn btn-danger btn-lg';
+            }
+        }
+        
+        async function seedIndieAuthors() {
+            const btn = document.getElementById('seedIndieBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Seeding...';
+            
+            updateStatus('indieAuthorsStatus', 'processing', 'Seeding in progress...');
+            showProgress();
+            updateProgress(0, 'Starting indie authors seeding...');
+            
+            try {
+                const response = await fetch('/api/seed/indie-authors', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                
+                const result = await response.json();
+                
+                updateProgress(100, `Complete! Added ${result.created_count} books`);
+                
+                if (result.success) {
+                    updateStatus('indieAuthorsStatus', 'complete', `${result.created_count} books added`);
+                    btn.innerHTML = '<i class="fas fa-check"></i> Complete';
+                    btn.className = 'btn btn-success btn-lg';
+                } else {
+                    updateStatus('indieAuthorsStatus', 'error', 'Seeding failed');
+                    btn.innerHTML = '<i class="fas fa-exclamation"></i> Error';
+                    btn.className = 'btn btn-danger btn-lg';
+                }
+            } catch (error) {
+                updateStatus('indieAuthorsStatus', 'error', 'Network error');
+                btn.innerHTML = '<i class="fas fa-exclamation"></i> Error';
+                btn.className = 'btn btn-danger btn-lg';
+            }
+        }
+        
+        async function seedAll() {
+            showProgress();
+            updateProgress(0, 'Starting complete library seeding...');
+            
+            updateProgress(25, 'Seeding public domain classics...');
+            await seedPublicDomain();
+            
+            updateProgress(75, 'Seeding indie author content...');
+            await seedIndieAuthors();
+            
+            updateProgress(100, 'Library seeding complete! 12 audiobooks added.');
+            
+            document.getElementById('seedAllBtn').innerHTML = '<i class="fas fa-check"></i> All Complete';
+            document.getElementById('seedAllBtn').className = 'btn btn-success btn-lg';
+        }
+        
+        function clearLibrary() {
+            if (confirm('Are you sure you want to clear all audiobooks from the library?')) {
+                alert('Clear function would be implemented here');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genesis Storm - Crypto Payment Test</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+            color: white;
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .test-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 1px solid #00ffff;
+            box-shadow: 0 25px 50px rgba(0, 255, 255, 0.1);
+        }
+        
+        .crypto-btn {
+            background: linear-gradient(45deg, #f7931e, #ff9500);
+            border: none;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: bold;
+            margin: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .crypto-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(247, 147, 30, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="test-container">
+            <h1 class="text-center mb-4" style="color: #00ffff;">🚀 Genesis Storm Crypto Test</h1>
+            
+            <div class="text-center mb-4">
+                <h3>NowPayments Integration Active</h3>
+                <p>Supporting 255+ Cryptocurrencies</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <h4>Test Bitcoin Payment</h4>
+                    <button class="crypto-btn w-100" onclick="testCryptoPayment('btc', 100)">
+                        ₿ Pay $100 in Bitcoin
+                    </button>
+                </div>
+                
+                <div class="col-md-6">
+                    <h4>Test Ethereum Payment</h4>
+                    <button class="crypto-btn w-100" onclick="testCryptoPayment('eth', 50)">
+                        Ξ Pay $50 in Ethereum
+                    </button>
+                </div>
+            </div>
+            
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <h4>Test USDT Payment</h4>
+                    <button class="crypto-btn w-100" onclick="testCryptoPayment('usdt', 25)">
+                        ₮ Pay $25 in USDT
+                    </button>
+                </div>
+                
+                <div class="col-md-6">
+                    <h4>Test Solana Payment</h4>
+                    <button class="crypto-btn w-100" onclick="testCryptoPayment('sol', 75)">
+                        ◉ Pay $75 in Solana
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mt-4 p-3" style="background: rgba(0, 255, 255, 0.1); border-radius: 12px;">
+                <h5>System Status:</h5>
+                <div id="systemStatus">Testing...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Test crypto payment function
+        async function testCryptoPayment(currency, amount) {
+            try {
+                document.getElementById('systemStatus').innerHTML = `Creating ${currency.toUpperCase()} payment for $${amount}...`;
+                
+                const response = await fetch('/nowpayments/create-payment', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: `Genesis Storm Test Payment`,
+                        description: `Test payment in ${currency.toUpperCase()}`,
+                        amount: amount,
+                        currency: currency
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success && data.payment_url) {
+                    document.getElementById('systemStatus').innerHTML = 
+                        `✅ SUCCESS! Payment created:<br>
+                         Payment ID: ${data.payment_id}<br>
+                         Amount: ${data.pay_amount} ${data.pay_currency}<br>
+                         <a href="${data.payment_url}" target="_blank" style="color: #00ffff;">Open Payment Page</a>`;
+                    
+                    // Optionally open payment page
+                    if (confirm(`Payment created successfully!\n\nAmount: ${data.pay_amount} ${data.pay_currency}\nPayment ID: ${data.payment_id}\n\nOpen payment page?`)) {
+                        window.open(data.payment_url, '_blank');
+                    }
+                } else {
+                    document.getElementById('systemStatus').innerHTML = `❌ Error: ${data.error}`;
+                }
+            } catch (error) {
+                console.error('Payment error:', error);
+                document.getElementById('systemStatus').innerHTML = `❌ Network error: ${error.message}`;
+            }
+        }
+        
+        // Test system status on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('/nowpayments/test')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('systemStatus').innerHTML = 
+                        `✅ NowPayments Online<br>
+                         Currencies: ${data.total_currencies_available}<br>
+                         Connection: ${data.connection_test.success ? 'Active' : 'Failed'}`;
+                })
+                .catch(error => {
+                    document.getElementById('systemStatus').innerHTML = '❌ Connection failed';
+                });
+        });
+    </script>
+</body>
+</html>

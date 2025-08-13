@@ -1,0 +1,603 @@
+{% extends "base.html" %}
+
+{% block title %}Crypto Payment - Genesis Storm{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Product Information -->
+            <div class="card crypto-payment-card mb-4">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h3 class="text-gradient mb-2">
+                                <i class="fas fa-crown me-2"></i>{{ pricing.product_id|title|replace('_', ' ') }}
+                            </h3>
+                            <p class="lead text-muted">Premium Genesis Storm Product</p>
+                            
+                            {% if pricing.market_multiplier > 1 %}
+                            <div class="alert alert-warning">
+                                <i class="fas fa-fire me-2"></i>
+                                <strong>{{ pricing.urgency_level|replace('_', ' ')|title }}:</strong> 
+                                {{ pricing.premium_justification }}
+                            </div>
+                            {% elif pricing.savings_opportunity > 0 %}
+                            <div class="alert alert-success">
+                                <i class="fas fa-percent me-2"></i>
+                                <strong>Special Offer:</strong> Save ${{ "%.2f"|format(pricing.savings_opportunity) }} with opportunity pricing!
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <div class="price-display">
+                                {% if pricing.market_multiplier != 1 %}
+                                <div class="original-price">${{ "%.2f"|format(pricing.base_price) }}</div>
+                                {% endif %}
+                                <div class="current-price">${{ "%.2f"|format(pricing.dynamic_price) }}</div>
+                                <div class="market-indicator mood-{{ (pricing.market_mood / 20)|int }}">
+                                    Market Mood: {{ pricing.market_mood }}/100
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Crypto Payment Options -->
+            <div class="card crypto-payment-card">
+                <div class="card-header">
+                    <h4><i class="fab fa-bitcoin me-2"></i>Pay with Cryptocurrency</h4>
+                    <p class="mb-0 text-muted">Secure, instant, and fee-optimized crypto payments</p>
+                </div>
+                <div class="card-body">
+                    <!-- Payment Method Selection -->
+                    <div class="payment-methods mb-4">
+                        <h5 class="mb-3">Select Payment Method</h5>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="payment-option" data-currency="USDC" data-processor="coinbase_commerce">
+                                    <div class="payment-icon">
+                                        <img src="https://cryptologos.cc/logos/usd-coin-usdc-logo.png" alt="USDC" width="40">
+                                    </div>
+                                    <div class="payment-info">
+                                        <h6>USDC</h6>
+                                        <small>Lowest fees • Instant conversion</small>
+                                        <div class="fee-info">Fee: 1.0%</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="payment-option" data-currency="ETH" data-processor="stripe_crypto">
+                                    <div class="payment-icon">
+                                        <img src="https://cryptologos.cc/logos/ethereum-eth-logo.png" alt="ETH" width="40">
+                                    </div>
+                                    <div class="payment-info">
+                                        <h6>Ethereum</h6>
+                                        <small>Fast settlement • Layer 2 support</small>
+                                        <div class="fee-info">Fee: 1.5%</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="payment-option" data-currency="BTC" data-processor="bitpay">
+                                    <div class="payment-icon">
+                                        <img src="https://cryptologos.cc/logos/bitcoin-btc-logo.png" alt="BTC" width="40">
+                                    </div>
+                                    <div class="payment-info">
+                                        <h6>Bitcoin</h6>
+                                        <small>Digital gold • Maximum security</small>
+                                        <div class="fee-info">Fee: 1.5%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Details Form -->
+                    <form id="cryptoPaymentForm" class="d-none">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="buyerEmail" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="buyerEmail" required>
+                                <div class="form-text">For payment confirmation and product delivery</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="buyerName" class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="buyerName" required>
+                            </div>
+                        </div>
+
+                        <!-- Selected Payment Summary -->
+                        <div class="payment-summary mb-4">
+                            <h5>Payment Summary</h5>
+                            <div class="summary-row">
+                                <span>Product Price:</span>
+                                <span>${{ "%.2f"|format(pricing.dynamic_price) }}</span>
+                            </div>
+                            <div class="summary-row" id="processorFee">
+                                <span>Processor Fee:</span>
+                                <span>$0.00</span>
+                            </div>
+                            <div class="summary-row total">
+                                <strong>
+                                    <span>Total:</span>
+                                    <span id="totalAmount">${{ "%.2f"|format(pricing.dynamic_price) }}</span>
+                                </strong>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-genesis btn-lg w-100">
+                            <i class="fab fa-bitcoin me-2"></i>Create Crypto Payment
+                        </button>
+                    </form>
+
+                    <!-- Payment Instructions (Hidden initially) -->
+                    <div id="paymentInstructions" class="d-none">
+                        <div class="payment-created">
+                            <div class="text-center mb-4">
+                                <div class="success-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <h4>Payment Created Successfully</h4>
+                                <p class="text-muted">Complete your payment using the details below</p>
+                            </div>
+
+                            <div class="payment-details">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="qr-code-section">
+                                            <h6>Scan QR Code</h6>
+                                            <div class="qr-code-container">
+                                                <img id="paymentQR" src="" alt="Payment QR Code" class="qr-code">
+                                            </div>
+                                            <p class="small text-muted">Use your crypto wallet to scan and pay</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="payment-info-section">
+                                            <h6>Payment Details</h6>
+                                            <div class="detail-row">
+                                                <strong>Amount:</strong>
+                                                <span id="paymentAmount"></span>
+                                            </div>
+                                            <div class="detail-row">
+                                                <strong>Currency:</strong>
+                                                <span id="paymentCurrency"></span>
+                                            </div>
+                                            <div class="detail-row">
+                                                <strong>Payment ID:</strong>
+                                                <span id="paymentId" class="font-monospace"></span>
+                                            </div>
+                                            <div class="detail-row">
+                                                <strong>Expires:</strong>
+                                                <span id="paymentExpiry"></span>
+                                            </div>
+                                            
+                                            <a href="#" id="paymentURL" class="btn btn-primary mt-3" target="_blank">
+                                                <i class="fas fa-external-link-alt me-2"></i>Open in Wallet
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Payment Status -->
+                            <div class="payment-status mt-4">
+                                <div class="status-indicator">
+                                    <div class="status-dot pending"></div>
+                                    <span>Waiting for payment...</span>
+                                </div>
+                                <div class="progress mt-2">
+                                    <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Benefits Section -->
+            <div class="card crypto-payment-card mt-4">
+                <div class="card-body">
+                    <h5><i class="fas fa-shield-alt me-2"></i>Why Pay with Crypto?</h5>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="benefit-item">
+                                <i class="fas fa-bolt text-warning"></i>
+                                <h6>Instant Settlement</h6>
+                                <p class="small">Payments confirmed in seconds, not days</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="benefit-item">
+                                <i class="fas fa-hand-holding-usd text-success"></i>
+                                <h6>Lower Fees</h6>
+                                <p class="small">Save on traditional payment processing fees</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="benefit-item">
+                                <i class="fas fa-globe text-info"></i>
+                                <h6>Global Access</h6>
+                                <p class="small">No geographic restrictions or bank requirements</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.crypto-payment-card {
+    background: linear-gradient(145deg, rgba(30, 58, 138, 0.2), rgba(124, 58, 237, 0.2));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+}
+
+.price-display {
+    text-align: center;
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: #888;
+    font-size: 1.1rem;
+}
+
+.current-price {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--genesis-gold);
+}
+
+.market-indicator {
+    font-size: 0.9rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 15px;
+    margin-top: 0.5rem;
+}
+
+.market-indicator.mood-0, .market-indicator.mood-1 {
+    background: rgba(255, 68, 68, 0.2);
+    color: #ff4444;
+}
+
+.market-indicator.mood-2 {
+    background: rgba(255, 136, 0, 0.2);
+    color: #ff8800;
+}
+
+.market-indicator.mood-3 {
+    background: rgba(255, 221, 0, 0.2);
+    color: #ffdd00;
+}
+
+.market-indicator.mood-4, .market-indicator.mood-5 {
+    background: rgba(0, 221, 136, 0.2);
+    color: #00dd88;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.payment-option:hover {
+    border-color: var(--genesis-gold);
+    background: rgba(251, 191, 36, 0.1);
+}
+
+.payment-option.selected {
+    border-color: var(--genesis-gold);
+    background: rgba(251, 191, 36, 0.2);
+}
+
+.payment-icon {
+    margin-right: 1rem;
+}
+
+.payment-info h6 {
+    margin-bottom: 0.25rem;
+    color: #ffffff;
+}
+
+.payment-info small {
+    color: #888;
+    display: block;
+}
+
+.fee-info {
+    color: var(--genesis-gold);
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-top: 0.25rem;
+}
+
+.payment-summary {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1rem;
+    border-radius: 10px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.summary-row.total {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.success-icon {
+    font-size: 4rem;
+    color: var(--genesis-gold);
+    margin-bottom: 1rem;
+}
+
+.qr-code {
+    max-width: 200px;
+    border-radius: 10px;
+    background: white;
+    padding: 10px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    padding: 0.25rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+    animation: pulse 2s infinite;
+}
+
+.status-dot.pending {
+    background-color: #ffc107;
+}
+
+.status-dot.confirmed {
+    background-color: #28a745;
+    animation: none;
+}
+
+.benefit-item {
+    text-align: center;
+    padding: 1rem;
+}
+
+.benefit-item i {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+</style>
+
+<script>
+class CryptoPaymentHandler {
+    constructor() {
+        this.selectedCurrency = null;
+        this.selectedProcessor = null;
+        this.paymentId = null;
+        this.statusCheckInterval = null;
+        
+        this.init();
+    }
+    
+    init() {
+        this.bindEvents();
+    }
+    
+    bindEvents() {
+        // Payment method selection
+        document.querySelectorAll('.payment-option').forEach(option => {
+            option.addEventListener('click', (e) => {
+                this.selectPaymentMethod(e.currentTarget);
+            });
+        });
+        
+        // Form submission
+        document.getElementById('cryptoPaymentForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            this.createPayment();
+        });
+    }
+    
+    selectPaymentMethod(optionElement) {
+        // Remove previous selections
+        document.querySelectorAll('.payment-option').forEach(option => {
+            option.classList.remove('selected');
+        });
+        
+        // Select current option
+        optionElement.classList.add('selected');
+        
+        // Store selection
+        this.selectedCurrency = optionElement.dataset.currency;
+        this.selectedProcessor = optionElement.dataset.processor;
+        
+        // Update fee calculation
+        this.updateFeeCalculation();
+        
+        // Show payment form
+        document.getElementById('cryptoPaymentForm').classList.remove('d-none');
+    }
+    
+    updateFeeCalculation() {
+        const productPrice = {{ pricing.dynamic_price }};
+        let feePercent = 0.015; // Default 1.5%
+        
+        if (this.selectedProcessor === 'coinbase_commerce') {
+            feePercent = 0.01; // 1.0%
+        }
+        
+        const processorFee = productPrice * feePercent;
+        const total = productPrice + processorFee;
+        
+        document.getElementById('processorFee').innerHTML = 
+            `<span>Processor Fee (${(feePercent * 100).toFixed(1)}%):</span><span>$${processorFee.toFixed(2)}</span>`;
+        document.getElementById('totalAmount').textContent = `$${total.toFixed(2)}`;
+    }
+    
+    async createPayment() {
+        if (!this.selectedCurrency) {
+            alert('Please select a payment method');
+            return;
+        }
+        
+        const formData = {
+            amount: {{ pricing.dynamic_price }},
+            currency: this.selectedCurrency,
+            product_info: {
+                id: '{{ pricing.product_id }}',
+                name: '{{ pricing.product_id|title|replace("_", " ") }}',
+                price: {{ pricing.dynamic_price }}
+            },
+            user_info: {
+                email: document.getElementById('buyerEmail').value,
+                name: document.getElementById('buyerName').value
+            }
+        };
+        
+        try {
+            // Show loading state
+            const submitBtn = document.querySelector('#cryptoPaymentForm button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Creating Payment...';
+            submitBtn.disabled = true;
+            
+            const response = await fetch('/api/create-crypto-payment', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                this.showPaymentInstructions(result);
+                this.startPaymentStatusCheck();
+            } else {
+                alert(`Payment creation failed: ${result.error}`);
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+            
+        } catch (error) {
+            console.error('Payment creation error:', error);
+            alert('Payment creation failed. Please try again.');
+            
+            const submitBtn = document.querySelector('#cryptoPaymentForm button[type="submit"]');
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        }
+    }
+    
+    showPaymentInstructions(paymentData) {
+        // Hide form, show instructions
+        document.getElementById('cryptoPaymentForm').classList.add('d-none');
+        document.getElementById('paymentInstructions').classList.remove('d-none');
+        
+        // Populate payment details
+        this.paymentId = paymentData.payment_id;
+        document.getElementById('paymentQR').src = paymentData.qr_code;
+        document.getElementById('paymentAmount').textContent = `$${paymentData.amount}`;
+        document.getElementById('paymentCurrency').textContent = paymentData.currency;
+        document.getElementById('paymentId').textContent = paymentData.payment_id;
+        document.getElementById('paymentExpiry').textContent = new Date(paymentData.expires_at).toLocaleString();
+        document.getElementById('paymentURL').href = paymentData.payment_url;
+        
+        // Scroll to instructions
+        document.getElementById('paymentInstructions').scrollIntoView({ behavior: 'smooth' });
+    }
+    
+    startPaymentStatusCheck() {
+        this.statusCheckInterval = setInterval(async () => {
+            await this.checkPaymentStatus();
+        }, 5000); // Check every 5 seconds
+        
+        // Stop checking after 30 minutes
+        setTimeout(() => {
+            if (this.statusCheckInterval) {
+                clearInterval(this.statusCheckInterval);
+            }
+        }, 30 * 60 * 1000);
+    }
+    
+    async checkPaymentStatus() {
+        if (!this.paymentId) return;
+        
+        try {
+            const response = await fetch(`/api/verify-payment/${this.paymentId}?processor=${this.selectedProcessor}`);
+            const result = await response.json();
+            
+            if (result.success && result.verification.verified) {
+                this.handlePaymentConfirmed();
+            }
+            
+        } catch (error) {
+            console.error('Payment status check error:', error);
+        }
+    }
+    
+    handlePaymentConfirmed() {
+        // Stop status checking
+        if (this.statusCheckInterval) {
+            clearInterval(this.statusCheckInterval);
+        }
+        
+        // Update status display
+        const statusDot = document.querySelector('.status-dot');
+        const statusText = document.querySelector('.status-indicator span');
+        const progressBar = document.querySelector('.progress-bar');
+        
+        statusDot.classList.remove('pending');
+        statusDot.classList.add('confirmed');
+        statusText.textContent = 'Payment confirmed!';
+        progressBar.style.width = '100%';
+        progressBar.classList.remove('progress-bar-animated');
+        
+        // Redirect to success page after 3 seconds
+        setTimeout(() => {
+            window.location.href = `/crypto-payment-success?payment_id=${this.paymentId}`;
+        }, 3000);
+    }
+}
+
+// Initialize payment handler when DOM is ready
+document.addEventListener('DOMContentLoaded', () => {
+    new CryptoPaymentHandler();
+});
+</script>
+{% endblock %}

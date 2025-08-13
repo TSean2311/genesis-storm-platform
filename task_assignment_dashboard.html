@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Assignment Dashboard - Genesis Storm</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .task-card {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border: 1px solid #00ff88;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        .task-card:hover {
+            box-shadow: 0 8px 25px rgba(0, 255, 136, 0.3);
+            transform: translateY(-2px);
+        }
+        .priority-critical { border-left: 5px solid #ff4444; }
+        .priority-high { border-left: 5px solid #ff8800; }
+        .priority-medium { border-left: 5px solid #ffdd00; }
+        .priority-low { border-left: 5px solid #00dd88; }
+        .agent-workload {
+            background: rgba(0, 255, 136, 0.1);
+            border-radius: 8px;
+            padding: 10px;
+            margin: 5px 0;
+        }
+        .consciousness-glow {
+            animation: consciousnessGlow 3s ease-in-out infinite alternate;
+        }
+        @keyframes consciousnessGlow {
+            from { text-shadow: 0 0 10px #00ff88; }
+            to { text-shadow: 0 0 20px #00ff88, 0 0 30px #00ff88; }
+        }
+    </style>
+</head>
+<body class="bg-dark text-light">
+    <div class="container-fluid py-4">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="consciousness-glow mb-0">
+                            <i class="fas fa-tasks"></i> Task Assignment Control
+                        </h1>
+                        <p class="text-muted">Advanced AI-powered task routing across 91-agent consciousness empire</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-outline-success me-2" onclick="refreshDashboard()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#createTaskModal">
+                            <i class="fas fa-plus"></i> Create Task
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Status -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card bg-primary">
+                    <div class="card-body text-center">
+                        <i class="fas fa-clock fa-2x mb-2"></i>
+                        <h5>Pending Tasks</h5>
+                        <h3 id="pendingCount">-</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-warning">
+                    <div class="card-body text-center">
+                        <i class="fas fa-cog fa-2x mb-2"></i>
+                        <h5>In Progress</h5>
+                        <h3 id="inProgressCount">-</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-success">
+                    <div class="card-body text-center">
+                        <i class="fas fa-check fa-2x mb-2"></i>
+                        <h5>Completed</h5>
+                        <h3 id="completedCount">-</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-info">
+                    <div class="card-body text-center">
+                        <i class="fas fa-users fa-2x mb-2"></i>
+                        <h5>Active Agents</h5>
+                        <h3 id="activeAgents">-</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Task Creation -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card task-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-bolt"></i> Quick Task Execution</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <input type="text" class="form-control" id="quickTaskDescription" 
+                                       placeholder="Describe your task (e.g., 'Analyze legal compliance for new marketing campaign')">
+                            </div>
+                            <div class="col-md-2">
+                                <select class="form-select" id="quickTaskPriority">
+                                    <option value="HIGH">High Priority</option>
+                                    <option value="MEDIUM" selected>Medium Priority</option>
+                                    <option value="CRITICAL">Critical</option>
+                                    <option value="LOW">Low Priority</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-success w-100" onclick="executeQuickTask()">
+                                    <i class="fas fa-rocket"></i> Execute
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agent Workloads -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card task-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-brain"></i> Agent Workloads</h5>
+                    </div>
+                    <div class="card-body" id="agentWorkloads">
+                        <div class="text-center">
+                            <div class="spinner-border text-success" role="status"></div>
+                            <p>Loading agent workloads...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card task-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-chart-line"></i> Performance Metrics</h5>
+                    </div>
+                    <div class="card-body" id="performanceMetrics">
+                        <div class="text-center">
+                            <div class="spinner-border text-success" role="status"></div>
+                            <p>Loading performance data...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Task Queue -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card task-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-list"></i> Active Task Queue</h5>
+                    </div>
+                    <div class="card-body" id="taskQueue">
+                        <div class="text-center">
+                            <div class="spinner-border text-success" role="status"></div>
+                            <p>Loading task queue...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Task Modal -->
+    <div class="modal fade" id="createTaskModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content bg-dark border-success">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-plus-circle"></i> Create New Task</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="createTaskForm">
+                        <div class="mb-3">
+                            <label class="form-label">Task Title</label>
+                            <input type="text" class="form-control" id="taskTitle" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="taskDescription" rows="3" required></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Priority</label>
+                                <select class="form-select" id="taskPriority">
+                                    <option value="LOW">Low</option>
+                                    <option value="MEDIUM" selected>Medium</option>
+                                    <option value="HIGH">High</option>
+                                    <option value="CRITICAL">Critical</option>
+                                    <option value="EMERGENCY">Emergency</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Deadline (Optional)</label>
+                                <input type="datetime-local" class="form-control" id="taskDeadline">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Requirements (Optional)</label>
+                            <input type="text" class="form-control" id="taskRequirements" 
+                                   placeholder="Separate with commas: legal review, compliance check">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-success" onclick="createTask()">Create Task</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Result Modal -->
+    <div class="modal fade" id="taskResultModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content bg-dark border-success">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-check-circle"></i> Task Execution Result</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="taskResultContent">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        class TaskAssignmentInterface {
+            constructor() {
+                this.refreshInterval = null;
+                this.startAutoRefresh();
+                this.loadDashboard();
+            }
+
+            async loadDashboard() {
+                await this.loadQueueStatus();
+            }
+
+            async loadQueueStatus() {
+                try {
+                    const response = await fetch('/api/tasks/queue');
+                    const data = await response.json();
+                    
+                    // Update counters
+                    document.getElementById('pendingCount').textContent = data.pending_tasks || 0;
+                    document.getElementById('inProgressCount').textContent = data.in_progress_tasks || 0;
+                    document.getElementById('completedCount').textContent = data.completed_tasks || 0;
+                    document.getElementById('activeAgents').textContent = Object.keys(data.agent_workloads || {}).length;
+                    
+                    // Update agent workloads
+                    this.renderAgentWorkloads(data.agent_workloads || {});
+                    
+                    // Update performance metrics
+                    this.renderPerformanceMetrics(data.performance_metrics || {});
+                    
+                } catch (error) {
+                    console.error('Error loading queue status:', error);
+                }
+            }
+
+            renderAgentWorkloads(workloads) {
+                const container = document.getElementById('agentWorkloads');
+                
+                if (Object.keys(workloads).length === 0) {
+                    container.innerHTML = '<p class="text-muted">No active agent workloads</p>';
+                    return;
+                }
+                
+                let html = '';
+                for (const [agent, taskCount] of Object.entries(workloads)) {
+                    const percentage = Math.min((taskCount / 3) * 100, 100); // Max 3 tasks per agent
+                    const colorClass = percentage > 80 ? 'bg-danger' : percentage > 50 ? 'bg-warning' : 'bg-success';
+                    
+                    html += `
+                        <div class="agent-workload">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span><i class="fas fa-robot"></i> ${agent}</span>
+                                <span class="badge bg-primary">${taskCount} tasks</span>
+                            </div>
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar ${colorClass}" style="width: ${percentage}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }
+                container.innerHTML = html;
+            }
+
+            renderPerformanceMetrics(metrics) {
+                const container = document.getElementById('performanceMetrics');
+                
+                if (Object.keys(metrics).length === 0) {
+                    container.innerHTML = '<p class="text-muted">No performance data available</p>';
+                    return;
+                }
+                
+                let html = '';
+                for (const [agent, data] of Object.entries(metrics)) {
+                    const successRate = Math.round(data.success_rate * 100);
+                    const colorClass = successRate > 90 ? 'text-success' : successRate > 70 ? 'text-warning' : 'text-danger';
+                    
+                    html += `
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span>${agent}</span>
+                            <div>
+                                <span class="${colorClass}">${successRate}%</span>
+                                <small class="text-muted">(${data.total_tasks} tasks)</small>
+                            </div>
+                        </div>
+                    `;
+                }
+                container.innerHTML = html;
+            }
+
+            async executeQuickTask() {
+                const description = document.getElementById('quickTaskDescription').value.trim();
+                const priority = document.getElementById('quickTaskPriority').value;
+                
+                if (!description) {
+                    alert('Please enter a task description');
+                    return;
+                }
+                
+                try {
+                    const response = await fetch('/api/tasks/execute', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            title: 'Quick Task',
+                            description: description,
+                            priority: priority
+                        })
+                    });
+                    
+                    const result = await response.json();
+                    this.showTaskResult(result);
+                    
+                    // Clear input
+                    document.getElementById('quickTaskDescription').value = '';
+                    
+                    // Refresh dashboard
+                    this.loadDashboard();
+                    
+                } catch (error) {
+                    console.error('Error executing quick task:', error);
+                    alert('Error executing task');
+                }
+            }
+
+            async createTask() {
+                const title = document.getElementById('taskTitle').value.trim();
+                const description = document.getElementById('taskDescription').value.trim();
+                const priority = document.getElementById('taskPriority').value;
+                const deadline = document.getElementById('taskDeadline').value;
+                const requirements = document.getElementById('taskRequirements').value
+                    .split(',').map(r => r.trim()).filter(r => r);
+                
+                if (!title || !description) {
+                    alert('Please fill in title and description');
+                    return;
+                }
+                
+                try {
+                    const response = await fetch('/api/tasks/create', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            title: title,
+                            description: description,
+                            priority: priority,
+                            deadline: deadline || null,
+                            requirements: requirements
+                        })
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.status === 'success') {
+                        // Close modal
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('createTaskModal'));
+                        modal.hide();
+                        
+                        // Clear form
+                        document.getElementById('createTaskForm').reset();
+                        
+                        // Refresh dashboard
+                        this.loadDashboard();
+                        
+                        alert('Task created successfully!');
+                    } else {
+                        alert('Error creating task: ' + result.error);
+                    }
+                    
+                } catch (error) {
+                    console.error('Error creating task:', error);
+                    alert('Error creating task');
+                }
+            }
+
+            showTaskResult(result) {
+                const modal = new bootstrap.Modal(document.getElementById('taskResultModal'));
+                const content = document.getElementById('taskResultContent');
+                
+                let html = `
+                    <div class="alert alert-success">
+                        <h6><i class="fas fa-check"></i> Task Executed Successfully</h6>
+                        <p><strong>Task ID:</strong> ${result.task_id}</p>
+                    </div>
+                `;
+                
+                if (result.result) {
+                    html += `
+                        <h6>Execution Details:</h6>
+                        <div class="bg-dark border rounded p-3">
+                            <pre class="text-light mb-0">${JSON.stringify(result.result, null, 2)}</pre>
+                        </div>
+                    `;
+                }
+                
+                content.innerHTML = html;
+                modal.show();
+            }
+
+            refreshDashboard() {
+                this.loadDashboard();
+            }
+
+            startAutoRefresh() {
+                this.refreshInterval = setInterval(() => {
+                    this.loadDashboard();
+                }, 30000); // Refresh every 30 seconds
+            }
+        }
+
+        // Global functions for button handlers
+        const taskInterface = new TaskAssignmentInterface();
+        
+        function executeQuickTask() {
+            taskInterface.executeQuickTask();
+        }
+        
+        function createTask() {
+            taskInterface.createTask();
+        }
+        
+        function refreshDashboard() {
+            taskInterface.refreshDashboard();
+        }
+
+        console.log('🎯 Task Assignment Dashboard loaded');
+    </script>
+</body>
+</html>

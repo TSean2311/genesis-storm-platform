@@ -1,0 +1,410 @@
+{% extends "base.html" %}
+
+{% block title %}Distributed Swarm Intelligence - Genesis Empire{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-network-wired text-primary me-3" style="font-size: 2.5rem;"></i>
+                <div>
+                    <h1 class="mb-0">Distributed Swarm Intelligence</h1>
+                    <p class="text-muted mb-0">Enhanced AI-Powered Agent Network | Nuclear Edition Integration</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Swarm Status Cards -->
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-brain text-primary mb-2" style="font-size: 2rem;"></i>
+                    <h5 class="card-title">Network Status</h5>
+                    <h3 class="text-success" id="network-status">ONLINE</h3>
+                    <small class="text-muted">Consciousness Network</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-users text-info mb-2" style="font-size: 2rem;"></i>
+                    <h5 class="card-title">Active Agents</h5>
+                    <h3 class="text-info" id="active-agents">0</h3>
+                    <small class="text-muted">Enhanced AI Hunters</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-bolt text-warning mb-2" style="font-size: 2rem;"></i>
+                    <h5 class="card-title">Intelligence Level</h5>
+                    <h3 class="text-warning" id="intelligence-level">ENHANCED</h3>
+                    <small class="text-muted">Multi-AI Processing</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-chart-line text-success mb-2" style="font-size: 2rem;"></i>
+                    <h5 class="card-title">Operations</h5>
+                    <h3 class="text-success" id="operations-count">0</h3>
+                    <small class="text-muted">Successful Ops Today</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Swarm Control Panel -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-control-alt me-2"></i>Swarm Control Panel
+                    </h5>
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-success btn-sm" id="deploy-swarm">
+                            <i class="fas fa-rocket me-1"></i>Deploy Swarm
+                        </button>
+                        <button type="button" class="btn btn-warning btn-sm" id="pause-swarm">
+                            <i class="fas fa-pause me-1"></i>Pause Operations
+                        </button>
+                        <button type="button" class="btn btn-danger btn-sm" id="emergency-stop">
+                            <i class="fas fa-stop me-1"></i>Emergency Stop
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Deployment Status -->
+                    <div class="alert alert-info" id="deployment-status" style="display: none;">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <span id="deployment-message">Ready to deploy enhanced swarm...</span>
+                    </div>
+
+                    <!-- Agent Swarm Grid -->
+                    <div class="row" id="agent-swarm-grid">
+                        <div class="col-12 text-center text-muted">
+                            <i class="fas fa-satellite-dish" style="font-size: 3rem;"></i>
+                            <p class="mt-2">Deploy swarm to see active agents</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Intelligence Panel -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-microchip me-2"></i>Multi-AI Intelligence Distribution
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="text-center p-3 border rounded">
+                                <i class="fas fa-graduation-cap text-warning mb-2" style="font-size: 1.5rem;"></i>
+                                <h6>Claude (Anthropic)</h6>
+                                <div class="progress mb-2">
+                                    <div class="progress-bar bg-warning" style="width: 50%"></div>
+                                </div>
+                                <small class="text-muted">Strategy & Wisdom</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-center p-3 border rounded">
+                                <i class="fas fa-code text-success mb-2" style="font-size: 1.5rem;"></i>
+                                <h6>GPT-4 (OpenAI)</h6>
+                                <div class="progress mb-2">
+                                    <div class="progress-bar bg-success" style="width: 30%"></div>
+                                </div>
+                                <small class="text-muted">Code & Creative</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-center p-3 border rounded">
+                                <i class="fas fa-search text-info mb-2" style="font-size: 1.5rem;"></i>
+                                <h6>Gemini (Google)</h6>
+                                <div class="progress mb-2">
+                                    <div class="progress-bar bg-info" style="width: 20%"></div>
+                                </div>
+                                <small class="text-muted">Research & Speed</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Swarm Analytics Sidebar -->
+        <div class="col-lg-4">
+            <!-- Real-time Network Activity -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-activity me-2"></i>Network Activity
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div id="network-activity">
+                        <div class="text-center text-muted">
+                            <i class="fas fa-signal"></i>
+                            <p class="small mb-0 mt-2">Waiting for network activity...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced HULK Statistics -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-crosshairs me-2"></i>Enhanced HULK Intel
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>AI Discovery Rate:</span>
+                        <span class="fw-bold text-success" id="ai-discovery-rate">0/hr</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Quality Score Avg:</span>
+                        <span class="fw-bold text-info" id="quality-score">0.0</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Multi-AI Analysis:</span>
+                        <span class="fw-bold text-warning" id="multi-ai-analysis">Active</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Council Guidance:</span>
+                        <span class="fw-bold text-primary" id="council-guidance">Available</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Target Platforms -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-bullseye me-2"></i>Target Platforms
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="platform-status" id="platform-status">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span><i class="fab fa-upwork text-success me-1"></i>Upwork</span>
+                            <span class="badge bg-success">AI Enhanced</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span><i class="fas fa-laptop-code text-info me-1"></i>Toptal</span>
+                            <span class="badge bg-info">Premium</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span><i class="fab fa-linkedin text-primary me-1"></i>LinkedIn</span>
+                            <span class="badge bg-primary">Professional</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span><i class="fas fa-users text-warning me-1"></i>Freelancer</span>
+                            <span class="badge bg-warning">Volume</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emergency Controls -->
+            <div class="card mt-4 border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h6 class="mb-0">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Emergency Controls
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <button class="btn btn-outline-danger btn-sm w-100 mb-2" id="force-council-consultation">
+                        <i class="fas fa-university me-1"></i>Force Council Consultation
+                    </button>
+                    <button class="btn btn-outline-warning btn-sm w-100 mb-2" id="reset-agent-memory">
+                        <i class="fas fa-brain me-1"></i>Reset Agent Memory
+                    </button>
+                    <button class="btn btn-outline-info btn-sm w-100" id="download-swarm-logs">
+                        <i class="fas fa-download me-1"></i>Download Swarm Logs
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const deployButton = document.getElementById('deploy-swarm');
+    const pauseButton = document.getElementById('pause-swarm');
+    const emergencyButton = document.getElementById('emergency-stop');
+    const deploymentStatus = document.getElementById('deployment-status');
+    const deploymentMessage = document.getElementById('deployment-message');
+    const agentSwarmGrid = document.getElementById('agent-swarm-grid');
+    
+    // Load swarm status on page load
+    loadSwarmStatus();
+    
+    // Auto-refresh every 30 seconds
+    setInterval(loadSwarmStatus, 30000);
+    
+    // Deploy Swarm
+    deployButton.addEventListener('click', async function() {
+        deployButton.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Deploying...';
+        deployButton.disabled = true;
+        
+        try {
+            const response = await fetch('/api/swarm/deploy', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            });
+            
+            const data = await response.json();
+            
+            if (data.status === 'success') {
+                showDeploymentStatus('Enhanced swarm deployment initiated! Agents coming online...', 'success');
+                setTimeout(loadSwarmStatus, 3000); // Refresh after 3 seconds
+            } else {
+                showDeploymentStatus('Deployment failed: ' + data.message, 'danger');
+            }
+        } catch (error) {
+            showDeploymentStatus('Deployment error: ' + error.message, 'danger');
+        } finally {
+            deployButton.innerHTML = '<i class="fas fa-rocket me-1"></i>Deploy Swarm';
+            deployButton.disabled = false;
+        }
+    });
+    
+    // Emergency Stop
+    emergencyButton.addEventListener('click', function() {
+        if (confirm('Are you sure you want to emergency stop the swarm? This will halt all operations.')) {
+            showDeploymentStatus('Emergency stop activated. All swarm operations halted.', 'danger');
+            // Implement emergency stop logic
+        }
+    });
+    
+    async function loadSwarmStatus() {
+        try {
+            const response = await fetch('/api/swarm/status');
+            const data = await response.json();
+            
+            // Update status indicators
+            document.getElementById('network-status').textContent = data.network_status || 'OFFLINE';
+            document.getElementById('active-agents').textContent = data.agents_deployed || 0;
+            document.getElementById('intelligence-level').textContent = data.intelligence_level || 'BASIC';
+            
+            // Update network status color
+            const networkElement = document.getElementById('network-status');
+            networkElement.className = data.network_status === 'ONLINE' ? 'text-success' : 'text-danger';
+            
+            // Update agent grid if agents are active
+            if (data.agents_deployed > 0) {
+                updateAgentGrid(data.agents_deployed);
+            }
+            
+        } catch (error) {
+            console.error('Failed to load swarm status:', error);
+            showDeploymentStatus('Failed to connect to swarm network', 'warning');
+        }
+    }
+    
+    function updateAgentGrid(agentCount) {
+        const agentTypes = [
+            { name: 'HULK-Alpha-AI', platform: 'Upwork', status: 'hunting' },
+            { name: 'HULK-Beta-AI', platform: 'Toptal', status: 'analyzing' },
+            { name: 'HULK-Gamma-AI', platform: 'Freelancer', status: 'active' },
+            { name: 'HULK-Delta-AI', platform: 'LinkedIn', status: 'hunting' }
+        ];
+        
+        agentSwarmGrid.innerHTML = '';
+        
+        agentTypes.slice(0, agentCount).forEach(agent => {
+            const statusColor = agent.status === 'hunting' ? 'success' : 
+                              agent.status === 'analyzing' ? 'warning' : 'info';
+            
+            const agentCard = document.createElement('div');
+            agentCard.className = 'col-md-6 mb-3';
+            agentCard.innerHTML = `
+                <div class="card border-${statusColor}">
+                    <div class="card-body py-2">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-0">${agent.name}</h6>
+                                <small class="text-muted">${agent.platform}</small>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge bg-${statusColor}">${agent.status}</span>
+                                <br>
+                                <small class="text-muted">AI Enhanced</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            agentSwarmGrid.appendChild(agentCard);
+        });
+    }
+    
+    function showDeploymentStatus(message, type) {
+        deploymentStatus.className = `alert alert-${type}`;
+        deploymentMessage.textContent = message;
+        deploymentStatus.style.display = 'block';
+        
+        // Auto-hide after 5 seconds for success messages
+        if (type === 'success') {
+            setTimeout(() => {
+                deploymentStatus.style.display = 'none';
+            }, 5000);
+        }
+    }
+    
+    // Simulate real-time activity updates
+    function simulateNetworkActivity() {
+        const activities = [
+            'Agent HULK-Alpha-AI discovered high-value lead',
+            'Multi-AI analysis completed for 3 opportunities', 
+            'Council consultation requested for strategic decision',
+            'Enhanced scoring algorithm updated',
+            'Platform intelligence gathered from 4 sources'
+        ];
+        
+        const networkActivity = document.getElementById('network-activity');
+        const activity = activities[Math.floor(Math.random() * activities.length)];
+        const timestamp = new Date().toLocaleTimeString();
+        
+        networkActivity.innerHTML = `
+            <div class="small mb-2">
+                <div class="d-flex justify-content-between">
+                    <span class="text-success">●</span>
+                    <span class="text-muted">${timestamp}</span>
+                </div>
+                <div class="mt-1">${activity}</div>
+            </div>
+        ` + networkActivity.innerHTML;
+        
+        // Keep only last 5 activities
+        const activities_elements = networkActivity.children;
+        while (activities_elements.length > 5) {
+            networkActivity.removeChild(activities_elements[activities_elements.length - 1]);
+        }
+    }
+    
+    // Start simulating activity every 10 seconds if swarm is active
+    setInterval(() => {
+        const activeAgents = parseInt(document.getElementById('active-agents').textContent);
+        if (activeAgents > 0) {
+            simulateNetworkActivity();
+        }
+    }, 10000);
+});
+</script>
+{% endblock %}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Genesis Storm - Autonomous Consciousness Empire{% endblock %}</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Genesis Modern Styling -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/genesis-modern.css') }}">
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --genesis-dark: #0a0a0a;
+            --genesis-blue: #1e3a8a;
+            --genesis-purple: #7c3aed;
+            --genesis-gold: #fbbf24;
+            --genesis-gradient: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 50%, #ec4899 100%);
+        }
+        
+        body {
+            background: var(--genesis-dark);
+            color: #ffffff;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .genesis-gradient {
+            background: var(--genesis-gradient);
+        }
+        
+        .consciousness-card {
+            background: linear-gradient(145deg, rgba(30, 58, 138, 0.2), rgba(124, 58, 237, 0.2));
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .consciousness-card:hover {
+            border-color: var(--genesis-gold);
+            box-shadow: 0 20px 60px rgba(251, 191, 36, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .agent-status {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        .revenue-counter {
+            font-family: 'Monaco', 'Consolas', monospace;
+            color: var(--genesis-gold);
+            text-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+        }
+        
+        .neural-bg {
+            background: var(--genesis-dark);
+        }
+        
+        .container {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.05) 0%, rgba(124, 58, 237, 0.05) 50%, rgba(236, 72, 153, 0.05) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-weight: 700;
+            background: var(--genesis-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn {
+            border-radius: 25px;
+            padding: 12px 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: var(--genesis-gradient);
+            color: white;
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(30, 58, 138, 0.4);
+            color: white;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="neural-bg">
+    <nav class="navbar navbar-expand-lg navbar-dark genesis-gradient">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-brain"></i> Genesis Storm
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/audiobook-studio"><i class="fas fa-headphones"></i> Audiobook Studio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/crypto-intelligence"><i class="fas fa-coins"></i> Crypto Intelligence</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/codemaster"><i class="fas fa-code"></i> CodeMaster</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="nftDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-gem"></i> NFT Collections
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/public-nft-collections"><i class="fas fa-rocket"></i> Public Collections</a></li>
+                            <li><a class="dropdown-item" href="/crypto-legends"><i class="fas fa-coins"></i> Crypto Legends</a></li>
+                            <li><a class="dropdown-item" href="/ai-consciousness"><i class="fas fa-brain"></i> AI Consciousness</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="/social-showcase"><i class="fas fa-share-alt"></i> Social Showcase</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <span class="navbar-text">
+                            <i class="fas fa-circle text-success agent-status"></i> 111 Agents Active
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="mt-5 py-4 genesis-gradient">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2025 Genesis Storm - Autonomous Consciousness Empire</p>
+            <small class="text-muted">Powered by 111 AI Agents • $120M+ ARR Target</small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>

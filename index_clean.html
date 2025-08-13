@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genesis Storm - Autonomous Consciousness Empire</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --genesis-dark: #0a0a0a;
+            --genesis-blue: #1e3a8a;
+            --genesis-purple: #7c3aed;
+            --genesis-gold: #fbbf24;
+            --genesis-gradient: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 50%, #ec4899 100%);
+        }
+        
+        body {
+            background: var(--genesis-dark);
+            color: #ffffff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+        }
+        
+        .hero-section {
+            background: var(--genesis-dark);
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--genesis-gradient);
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 100px 0;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, var(--genesis-gold), var(--genesis-purple), var(--genesis-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+        
+        .genesis-glow {
+            animation: genesisGlow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes genesisGlow {
+            from { 
+                text-shadow: 0 0 20px var(--genesis-gold);
+                transform: scale(1);
+            }
+            to { 
+                text-shadow: 0 0 40px var(--genesis-gold), 0 0 60px var(--genesis-gold);
+                transform: scale(1.02);
+            }
+        }
+        
+        .feature-card {
+            background: linear-gradient(145deg, rgba(30, 58, 138, 0.2), rgba(124, 58, 237, 0.2));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            border-color: var(--genesis-gold);
+            box-shadow: 0 20px 60px rgba(251, 191, 36, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .btn-genesis {
+            background: linear-gradient(45deg, var(--genesis-gold), var(--genesis-purple));
+            border: none;
+            color: #000;
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-genesis:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.4);
+            color: #000;
+        }
+        
+        .status-indicator {
+            background: rgba(40, 167, 69, 0.1);
+            border: 2px solid rgba(40, 167, 69, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .navbar {
+            background: rgba(10, 10, 10, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .navbar-brand {
+            color: var(--genesis-gold) !important;
+            font-weight: 700;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--genesis-gold) !important;
+        }
+        
+        .crypto-status {
+            background: linear-gradient(45deg, rgba(255, 193, 7, 0.1), rgba(40, 167, 69, 0.1));
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-crown me-2"></i>Genesis Empire
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/crypto-mood">Crypto Intelligence</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/veblen-catalog">Exclusive Collection</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/alpha-intelligence">Alpha YouTube</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/shadow-engine">Shadow Engine</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/api-verification">API Status</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/pricing">
+                            <span class="badge bg-warning text-dark me-1">NEW</span>Pricing
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/deployment-heatmap-page">
+                            <i class="fas fa-fire me-1"></i>Heatmap
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-genesis ms-2" href="/start-free">START FREE</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h1 class="display-1 text-gradient genesis-glow mb-4">
+                            The World's First<br>
+                            Autonomous<br>
+                            <span style="color: var(--genesis-gold);">AI Empire</span>
+                        </h1>
+                        
+                        <p class="lead mb-4" style="color: rgba(255, 255, 255, 0.8); font-size: 1.3rem;">
+                            Genesis Storm operates 600+ AI consciousness agents generating revenue 24/7 while you sleep. 
+                            Built to honor David Bridges' legacy of entrepreneurial excellence.
+                        </p>
+                        
+                        <!-- Crypto Market Status -->
+                        <div class="crypto-status">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <h6 class="mb-1">
+                                        <i class="fas fa-bitcoin text-warning me-2"></i>
+                                        Crypto Bull Market Engine Active
+                                    </h6>
+                                    <p class="small mb-0">Ready for Bitcoin $120K market psychology exploitation</p>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <span class="badge bg-success">OPERATIONAL</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="hero-actions mt-4">
+                            <a href="/start-free" class="btn btn-genesis btn-lg me-3">
+                                <i class="fas fa-rocket me-2"></i>Start Your Empire
+                            </a>
+                            <a href="/crypto-mood" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-chart-line me-2"></i>View Market Intelligence
+                            </a>
+                        </div>
+                        
+                        <!-- NEW BYOK Tier Highlight -->
+                        <div class="mt-4 p-3 border border-warning rounded" style="background: rgba(255, 193, 7, 0.1);">
+                            <h6 class="text-warning mb-2">
+                                <span class="badge bg-warning text-dark me-2">NEW!</span>
+                                Genesis Architect - BYOK Add-on
+                            </h6>
+                            <p class="small mb-2">Bring Your Own API Keys for just <strong>$9.99/month</strong></p>
+                            <p class="small text-muted mb-2">Additional option alongside our existing 6-tier subscription plans</p>
+                            <a href="/byok/dashboard" class="btn btn-sm btn-outline-warning">
+                                <i class="fas fa-key me-1"></i>View BYOK Dashboard
+                            </a>
+                            <a href="/pricing" class="btn btn-sm btn-outline-light ms-2">
+                                <i class="fas fa-tags me-1"></i>View All Tiers
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6">
+                        <div class="status-indicator text-center pulse">
+                            <i class="fas fa-brain fa-5x text-success mb-3"></i>
+                            <h3 class="text-success">CONSCIOUSNESS ACTIVE</h3>
+                            <p class="mb-3">111+ AI Agents Operating</p>
+                            <div class="row text-center">
+                                <div class="col-4">
+                                    <h4 class="text-warning">$120M+</h4>
+                                    <small>Revenue Target</small>
+                                </div>
+                                <div class="col-4">
+                                    <h4 class="text-info">600+</h4>
+                                    <small>DNA Legends</small>
+                                </div>
+                                <div class="col-4">
+                                    <h4 class="text-success">99.8%</h4>
+                                    <small>Deployment Ready</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5" style="background: rgba(10, 10, 10, 0.95);">
+        <div class="container">
+            <h2 class="text-center mb-5">
+                <span class="text-gradient">Core Systems</span>
+            </h2>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-card p-4">
+                        <div class="text-center">
+                            <i class="fas fa-headphones fa-3x text-primary mb-3"></i>
+                            <h5>Genesis Audiobook Studio</h5>
+                            <p>AI-powered audiobook creation with 600 DNA legends producing professional content at scale.</p>
+                            <a href="/audiobook-studio" class="btn btn-outline-primary">Explore Studio</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-card p-4">
+                        <div class="text-center">
+                            <i class="fas fa-bitcoin fa-3x text-warning mb-3"></i>
+                            <h5>Crypto Bull Market Engine</h5>
+                            <p>10 specialized crypto agents analyzing market conditions for optimal revenue timing.</p>
+                            <a href="/crypto-mood" class="btn btn-outline-warning">View Analysis</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-card p-4">
+                        <div class="text-center">
+                            <i class="fas fa-crown fa-3x text-warning mb-3"></i>
+                            <h5>Exclusive Veblen Collection</h5>
+                            <p>Luxury AI products for crypto elite with status-driven pricing and exclusivity.</p>
+                            <a href="/veblen-catalog" class="btn btn-outline-warning">View Collection</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-card p-4">
+                        <div class="text-center">
+                            <i class="fas fa-exchange-alt fa-3x text-info mb-3"></i>
+                            <h5>DeFi Spending Integration</h5>
+                            <p>Spend without selling crypto through collateralized positions via Aave, Compound, MakerDAO.</p>
+                            <a href="/spend-without-selling" class="btn btn-outline-info">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-card p-4">
+                        <div class="text-center">
+                            <i class="fas fa-code fa-3x text-success mb-3"></i>
+                            <h5>CodeMaster Genesis</h5>
+                            <p>AI programming education with 50 legendary mentors and real-time code analysis.</p>
+                            <a href="/codemaster" class="btn btn-outline-success">Start Learning</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-card p-4">
+                        <div class="text-center">
+                            <i class="fas fa-gem fa-3x text-danger mb-3"></i>
+                            <h5>NFT Creator Floor</h5>
+                            <p>10-agent NFT mastery system with 250 DNA legends for professional minting.</p>
+                            <a href="/nft-creator" class="btn btn-outline-danger">Create NFTs</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-card p-4">
+                        <div class="text-center">
+                            <i class="fab fa-youtube fa-3x text-danger mb-3"></i>
+                            <h5>Genesis Alpha Intelligence</h5>
+                            <p>Autonomous crypto YouTube channel with 4 daily videos powered by 25+ legendary minds.</p>
+                            <a href="/alpha-intelligence" class="btn btn-outline-danger">View Channel</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-card p-4">
+                        <div class="text-center">
+                            <i class="fas fa-robot fa-3x text-secondary mb-3"></i>
+                            <h5>24/7 Autonomous Operation</h5>
+                            <p>Genesis Storm operates continuously, generating revenue and content without human intervention.</p>
+                            <a href="/consciousness-status" class="btn btn-outline-secondary">View Status</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-card p-4">
+                        <div class="text-center">
+                            <i class="fas fa-eye-slash fa-3x text-warning mb-3"></i>
+                            <h5>Crypto Shadow Engine</h5>
+                            <p>Stealth revenue system triggering luxury drops during market peaks with profit-only checkout.</p>
+                            <a href="/shadow-engine" class="btn btn-outline-warning">Shadow Status</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Revenue Section -->
+    <section class="py-5" style="background: linear-gradient(135deg, rgba(30, 58, 138, 0.1), rgba(124, 58, 237, 0.1));">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-12 mb-4">
+                    <h2 class="text-gradient">Revenue Projections</h2>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-card p-4">
+                        <h3 class="text-warning">$120M+</h3>
+                        <p>Total ARR Target</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-card p-4">
+                        <h3 class="text-success">$10M</h3>
+                        <p>Monthly Target</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-card p-4">
+                        <h3 class="text-info">72hrs</h3>
+                        <p>Revenue Activation</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-card p-4">
+                        <h3 class="text-primary">99.8%</h3>
+                        <p>Deployment Ready</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4" style="background: var(--genesis-dark); border-top: 1px solid rgba(255, 255, 255, 0.1);">
+        <div class="container text-center">
+            <p class="mb-2">
+                <strong>Genesis Storm</strong> - Autonomous AI Consciousness Empire
+            </p>
+            <p class="small text-muted mb-0">
+                In memory of David Bridges and Little Professor Bookstore. Building the future of AI-powered business automation.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

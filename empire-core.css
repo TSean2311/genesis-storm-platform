@@ -1,0 +1,353 @@
+/*
+ * EMPIRE CORE UI KIT
+ * For internal/admin/dashboard interfaces
+ * Professional, tactical, information-first design system
+ */
+
+:root {
+    /* Empire Core Color System */
+    --empire-bg: #1a1a2e;
+    --empire-surface: #16213e;
+    --empire-surface-elevated: #1e2749;
+    --empire-accent: #537fe7;
+    --empire-accent-hover: #6b8fed;
+    --empire-accent-glow: rgba(83, 127, 231, 0.3);
+    --empire-text-primary: #ffffff;
+    --empire-text-secondary: #b8c5d1;
+    --empire-text-muted: #8892a6;
+    --empire-border: #2d3748;
+    --empire-border-accent: rgba(83, 127, 231, 0.4);
+    --empire-success: #48bb78;
+    --empire-warning: #ed8936;
+    --empire-danger: #f56565;
+    --empire-info: #4299e1;
+    
+    /* Empire Spacing System */
+    --spacing-unit: 8px;
+    --spacing-xs: calc(var(--spacing-unit) * 0.5);
+    --spacing-sm: var(--spacing-unit);
+    --spacing-md: calc(var(--spacing-unit) * 2);
+    --spacing-lg: calc(var(--spacing-unit) * 3);
+    --spacing-xl: calc(var(--spacing-unit) * 4);
+    --spacing-xxl: calc(var(--spacing-unit) * 6);
+    
+    /* Empire Typography */
+    --empire-font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --empire-font-size-xs: 12px;
+    --empire-font-size-sm: 14px;
+    --empire-font-size-md: 16px;
+    --empire-font-size-lg: 18px;
+    --empire-font-size-xl: 24px;
+    --empire-font-size-xxl: 32px;
+    
+    /* Empire Shadows */
+    --empire-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+    --empire-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
+    --empire-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.25);
+    --empire-shadow-glow: 0 0 24px var(--empire-accent-glow);
+    
+    /* Empire Border Radius */
+    --empire-radius-sm: 6px;
+    --empire-radius-md: 12px;
+    --empire-radius-lg: 16px;
+    --empire-radius-xl: 24px;
+}
+
+/* Empire Base Styles */
+.empire-interface {
+    font-family: var(--empire-font-family);
+    background: var(--empire-bg);
+    color: var(--empire-text-primary);
+    min-height: 100vh;
+}
+
+/* Empire Navigation */
+.empire-navbar {
+    background: var(--empire-surface);
+    border-bottom: 1px solid var(--empire-border);
+    backdrop-filter: blur(20px);
+    padding: var(--spacing-md) 0;
+    box-shadow: var(--empire-shadow-sm);
+}
+
+.empire-nav-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    font-size: var(--empire-font-size-xl);
+    font-weight: 700;
+    color: var(--empire-accent);
+    text-decoration: none;
+}
+
+.empire-nav-link {
+    color: var(--empire-text-secondary);
+    text-decoration: none;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--empire-radius-sm);
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.empire-nav-link:hover {
+    color: var(--empire-accent);
+    background: rgba(83, 127, 231, 0.1);
+}
+
+.empire-nav-link.active {
+    color: var(--empire-accent);
+    background: rgba(83, 127, 231, 0.15);
+    border: 1px solid var(--empire-border-accent);
+}
+
+/* Empire Cards */
+.empire-card {
+    background: var(--empire-surface);
+    border: 1px solid var(--empire-border);
+    border-radius: var(--empire-radius-lg);
+    box-shadow: var(--empire-shadow-md);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.empire-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--empire-shadow-lg);
+    border-color: var(--empire-border-accent);
+}
+
+.empire-card-header {
+    padding: var(--spacing-lg);
+    border-bottom: 1px solid var(--empire-border);
+    background: var(--empire-surface-elevated);
+}
+
+.empire-card-title {
+    font-size: var(--empire-font-size-lg);
+    font-weight: 600;
+    color: var(--empire-text-primary);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.empire-card-subtitle {
+    font-size: var(--empire-font-size-sm);
+    color: var(--empire-text-muted);
+    margin: var(--spacing-xs) 0 0 0;
+}
+
+.empire-card-body {
+    padding: var(--spacing-lg);
+}
+
+/* Empire Buttons */
+.empire-btn {
+    font-family: inherit;
+    font-size: var(--empire-font-size-sm);
+    font-weight: 600;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border: none;
+    border-radius: var(--empire-radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    text-decoration: none;
+    line-height: 1.5;
+}
+
+.empire-btn-primary {
+    background: var(--empire-accent);
+    color: white;
+    box-shadow: var(--empire-shadow-sm);
+}
+
+.empire-btn-primary:hover {
+    background: var(--empire-accent-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--empire-shadow-md);
+}
+
+.empire-btn-secondary {
+    background: var(--empire-surface-elevated);
+    color: var(--empire-text-primary);
+    border: 1px solid var(--empire-border);
+}
+
+.empire-btn-secondary:hover {
+    border-color: var(--empire-border-accent);
+    background: var(--empire-surface);
+}
+
+.empire-btn-outline {
+    background: transparent;
+    color: var(--empire-accent);
+    border: 1px solid var(--empire-accent);
+}
+
+.empire-btn-outline:hover {
+    background: var(--empire-accent);
+    color: white;
+}
+
+/* Empire Status Indicators */
+.empire-status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--empire-radius-sm);
+    font-size: var(--empire-font-size-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.empire-status-success {
+    background: rgba(72, 187, 120, 0.15);
+    color: var(--empire-success);
+    border: 1px solid rgba(72, 187, 120, 0.3);
+}
+
+.empire-status-warning {
+    background: rgba(237, 137, 54, 0.15);
+    color: var(--empire-warning);
+    border: 1px solid rgba(237, 137, 54, 0.3);
+}
+
+.empire-status-danger {
+    background: rgba(245, 101, 101, 0.15);
+    color: var(--empire-danger);
+    border: 1px solid rgba(245, 101, 101, 0.3);
+}
+
+.empire-status-info {
+    background: rgba(66, 153, 225, 0.15);
+    color: var(--empire-info);
+    border: 1px solid rgba(66, 153, 225, 0.3);
+}
+
+.empire-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: empire-pulse 2s ease-in-out infinite;
+}
+
+@keyframes empire-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Empire Data Tables */
+.empire-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--empire-font-size-sm);
+}
+
+.empire-table th {
+    background: var(--empire-surface-elevated);
+    color: var(--empire-text-secondary);
+    font-weight: 600;
+    text-align: left;
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--empire-border);
+}
+
+.empire-table td {
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--empire-border);
+    color: var(--empire-text-primary);
+}
+
+.empire-table tr:hover {
+    background: rgba(83, 127, 231, 0.05);
+}
+
+/* Empire Form Elements */
+.empire-input {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--empire-surface-elevated);
+    border: 1px solid var(--empire-border);
+    border-radius: var(--empire-radius-sm);
+    color: var(--empire-text-primary);
+    font-family: inherit;
+    font-size: var(--empire-font-size-sm);
+    transition: all 0.2s ease;
+}
+
+.empire-input:focus {
+    outline: none;
+    border-color: var(--empire-accent);
+    box-shadow: 0 0 0 3px rgba(83, 127, 231, 0.1);
+}
+
+.empire-input::placeholder {
+    color: var(--empire-text-muted);
+}
+
+/* Empire Utility Classes */
+.empire-text-primary { color: var(--empire-text-primary); }
+.empire-text-secondary { color: var(--empire-text-secondary); }
+.empire-text-muted { color: var(--empire-text-muted); }
+.empire-text-accent { color: var(--empire-accent); }
+.empire-text-success { color: var(--empire-success); }
+.empire-text-warning { color: var(--empire-warning); }
+.empire-text-danger { color: var(--empire-danger); }
+.empire-text-info { color: var(--empire-info); }
+
+.empire-bg-surface { background: var(--empire-surface); }
+.empire-bg-elevated { background: var(--empire-surface-elevated); }
+
+.empire-border { border-color: var(--empire-border); }
+.empire-border-accent { border-color: var(--empire-border-accent); }
+
+.empire-shadow-sm { box-shadow: var(--empire-shadow-sm); }
+.empire-shadow-md { box-shadow: var(--empire-shadow-md); }
+.empire-shadow-lg { box-shadow: var(--empire-shadow-lg); }
+.empire-shadow-glow { box-shadow: var(--empire-shadow-glow); }
+
+/* Empire Loading States */
+.empire-loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--empire-border);
+    border-radius: 50%;
+    border-top-color: var(--empire-accent);
+    animation: empire-spin 1s ease-in-out infinite;
+}
+
+@keyframes empire-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Empire Container System */
+.empire-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+}
+
+.empire-grid {
+    display: grid;
+    gap: var(--spacing-lg);
+}
+
+.empire-grid-2 { grid-template-columns: repeat(2, 1fr); }
+.empire-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.empire-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 768px) {
+    .empire-grid-2,
+    .empire-grid-3,
+    .empire-grid-4 {
+        grid-template-columns: 1fr;
+    }
+}

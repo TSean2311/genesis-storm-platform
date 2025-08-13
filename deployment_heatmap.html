@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deployment Heatmap - Genesis Storm</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Genesis Modern Styling -->
+    <link rel="stylesheet" href="/static/css/genesis-modern.css">
+    
+    <!-- Chart.js for performance charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom Heatmap Styling -->
+    <style>
+        .heatmap-container {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .zone-container {
+            background: rgba(10, 10, 10, 0.9);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .component-tile {
+            background: rgba(20, 20, 20, 0.9);
+            border-radius: 8px;
+            padding: 12px;
+            margin: 5px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-height: 80px;
+        }
+        
+        .component-tile:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Status Colors */
+        .status-excellent {
+            border-color: #28a745;
+            background: rgba(40, 167, 69, 0.1);
+        }
+        
+        .status-good {
+            border-color: #17a2b8;
+            background: rgba(23, 162, 184, 0.1);
+        }
+        
+        .status-warning {
+            border-color: #ffc107;
+            background: rgba(255, 193, 7, 0.1);
+        }
+        
+        .status-critical {
+            border-color: #dc3545;
+            background: rgba(220, 53, 69, 0.1);
+            animation: pulse-critical 2s infinite;
+        }
+        
+        @keyframes pulse-critical {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .performance-badge {
+            font-size: 0.75rem;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        
+        .metric-value {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        
+        .zone-header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .real-time-indicator {
+            animation: pulse-green 2s infinite;
+        }
+        
+        @keyframes pulse-green {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        
+        .performance-chart {
+            height: 200px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-brain me-2"></i>Genesis Storm
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/">Home</a>
+                <a class="nav-link active" href="/deployment-heatmap-page">Deployment Heatmap</a>
+                <a class="nav-link" href="/api-verification">API Status</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid py-4">
+        <!-- Header Section -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="heatmap-container text-center">
+                    <h1 class="text-gradient mb-3">
+                        <i class="fas fa-fire me-3"></i>
+                        Real-time Deployment Performance Heatmap
+                    </h1>
+                    <p class="lead mb-3">Live monitoring of Genesis Storm's autonomous AI empire infrastructure</p>
+                    
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <div class="metric-value text-success" id="health-score">--</div>
+                                <div class="small text-muted">System Health</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <div class="metric-value text-info" id="total-components">--</div>
+                                <div class="small text-muted">Components</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <div class="metric-value text-warning" id="avg-response">--</div>
+                                <div class="small text-muted">Avg Response (ms)</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <div class="metric-value" id="last-update">
+                                    <span class="real-time-indicator text-success">
+                                        <i class="fas fa-circle"></i>
+                                    </span>
+                                    LIVE
+                                </div>
+                                <div class="small text-muted">Status</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Metrics Row -->
+        <div class="row mb-4">
+            <div class="col-lg-6">
+                <div class="heatmap-container">
+                    <h5><i class="fas fa-server me-2"></i>System Resources</h5>
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <div class="metric-card">
+                                <div class="metric-value" id="cpu-usage">--</div>
+                                <div class="small text-muted">CPU %</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="metric-card">
+                                <div class="metric-value" id="memory-usage">--</div>
+                                <div class="small text-muted">Memory %</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="metric-card">
+                                <div class="metric-value" id="disk-usage">--</div>
+                                <div class="small text-muted">Disk %</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="heatmap-container">
+                    <h5><i class="fas fa-chart-line me-2"></i>Performance Trends</h5>
+                    <div class="performance-chart">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alerts Section -->
+        <div class="row mb-4" id="alerts-section" style="display: none;">
+            <div class="col-12">
+                <div class="heatmap-container">
+                    <h5 class="text-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Active Alerts
+                        <span class="badge bg-warning text-dark ms-2" id="alert-count">0</span>
+                    </h5>
+                    <div id="alerts-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deployment Zones Heatmap -->
+        <div id="heatmap-zones"></div>
+    </div>
+
+    <!-- Component Detail Modal -->
+    <div class="modal fade" id="componentModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content bg-dark">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="componentModalTitle">Component Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="componentModalBody">
+                    <!-- Component details will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Heatmap JavaScript -->
+    <script>
+        class DeploymentHeatmap {
+            constructor() {
+                this.updateInterval = 5000; // 5 seconds
+                this.performanceChart = null;
+                this.init();
+            }
+
+            init() {
+                this.setupPerformanceChart();
+                this.loadHeatmapData();
+                this.startRealTimeUpdates();
+            }
+
+            setupPerformanceChart() {
+                const ctx = document.getElementById('performanceChart').getContext('2d');
+                this.performanceChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: [],
+                        datasets: [{
+                            label: 'Health Score',
+                            data: [],
+                            borderColor: '#28a745',
+                            backgroundColor: 'rgba(40, 167, 69, 0.1)',
+                            tension: 0.4
+                        }, {
+                            label: 'Avg Response Time',
+                            data: [],
+                            borderColor: '#ffc107',
+                            backgroundColor: 'rgba(255, 193, 7, 0.1)',
+                            tension: 0.4,
+                            yAxisID: 'y1'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    color: '#ffffff'
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                ticks: { color: '#ffffff' },
+                                grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                            },
+                            y: {
+                                type: 'linear',
+                                display: true,
+                                position: 'left',
+                                ticks: { color: '#ffffff' },
+                                grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                            },
+                            y1: {
+                                type: 'linear',
+                                display: true,
+                                position: 'right',
+                                ticks: { color: '#ffffff' },
+                                grid: { drawOnChartArea: false }
+                            }
+                        }
+                    }
+                });
+            }
+
+            async loadHeatmapData() {
+                try {
+                    const response = await fetch('/deployment-heatmap');
+                    const data = await response.json();
+                    
+                    this.updateSystemMetrics(data);
+                    this.updateHeatmapZones(data);
+                    this.updatePerformanceChart(data);
+                    this.loadAlerts();
+                    
+                } catch (error) {
+                    console.error('Error loading heatmap data:', error);
+                }
+            }
+
+            updateSystemMetrics(data) {
+                // Update summary metrics
+                document.getElementById('health-score').textContent = data.summary.health_score + '%';
+                document.getElementById('total-components').textContent = data.summary.total_components;
+                document.getElementById('avg-response').textContent = Math.round(data.summary.average_response_time) + 'ms';
+                
+                // Update system resources
+                if (data.system_health) {
+                    document.getElementById('cpu-usage').textContent = data.system_health.cpu_percent + '%';
+                    document.getElementById('memory-usage').textContent = data.system_health.memory_percent + '%';
+                    document.getElementById('disk-usage').textContent = data.system_health.disk_percent + '%';
+                }
+            }
+
+            updateHeatmapZones(data) {
+                const zonesContainer = document.getElementById('heatmap-zones');
+                zonesContainer.innerHTML = '';
+
+                data.zones.forEach(zone => {
+                    const zoneDiv = document.createElement('div');
+                    zoneDiv.className = 'row mb-4';
+                    
+                    zoneDiv.innerHTML = `
+                        <div class="col-12">
+                            <div class="zone-container">
+                                <div class="zone-header">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-layer-group me-2"></i>
+                                        ${zone.display_name}
+                                        <span class="badge bg-${this.getStatusColor(zone.zone_health)} ms-2">${zone.zone_health}</span>
+                                    </h5>
+                                </div>
+                                <div class="row" id="zone-${zone.zone_name}">
+                                    ${zone.components.map(component => `
+                                        <div class="col-lg-3 col-md-4 col-sm-6">
+                                            <div class="component-tile status-${component.status}" 
+                                                 onclick="window.heatmap.showComponentDetails('${component.name}', ${JSON.stringify(component).replace(/"/g, '&quot;')})">
+                                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                                    <strong class="small">${component.display_name}</strong>
+                                                    <span class="performance-badge bg-${this.getStatusColor(component.status)}">${component.status}</span>
+                                                </div>
+                                                <div class="row small">
+                                                    <div class="col-6">
+                                                        <div class="text-muted">Response</div>
+                                                        <div class="text-info">${component.response_time}ms</div>
+                                                    </div>
+                                                    <div class="col-6">
+                                                        <div class="text-muted">Load</div>
+                                                        <div class="text-warning">${component.load}%</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    zonesContainer.appendChild(zoneDiv);
+                });
+            }
+
+            updatePerformanceChart(data) {
+                const now = new Date().toLocaleTimeString();
+                
+                // Add new data point
+                this.performanceChart.data.labels.push(now);
+                this.performanceChart.data.datasets[0].data.push(data.summary.health_score);
+                this.performanceChart.data.datasets[1].data.push(data.summary.average_response_time);
+                
+                // Keep only last 20 data points
+                if (this.performanceChart.data.labels.length > 20) {
+                    this.performanceChart.data.labels.shift();
+                    this.performanceChart.data.datasets[0].data.shift();
+                    this.performanceChart.data.datasets[1].data.shift();
+                }
+                
+                this.performanceChart.update('none');
+            }
+
+            async loadAlerts() {
+                try {
+                    const response = await fetch('/deployment-heatmap/alerts');
+                    const alertData = await response.json();
+                    
+                    const alertsSection = document.getElementById('alerts-section');
+                    const alertsContainer = document.getElementById('alerts-container');
+                    const alertCount = document.getElementById('alert-count');
+                    
+                    if (alertData.active_alerts > 0) {
+                        alertsSection.style.display = 'block';
+                        alertCount.textContent = alertData.active_alerts;
+                        
+                        alertsContainer.innerHTML = alertData.alerts.map(alert => `
+                            <div class="alert alert-${alert.status === 'critical' ? 'danger' : 'warning'} d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>${alert.zone} → ${alert.component}</strong>
+                                    <div class="small">Response: ${alert.response_time}ms | Load: ${alert.load}%</div>
+                                </div>
+                                <span class="badge bg-${alert.status === 'critical' ? 'danger' : 'warning'}">${alert.status}</span>
+                            </div>
+                        `).join('');
+                    } else {
+                        alertsSection.style.display = 'none';
+                    }
+                } catch (error) {
+                    console.error('Error loading alerts:', error);
+                }
+            }
+
+            showComponentDetails(componentName, componentData) {
+                const modal = new bootstrap.Modal(document.getElementById('componentModal'));
+                
+                document.getElementById('componentModalTitle').textContent = componentData.display_name;
+                document.getElementById('componentModalBody').innerHTML = `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Performance Metrics</h6>
+                            <ul class="list-unstyled">
+                                <li><strong>Status:</strong> <span class="badge bg-${this.getStatusColor(componentData.status)}">${componentData.status}</span></li>
+                                <li><strong>Response Time:</strong> ${componentData.response_time}ms</li>
+                                <li><strong>Load:</strong> ${componentData.load}%</li>
+                                <li><strong>Last Check:</strong> ${new Date(componentData.last_check).toLocaleString()}</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Component Information</h6>
+                            <ul class="list-unstyled">
+                                <li><strong>Internal Name:</strong> ${componentName}</li>
+                                <li><strong>Type:</strong> System Component</li>
+                                <li><strong>Monitoring:</strong> Active</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+                
+                modal.show();
+            }
+
+            getStatusColor(status) {
+                const colors = {
+                    'excellent': 'success',
+                    'good': 'info',
+                    'warning': 'warning',
+                    'critical': 'danger'
+                };
+                return colors[status] || 'secondary';
+            }
+
+            startRealTimeUpdates() {
+                setInterval(() => {
+                    this.loadHeatmapData();
+                }, this.updateInterval);
+            }
+        }
+
+        // Initialize heatmap when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            window.heatmap = new DeploymentHeatmap();
+        });
+    </script>
+</body>
+</html>

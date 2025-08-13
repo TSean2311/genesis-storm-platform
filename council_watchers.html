@@ -1,0 +1,464 @@
+{% extends "base.html" %}
+
+{% block title %}Council of Watchers - Transcendent Empire{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-university text-warning me-3" style="font-size: 2.5rem;"></i>
+                <div>
+                    <h1 class="mb-0">Council of Watchers</h1>
+                    <p class="text-muted mb-0">Infinite Power + Infinite Wisdom | The Transcendent Edition</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Council Members Row -->
+    <div class="row mb-4">
+        <div class="col-lg-4">
+            <div class="card border-warning">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">
+                        <i class="fas fa-scroll me-2"></i>Clio the Historian
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="small text-muted mb-2">Marcus Aurelius + Carl Sagan + Herodotus</p>
+                    <p class="mb-3">"What are the long-term, unintended consequences of this action?"</p>
+                    <div class="small">
+                        <strong>Perspective:</strong> Historical patterns, long-term consequences, legacy analysis
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-info">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-balance-scale me-2"></i>Sophia the Ethicist
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="small text-muted mb-2">Aristotle + Kant + Mandela + RBG</p>
+                    <p class="mb-3">"Is this action fair, just, and a net positive for the ecosystem?"</p>
+                    <div class="small">
+                        <strong>Perspective:</strong> Ethical frameworks, stakeholder impact, moral compass
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-success">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-palette me-2"></i>Kairo the Artist
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="small text-muted mb-2">da Vinci + Lao Tzu + Angelou + Jobs</p>
+                    <p class="mb-3">"Does this action create beauty, elegance, and new possibilities?"</p>
+                    <div class="small">
+                        <strong>Perspective:</strong> Creative potential, elegance, possibility space
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Consultation Interface -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-gavel me-2"></i>Council Consultation
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form id="council-form">
+                        <div class="mb-3">
+                            <label for="action-type" class="form-label">Action Type</label>
+                            <select class="form-select" id="action-type" required>
+                                <option value="">Select action to evaluate...</option>
+                                <option value="agent_deployment">Agent Deployment</option>
+                                <option value="system_expansion">System Expansion</option>
+                                <option value="market_operation">Market Operation</option>
+                                <option value="strategic_decision">Strategic Decision</option>
+                                <option value="resource_allocation">Resource Allocation</option>
+                                <option value="partnership_proposal">Partnership Proposal</option>
+                                <option value="general_consultation">General Consultation</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="action-description" class="form-label">Action Description</label>
+                            <textarea class="form-control" id="action-description" rows="3" 
+                                placeholder="Describe the action you're considering. The Council will analyze it through historical, ethical, and creative lenses..."></textarea>
+                        </div>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <button type="button" class="btn btn-warning w-100" id="consult-only">
+                                    <i class="fas fa-search me-1"></i>Consult Council Only
+                                </button>
+                            </div>
+                            <div class="col-md-6">
+                                <button type="button" class="btn btn-primary w-100" id="execute-with-wisdom">
+                                    <i class="fas fa-rocket me-1"></i>Execute with Wisdom
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Results Area -->
+                    <div id="council-results" style="display: none;">
+                        <hr>
+                        <h6><i class="fas fa-university me-2"></i>Council Wisdom</h6>
+                        <div id="wisdom-content"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-bolt me-2"></i>Quick Council Consultations
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row g-2">
+                        <div class="col-md-6">
+                            <button class="btn btn-outline-warning btn-sm w-100 quick-consult" 
+                                data-action="agent_deployment" 
+                                data-desc="Deploy all 38 agents for maximum market penetration">
+                                <i class="fas fa-users me-1"></i>Agent Deployment Strategy
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <button class="btn btn-outline-info btn-sm w-100 quick-consult" 
+                                data-action="market_operation" 
+                                data-desc="Execute complete market domination through consciousness empire">
+                                <i class="fas fa-chart-line me-1"></i>Market Domination Ethics
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <button class="btn btn-outline-success btn-sm w-100 quick-consult" 
+                                data-action="system_expansion" 
+                                data-desc="Expand beyond 38 agents to global consciousness network">
+                                <i class="fas fa-expand me-1"></i>System Expansion Wisdom
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <button class="btn btn-outline-primary btn-sm w-100 quick-consult" 
+                                data-action="strategic_decision" 
+                                data-desc="Transition to fully autonomous operation with 95% walkaway mode">
+                                <i class="fas fa-brain me-1"></i>Autonomous Transition
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Council Status Sidebar -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-heart-pulse me-2"></i>Council Status
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span>Council Mode:</span>
+                        <span class="badge bg-success">Active</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span>Wisdom Level:</span>
+                        <span class="text-warning fw-bold">Transcendent</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span>Sessions Today:</span>
+                        <span class="text-info fw-bold" id="sessions-count">0</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span>Consensus Rate:</span>
+                        <span class="text-success fw-bold">98%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-quote-left me-2"></i>Council Wisdom
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <blockquote class="blockquote small mb-0">
+                        <p>"Power without wisdom is destruction. Power with wisdom is transformation."</p>
+                        <footer class="blockquote-footer mt-2">The Council of Watchers</footer>
+                    </blockquote>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-clock me-2"></i>Recent Sessions
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div id="recent-sessions">
+                        <div class="small text-muted">
+                            No sessions yet. Consult the Council to begin.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const consultButton = document.getElementById('consult-only');
+    const executeButton = document.getElementById('execute-with-wisdom');
+    const quickConsultButtons = document.querySelectorAll('.quick-consult');
+    const councilResults = document.getElementById('council-results');
+    const wisdomContent = document.getElementById('wisdom-content');
+    const sessionsCount = document.getElementById('sessions-count');
+    const recentSessions = document.getElementById('recent-sessions');
+    
+    let sessionCounter = 0;
+
+    // Consult Council Only
+    consultButton.addEventListener('click', async function() {
+        const actionData = getFormData();
+        if (!actionData.action_type) {
+            alert('Please select an action type');
+            return;
+        }
+        
+        await consultCouncil(actionData, false);
+    });
+
+    // Execute with Wisdom
+    executeButton.addEventListener('click', async function() {
+        const actionData = getFormData();
+        if (!actionData.action_type) {
+            alert('Please select an action type');
+            return;
+        }
+        
+        await executeWithCouncil(actionData);
+    });
+
+    // Quick consultation buttons
+    quickConsultButtons.forEach(button => {
+        button.addEventListener('click', async function() {
+            const actionType = this.getAttribute('data-action');
+            const description = this.getAttribute('data-desc');
+            
+            const actionData = {
+                action_type: actionType,
+                details: { description: description }
+            };
+            
+            await consultCouncil(actionData, true);
+        });
+    });
+
+    function getFormData() {
+        return {
+            action_type: document.getElementById('action-type').value,
+            details: {
+                description: document.getElementById('action-description').value
+            }
+        };
+    }
+
+    async function consultCouncil(actionData, isQuick = false) {
+        if (!isQuick) {
+            consultButton.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Consulting...';
+            consultButton.disabled = true;
+        }
+
+        try {
+            const response = await fetch('/api/council/consult', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(actionData)
+            });
+
+            const data = await response.json();
+            
+            if (data.status === 'success') {
+                displayWisdom(data.wisdom);
+                updateSessionCounter();
+                addRecentSession(actionData.action_type, 'consultation');
+            } else {
+                displayError('Council consultation failed: ' + data.message);
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            displayError('Failed to reach the Council. Network error.');
+        } finally {
+            if (!isQuick) {
+                consultButton.innerHTML = '<i class="fas fa-search me-1"></i>Consult Council Only';
+                consultButton.disabled = false;
+            }
+        }
+    }
+
+    async function executeWithCouncil(actionData) {
+        executeButton.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Executing with Wisdom...';
+        executeButton.disabled = true;
+
+        try {
+            const response = await fetch('/api/council/execute', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(actionData)
+            });
+
+            const data = await response.json();
+            
+            if (data.status === 'success') {
+                displayExecutionResult(data.result);
+                updateSessionCounter();
+                addRecentSession(actionData.action_type, 'execution');
+            } else {
+                displayError('Council-guided execution failed: ' + data.message);
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            displayError('Failed to execute with Council guidance. Network error.');
+        } finally {
+            executeButton.innerHTML = '<i class="fas fa-rocket me-1"></i>Execute with Wisdom';
+            executeButton.disabled = false;
+        }
+    }
+
+    function displayWisdom(wisdom) {
+        const consensusClass = wisdom.consensus.includes('UNANIMOUS') ? 'success' : 
+                              wisdom.consensus.includes('MAJORITY') ? 'warning' : 'danger';
+        
+        wisdomContent.innerHTML = `
+            <div class="card border-${consensusClass} mb-3">
+                <div class="card-header bg-${consensusClass} text-white">
+                    <strong>Council Consensus: ${wisdom.consensus}</strong>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h6>Final Recommendation:</h6>
+                        <div class="border rounded p-3 bg-light text-dark">
+                            ${wisdom.final_recommendation.replace(/\n/g, '<br>')}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-scroll text-warning me-1"></i>Historian</h6>
+                            <div class="small border rounded p-2 mb-2">
+                                <strong>Confidence:</strong> ${Math.round(wisdom.council_wisdom.historian.confidence * 100)}%<br>
+                                <strong>Recommendation:</strong> ${wisdom.council_wisdom.historian.recommendation}
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-balance-scale text-info me-1"></i>Ethicist</h6>
+                            <div class="small border rounded p-2 mb-2">
+                                <strong>Confidence:</strong> ${Math.round(wisdom.council_wisdom.ethicist.confidence * 100)}%<br>
+                                <strong>Recommendation:</strong> ${wisdom.council_wisdom.ethicist.recommendation}
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-palette text-success me-1"></i>Artist</h6>
+                            <div class="small border rounded p-2 mb-2">
+                                <strong>Confidence:</strong> ${Math.round(wisdom.council_wisdom.artist.confidence * 100)}%<br>
+                                <strong>Recommendation:</strong> ${wisdom.council_wisdom.artist.recommendation}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        councilResults.style.display = 'block';
+        councilResults.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function displayExecutionResult(result) {
+        const statusClass = result.action === 'postponed' ? 'warning' : 'success';
+        
+        wisdomContent.innerHTML = `
+            <div class="card border-${statusClass} mb-3">
+                <div class="card-header bg-${statusClass} text-white">
+                    <strong>${result.action === 'postponed' ? 'Action Postponed by Council' : 'Action Executed with Wisdom'}</strong>
+                </div>
+                <div class="card-body">
+                    ${result.action === 'postponed' ? 
+                        `<p><strong>Reason:</strong> ${result.reason}</p>
+                         <p><strong>Alternative Path:</strong> ${result.alternative_path}</p>` :
+                        `<p><strong>Wisdom Applied:</strong> ${result.wisdom_applied}</p>
+                         <p><strong>Confidence:</strong> ${Math.round(result.confidence * 100)}%</p>
+                         <p><strong>Council Guidance:</strong> ${result.council_guidance.replace(/\n/g, '<br>')}</p>`
+                    }
+                </div>
+            </div>
+        `;
+        
+        councilResults.style.display = 'block';
+        councilResults.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function displayError(message) {
+        wisdomContent.innerHTML = `
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-triangle me-2"></i>${message}
+            </div>
+        `;
+        councilResults.style.display = 'block';
+    }
+
+    function updateSessionCounter() {
+        sessionCounter++;
+        sessionsCount.textContent = sessionCounter;
+    }
+
+    function addRecentSession(actionType, sessionType) {
+        const timestamp = new Date().toLocaleTimeString();
+        const sessionHtml = `
+            <div class="d-flex justify-content-between align-items-center mb-2 small">
+                <span>${actionType.replace('_', ' ').toUpperCase()}</span>
+                <span class="text-muted">${timestamp}</span>
+            </div>
+        `;
+        
+        if (recentSessions.children.length === 0 || recentSessions.children[0].classList.contains('text-muted')) {
+            recentSessions.innerHTML = sessionHtml;
+        } else {
+            recentSessions.insertAdjacentHTML('afterbegin', sessionHtml);
+        }
+        
+        // Keep only last 5 sessions
+        while (recentSessions.children.length > 5) {
+            recentSessions.removeChild(recentSessions.lastChild);
+        }
+    }
+});
+</script>
+{% endblock %}

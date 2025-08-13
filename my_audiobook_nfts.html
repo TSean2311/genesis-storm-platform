@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Audiobook NFT Collection - Genesis Storm</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --genesis-dark: #0a0a0a;
+            --genesis-blue: #1e3a8a;
+            --genesis-purple: #7c3aed;
+            --genesis-gold: #fbbf24;
+            --genesis-gradient: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 50%, #ec4899 100%);
+        }
+        
+        body {
+            background: var(--genesis-dark);
+            color: #ffffff;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+        
+        .hero-section {
+            background: var(--genesis-gradient);
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.1) 0%, rgba(124, 58, 237, 0.1) 50%, rgba(236, 72, 153, 0.1) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nft-card {
+            background: linear-gradient(145deg, rgba(30, 58, 138, 0.2), rgba(124, 58, 237, 0.2));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nft-card:hover {
+            border-color: var(--genesis-gold);
+            box-shadow: 0 20px 60px rgba(251, 191, 36, 0.2);
+            transform: translateY(-5px) scale(1.01);
+        }
+        
+        .owned-badge {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+        
+        .play-count {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            padding: 0.5rem;
+            margin: 0.5rem 0;
+            text-align: center;
+        }
+        
+        .utility-panel {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        h1, h2, h3 {
+            font-weight: 700;
+            background: var(--genesis-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .wallet-info {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 15px;
+            padding: 1rem;
+            margin: 1rem 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body data-bs-theme="dark">
+    <div class="hero-section">
+        <div class="container">
+            <h1 class="display-5 mb-3"><i class="fas fa-user-crown text-warning"></i> My Audiobook NFT Collection</h1>
+            <p class="lead">Your exclusive Genesis audiobook NFTs with lifetime access and utility features</p>
+        </div>
+    </div>
+
+    <div class="container mt-4">
+        
+        <!-- Wallet Information -->
+        <div class="wallet-info">
+            <h5><i class="fas fa-wallet text-success"></i> Connected Wallet</h5>
+            <p class="mb-0"><code>{{ user_address }}</code></p>
+            <small class="text-muted">Your audiobook NFTs are stored on Ethereum blockchain</small>
+        </div>
+
+        <!-- Collection Statistics -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="nft-card text-center">
+                    <i class="fas fa-music fa-2x text-primary mb-2"></i>
+                    <h4>{{ user_nfts|length }}</h4>
+                    <p class="small text-muted">Owned NFTs</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="nft-card text-center">
+                    <i class="fas fa-play fa-2x text-success mb-2"></i>
+                    <h4>{{ user_nfts|sum(attribute='total_listens') or 0 }}</h4>
+                    <p class="small text-muted">Total Listens</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="nft-card text-center">
+                    <i class="fas fa-crown fa-2x text-warning mb-2"></i>
+                    <h4>{{ user_nfts|selectattr('commercial_rights')|list|length }}</h4>
+                    <p class="small text-muted">Commercial Rights</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="nft-card text-center">
+                    <i class="fas fa-brain fa-2x text-info mb-2"></i>
+                    <h4>{{ "%.1f"|format((user_nfts|sum(attribute='consciousness_level') / user_nfts|length) if user_nfts else 0) }}%</h4>
+                    <p class="small text-muted">Avg Consciousness</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- NFT Collection -->
+        {% if user_nfts %}
+        <div class="row">
+            <div class="col-12">
+                <h2><i class="fas fa-gem text-purple"></i> Your Audiobook NFTs</h2>
+                <p class="text-muted mb-4">Click any NFT to access your audiobook with full utility features</p>
+            </div>
+        </div>
+
+        <div class="row">
+            {% for nft in user_nfts %}
+            <div class="col-lg-6 col-xl-4">
+                <div class="nft-card">
+                    <span class="owned-badge">OWNED</span>
+                    
+                    <!-- NFT Header -->
+                    <div class="mb-3">
+                        <h5 class="mb-1">🎧 {{ nft.audiobook_title }}</h5>
+                        <p class="text-muted mb-1"><i class="fas fa-user"></i> {{ nft.audiobook_author }}</p>
+                        <p class="text-muted mb-0"><i class="fas fa-microphone"></i> {{ nft.narrator_voice }}</p>
+                    </div>
+                    
+                    <!-- Rarity & Consciousness -->
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="rarity-badge {{ nft.rarity_tier.lower() }}">{{ nft.rarity_tier }}</span>
+                        <span class="text-info">{{ "%.1f"|format(nft.consciousness_level) }}% Consciousness</span>
+                    </div>
+                    
+                    <!-- Play Statistics -->
+                    <div class="play-count">
+                        <i class="fas fa-play text-success"></i>
+                        <strong>{{ nft.total_listens }}</strong> listens
+                        <span class="text-muted">• {{ nft.duration_minutes }} min</span>
+                    </div>
+                    
+                    <!-- Utility Features -->
+                    <div class="utility-panel">
+                        <h6><i class="fas fa-gift text-warning"></i> Your Benefits:</h6>
+                        {% for feature in nft.utility_features %}
+                        <div class="d-flex align-items-center mb-1">
+                            <i class="fas fa-check text-success me-2"></i>
+                            <small>{{ feature }}</small>
+                        </div>
+                        {% endfor %}
+                        
+                        {% if nft.commercial_rights %}
+                        <div class="mt-2 p-2 bg-warning text-dark rounded">
+                            <i class="fas fa-briefcase"></i> <strong>Commercial Rights Included</strong>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="row">
+                        <div class="col-6">
+                            <button class="btn btn-success btn-sm w-100" onclick="playAudiobook('{{ nft.token_id }}', '{{ nft.audiobook_title }}')">
+                                <i class="fas fa-play"></i> Listen Now
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <button class="btn btn-info btn-sm w-100" onclick="downloadAudiobook('{{ nft.token_id }}')">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-2">
+                        <div class="col-6">
+                            <button class="btn btn-outline-warning btn-sm w-100" onclick="shareNFT('{{ nft.token_id }}')">
+                                <i class="fas fa-share"></i> Share
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <button class="btn btn-outline-secondary btn-sm w-100" onclick="sellNFT('{{ nft.token_id }}')">
+                                <i class="fas fa-dollar-sign"></i> Sell
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- NFT Details -->
+                    <div class="text-center mt-3">
+                        <small class="text-muted">
+                            Token ID: #{{ nft.token_id }}<br>
+                            Minted: {{ nft.minted_at or 'Recently' }}
+                        </small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        {% else %}
+        <!-- Empty State -->
+        <div class="row">
+            <div class="col-12">
+                <div class="nft-card text-center">
+                    <i class="fas fa-music fa-4x text-muted mb-4"></i>
+                    <h3>No Audiobook NFTs Yet</h3>
+                    <p class="text-muted mb-4">Start building your collection by creating or purchasing audiobook NFTs</p>
+                    
+                    <div class="row justify-content-center">
+                        <div class="col-md-6">
+                            <a href="{{ url_for('audiobook_studio') }}" class="btn btn-primary btn-lg w-100 mb-3">
+                                <i class="fas fa-plus"></i> Create Your First Audiobook NFT
+                            </a>
+                        </div>
+                        <div class="col-md-6">
+                            <a href="{{ url_for('audiobook_nft_marketplace') }}" class="btn btn-success btn-lg w-100">
+                                <i class="fas fa-shopping-cart"></i> Browse Marketplace
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Navigation -->
+        <div class="text-center mt-5">
+            <div class="row">
+                <div class="col-md-4">
+                    <a href="{{ url_for('audiobook_studio') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-plus"></i> Create New NFT
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="{{ url_for('audiobook_nft_marketplace') }}" class="btn btn-info btn-lg">
+                        <i class="fas fa-store"></i> NFT Marketplace
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="{{ url_for('public_nft_collections') }}" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-layer-group"></i> All Collections
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function playAudiobook(tokenId, title) {
+            alert(`🎵 Now playing: "${title}"\n\nToken ID: #${tokenId}\n\n[Audio player would open here with full audiobook access]`);
+            
+            // Simulate play count increment
+            setTimeout(() => {
+                console.log(`📊 Play count incremented for ${tokenId}`);
+            }, 1000);
+        }
+        
+        function downloadAudiobook(tokenId) {
+            if (confirm('Download high-quality audiobook file?')) {
+                alert(`⬇️ Downloading audiobook #${tokenId}\n\nFile format: MP3 (320kbps)\nSize: ~150MB\n\n[Download would start here]`);
+            }
+        }
+        
+        function shareNFT(tokenId) {
+            const shareUrl = `${window.location.origin}/nft/${tokenId}`;
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Check out my Genesis Audiobook NFT!',
+                    url: shareUrl
+                });
+            } else {
+                navigator.clipboard.writeText(shareUrl);
+                alert('📋 NFT link copied to clipboard!');
+            }
+        }
+        
+        function sellNFT(tokenId) {
+            const price = prompt('Enter selling price in USD:');
+            if (price && parseFloat(price) > 0) {
+                alert(`💰 Listing NFT #${tokenId} for sale at $${price}\n\n[Would open marketplace listing interface]`);
+            }
+        }
+        
+        // Auto-update play counts and statistics
+        setInterval(() => {
+            console.log('🔄 Refreshing NFT statistics...');
+        }, 60000);
+    </script>
+</body>
+</html>

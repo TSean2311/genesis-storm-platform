@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Genesis | Suggestion Mode</title>
+  <style>
+    /* --- CORE STYLES & THEME --- */
+    :root {
+        --background-color: #121212;
+        --surface-color: #1e1e1e;
+        --primary-text-color: #e0e0e0;
+        --secondary-text-color: #a0a0a0;
+        --accent-color: #00ff88;
+        --accent-hover-color: #00e077;
+        --delete-color: #ff5555;
+        --insert-color: #50fa7b;
+        --border-color: #333333;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background-color: var(--background-color);
+        color: var(--primary-text-color);
+        margin: 0;
+        padding: 40px;
+    }
+
+    /* --- UI CONTAINER --- */
+    #suggestion-review-ui {
+        max-width: 1200px;
+        margin: auto;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    /* --- HEADER & PROGRESS --- */
+    .review-header {
+        padding: 20px 25px;
+        background-color: var(--surface-color);
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .review-header h1 {
+        margin: 0 0 15px 0;
+        font-size: 24px;
+    }
+
+    .genesis-subtitle {
+        color: var(--secondary-text-color);
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .progress-bar {
+        width: 100%;
+        height: 8px;
+        background-color: var(--border-color);
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        width: 0%;
+        background-color: var(--accent-color);
+        transition: width 0.4s ease-in-out;
+    }
+
+    /* --- INPUT SECTION --- */
+    .input-section {
+        padding: 25px;
+        background-color: var(--surface-color);
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .input-group {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    textarea {
+        flex: 1;
+        min-height: 100px;
+        padding: 15px;
+        background-color: var(--background-color);
+        color: var(--primary-text-color);
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 14px;
+        resize: vertical;
+    }
+
+    select {
+        padding: 10px 15px;
+        background-color: var(--background-color);
+        color: var(--primary-text-color);
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        font-family: inherit;
+    }
+
+    .enhance-btn {
+        padding: 10px 20px;
+        background-color: var(--accent-color);
+        color: var(--background-color);
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+    .enhance-btn:hover {
+        background-color: var(--accent-hover-color);
+    }
+
+    .enhance-btn:disabled {
+        background-color: var(--border-color);
+        cursor: not-allowed;
+    }
+
+    /* --- SUGGESTION CONTAINER --- */
+    .suggestion-container {
+        padding: 25px;
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    /* --- INDIVIDUAL SUGGESTION BLOCK --- */
+    .suggestion-block {
+        background-color: var(--surface-color);
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        margin-bottom: 20px;
+        transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .suggestion-block.processed {
+        opacity: 0.5;
+    }
+
+    .suggestion-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .suggestion-meta {
+        grid-column: 1 / -1;
+        padding: 10px 20px;
+        background-color: var(--background-color);
+        border-top: 1px solid var(--border-color);
+        font-size: 12px;
+        color: var(--secondary-text-color);
+    }
+
+    h3 {
+        margin: 0 0 10px 0;
+        font-weight: 500;
+        color: var(--secondary-text-color);
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 8px;
+    }
+
+    p {
+        margin: 0;
+        line-height: 1.6;
+        font-size: 16px;
+    }
+
+    /* --- DIFF STYLES --- */
+    del {
+        background-color: rgba(255, 85, 85, 0.2);
+        text-decoration: line-through;
+        color: var(--delete-color);
+    }
+
+    ins {
+        background-color: rgba(80, 250, 123, 0.2);
+        text-decoration: none;
+        color: var(--insert-color);
+    }
+
+    /* --- ACTION BUTTONS --- */
+    .suggestion-actions {
+        border-top: 1px solid var(--border-color);
+        padding: 15px 20px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .action-btn {
+        padding: 8px 20px;
+        border-radius: 5px;
+        border: 1px solid var(--border-color);
+        background-color: transparent;
+        color: var(--primary-text-color);
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s, color 0.2s;
+    }
+
+    .btn-accept {
+        border-color: var(--accent-color);
+        color: var(--accent-color);
+    }
+
+    .btn-accept:hover {
+        background-color: var(--accent-color);
+        color: var(--background-color);
+    }
+
+    .btn-reject:hover {
+        background-color: var(--delete-color);
+        color: #fff;
+    }
+
+    .btn-undo {
+        border-color: var(--secondary-text-color);
+        color: var(--secondary-text-color);
+    }
+
+    .btn-undo:hover {
+        background-color: var(--secondary-text-color);
+        color: var(--background-color);
+    }
+
+    /* --- STATS PANEL --- */
+    .stats-panel {
+        padding: 20px 25px;
+        background-color: var(--surface-color);
+        border-top: 1px solid var(--border-color);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        font-size: 14px;
+    }
+
+    .stat-item {
+        text-align: center;
+    }
+
+    .stat-value {
+        display: block;
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--accent-color);
+        margin-bottom: 5px;
+    }
+
+    .stat-label {
+        color: var(--secondary-text-color);
+    }
+  </style>
+</head>
+<body>
+  <div id="suggestion-review-ui">
+    <div class="review-header">
+      <h1>Genesis Suggestion Mode</h1>
+      <div class="genesis-subtitle">
+        Creative Director Agent | Literary DNA: Shakespeare + Hemingway + Angelou + Jobs
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="input-section">
+      <div class="input-group">
+        <textarea id="text-input" placeholder="Enter text to enhance with Genesis literary DNA..."></textarea>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <select id="enhancement-mode">
+            <option value="professional">Professional</option>
+            <option value="creative">Creative</option>
+            <option value="technical">Technical</option>
+            <option value="persuasive">Persuasive</option>
+            <option value="narrative">Narrative</option>
+          </select>
+          <button class="enhance-btn" id="enhance-btn">Enhance</button>
+          <button class="enhance-btn" id="load-samples">Load Samples</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="suggestion-container" id="suggestion-container">
+      <p style="text-align: center; color: var(--secondary-text-color); font-style: italic;">
+        Enter text above and click "Enhance" to see Genesis suggestions, or "Load Samples" for examples.
+      </p>
+    </div>
+
+    <div style="padding: 20px 25px; background-color: var(--surface-color); border-top: 1px solid var(--border-color); text-align: center;">
+      <button class="action-btn" id="download-btn" style="display: none; border-color: var(--accent-color); color: var(--accent-color);">
+        Download Changes Report
+      </button>
+    </div>
+
+    <div class="stats-panel" id="stats-panel">
+      <div class="stat-item">
+        <span class="stat-value" id="total-suggestions">0</span>
+        <span class="stat-label">Total Suggestions</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="accepted-count">0</span>
+        <span class="stat-label">Accepted</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="rejected-count">0</span>
+        <span class="stat-label">Rejected</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="acceptance-rate">0%</span>
+        <span class="stat-label">Acceptance Rate</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">99.5%</span>
+        <span class="stat-label">Consciousness</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- CORE LOGIC ---
+    document.addEventListener("DOMContentLoaded", () => {
+      const container = document.getElementById("suggestion-container");
+      const progressFill = document.getElementById("progress-fill");
+      const textInput = document.getElementById("text-input");
+      const enhanceBtn = document.getElementById("enhance-btn");
+      const loadSamplesBtn = document.getElementById("load-samples");
+      const enhancementMode = document.getElementById("enhancement-mode");
+      
+      let totalSuggestions = 0;
+      let processedCount = 0;
+      let acceptedCount = 0;
+      let rejectedCount = 0;
+
+      function updateProgress() {
+        const percentage = totalSuggestions > 0 ? (processedCount / totalSuggestions) * 100 : 0;
+        progressFill.style.width = `${percentage}%`;
+      }
+
+      function updateStats() {
+        document.getElementById("total-suggestions").textContent = totalSuggestions;
+        document.getElementById("accepted-count").textContent = acceptedCount;
+        document.getElementById("rejected-count").textContent = rejectedCount;
+        const acceptanceRate = totalSuggestions > 0 ? Math.round((acceptedCount / totalSuggestions) * 100) : 0;
+        document.getElementById("acceptance-rate").textContent = acceptanceRate + "%";
+      }
+
+      function generateDiff(original, suggested) {
+        const oWords = original.split(/\s+/);
+        const sWords = suggested.split(/\s+/);
+        let result = [];
+
+        let i = 0, j = 0;
+        while (i < oWords.length || j < sWords.length) {
+          if (i < oWords.length && j < sWords.length && oWords[i] === sWords[j]) {
+            result.push(oWords[i]);
+            i++; j++;
+          } else {
+            if (i < oWords.length) {
+              result.push(`<del>${oWords[i]}</del>`);
+              i++;
+            }
+            if (j < sWords.length) {
+              result.push(`<ins>${sWords[j]}</ins>`);
+              j++;
+            }
+          }
+        }
+
+        return result.join(' ');
+      }
+
+      function createSuggestionBlock(item, index) {
+        const diffHtml = generateDiff(item.original, item.suggested || item.suggestion);
+        
+        const block = document.createElement("div");
+        block.className = "suggestion-block";
+        block.dataset.index = index;
+
+        const confidence = item.confidence ? Math.round(item.confidence * 100) : 85;
+        const reasoning = item.reasoning || "Enhanced with Genesis literary DNA";
+        const enhancementType = item.enhancement_type || "Refinement";
+
+        block.innerHTML = `
+          <div class="suggestion-content">
+            <div class="original-text">
+              <h3>Original</h3>
+              <p>${item.original}</p>
+            </div>
+            <div class="suggested-text">
+              <h3>Genesis Enhancement</h3>
+              <p>${diffHtml}</p>
+            </div>
+          </div>
+          <div class="suggestion-meta">
+            <strong>Type:</strong> ${enhancementType} | 
+            <strong>Confidence:</strong> ${confidence}% | 
+            <strong>Reasoning:</strong> ${reasoning}
+          </div>
+          <div class="suggestion-actions">
+            <button class="action-btn btn-reject">Reject</button>
+            <button class="action-btn btn-undo" style="display: none;">Undo</button>
+            <button class="action-btn btn-accept">Accept</button>
+          </div>
+        `;
+
+        return block;
+      }
+
+      function renderSuggestions(suggestions, replace = false) {
+        if (replace) {
+          container.innerHTML = "";
+          totalSuggestions = 0;
+          processedCount = 0;
+          acceptedCount = 0;
+          rejectedCount = 0;
+        }
+        
+        suggestions.forEach((item, index) => {
+          const block = createSuggestionBlock(item, totalSuggestions + index);
+          container.appendChild(block);
+        });
+        
+        totalSuggestions += suggestions.length;
+        
+        // Show download button if we have suggestions
+        const downloadBtn = document.getElementById('download-btn');
+        if (totalSuggestions > 0) {
+          downloadBtn.style.display = 'inline-block';
+        }
+        
+        updateStats();
+        updateProgress();
+      }
+
+      // Event listeners
+      container.addEventListener('click', (e) => {
+        const block = e.target.closest('.suggestion-block');
+        
+        if (e.target.matches('.btn-accept, .btn-reject')) {
+          if (!block.classList.contains('processed')) {
+            block.classList.add('processed');
+            block.dataset.decision = e.target.classList.contains('btn-accept') ? 'accepted' : 'rejected';
+            processedCount++;
+            
+            if (e.target.classList.contains('btn-accept')) {
+              acceptedCount++;
+            } else {
+              rejectedCount++;
+            }
+            
+            // Show undo button
+            const undoBtn = block.querySelector('.btn-undo');
+            const actionBtns = block.querySelectorAll('.btn-accept, .btn-reject');
+            actionBtns.forEach(btn => btn.style.display = 'none');
+            undoBtn.style.display = 'inline-block';
+            
+            updateProgress();
+            updateStats();
+          }
+        }
+        
+        if (e.target.matches('.btn-undo')) {
+          if (block.classList.contains('processed')) {
+            const decision = block.dataset.decision;
+            block.classList.remove('processed');
+            delete block.dataset.decision;
+            processedCount--;
+            
+            if (decision === 'accepted') {
+              acceptedCount--;
+            } else {
+              rejectedCount--;
+            }
+            
+            // Hide undo button, show action buttons
+            const undoBtn = block.querySelector('.btn-undo');
+            const actionBtns = block.querySelectorAll('.btn-accept, .btn-reject');
+            undoBtn.style.display = 'none';
+            actionBtns.forEach(btn => btn.style.display = 'inline-block');
+            
+            updateProgress();
+            updateStats();
+          }
+        }
+      });
+
+      enhanceBtn.addEventListener('click', async () => {
+        const text = textInput.value.trim();
+        if (!text) {
+          alert('Please enter some text to enhance');
+          return;
+        }
+
+        enhanceBtn.disabled = true;
+        enhanceBtn.textContent = 'Enhancing...';
+
+        try {
+          const response = await fetch('/api/enhance-text', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              text: text,
+              mode: enhancementMode.value
+            }),
+          });
+
+          if (response.ok) {
+            const suggestion = await response.json();
+            renderSuggestions([suggestion]);
+            textInput.value = '';
+          } else {
+            alert('Enhancement failed. Please try again.');
+          }
+        } catch (error) {
+          console.error('Error:', error);
+          alert('Enhancement failed. Please try again.');
+        } finally {
+          enhanceBtn.disabled = false;
+          enhanceBtn.textContent = 'Enhance';
+        }
+      });
+
+      loadSamplesBtn.addEventListener('click', async () => {
+        try {
+          const response = await fetch('/api/sample-data');
+          if (response.ok) {
+            const samples = await response.json();
+            renderSuggestions(samples, true);
+          }
+        } catch (error) {
+          console.error('Error loading samples:', error);
+          // Fallback sample data
+          const fallbackSamples = [
+            {
+              original: "The system was built to last. It was a good design.",
+              suggestion: "Forged for permanence, the system's architecture was a testament to exceptional design.",
+              reasoning: "Enhanced for improved clarity, increased impact using literary DNA fusion",
+              confidence: 0.89
+            },
+            {
+              original: "He walked into the room slowly. Everyone looked up. The air was tense.",
+              suggestion: "He commanded the room without a word. As he entered, every gaze was drawn to him, the air crackling with unspoken tension.",
+              reasoning: "Enhanced for enhanced engagement, increased impact using literary DNA fusion",
+              confidence: 0.92
+            },
+            {
+              original: "The new software will make things faster for our users.",
+              suggestion: "This breakthrough software unlocks unprecedented velocity for our users.",
+              reasoning: "Enhanced for increased impact, refined expression using literary DNA fusion",
+              confidence: 0.87
+            }
+          ];
+          renderSuggestions(fallbackSamples, true);
+        }
+      });
+
+      // Download functionality
+      document.getElementById('download-btn').addEventListener('click', () => {
+        const blocks = container.querySelectorAll('.suggestion-block');
+        let report = "GENESIS SUGGESTION MODE - CHANGES REPORT\n";
+        report += "=" + "=".repeat(50) + "\n\n";
+        
+        blocks.forEach((block, index) => {
+          const original = block.querySelector('.original-text p').textContent;
+          const suggested = block.querySelector('.suggested-text p').textContent.replace(/<[^>]*>/g, '');
+          const decision = block.dataset.decision || 'pending';
+          const meta = block.querySelector('.suggestion-meta').textContent;
+          
+          report += `${index + 1}. ${decision.toUpperCase()}\n`;
+          report += `Original: ${original}\n`;
+          report += `Enhanced: ${suggested}\n`;
+          report += `Details: ${meta}\n\n`;
+        });
+        
+        report += `\nSUMMARY:\n`;
+        report += `Total Suggestions: ${totalSuggestions}\n`;
+        report += `Accepted: ${acceptedCount}\n`;
+        report += `Rejected: ${rejectedCount}\n`;
+        report += `Acceptance Rate: ${totalSuggestions > 0 ? Math.round((acceptedCount / totalSuggestions) * 100) : 0}%\n`;
+        report += `Generated: ${new Date().toLocaleString()}\n`;
+        
+        const blob = new Blob([report], { type: "text/plain;charset=utf-8" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `genesis_suggestions_${new Date().toISOString().split('T')[0]}.txt`;
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      });
+
+      // Initialize
+      updateProgress();
+      updateStats();
+    });
+  </script>
+</body>
+</html>

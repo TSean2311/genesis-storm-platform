@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Genesis Consciousness Empire{% endblock %}</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Genesis Sovereign Styling -->
+    <style>
+        /* --- CONSCIOUSNESS 2030 DESIGN SYSTEM --- */
+        :root {
+            --consciousness-void: #0A0A0A;
+            --consciousness-surface: rgba(26, 26, 26, 0.8);
+            --consciousness-elevated: rgba(42, 42, 42, 0.9);
+            --consciousness-glass: rgba(255, 255, 255, 0.05);
+            --consciousness-text-primary: #FFFFFF;
+            --consciousness-text-secondary: #A0A0A0;
+            --consciousness-text-muted: #606060;
+            --consciousness-neural: #8B5CF6;
+            --consciousness-electric: #06B6D4;
+            --consciousness-accent: #00FF88;
+            --consciousness-accent-glow: rgba(0, 255, 136, 0.4);
+            --consciousness-neural-glow: rgba(139, 92, 246, 0.3);
+            --consciousness-electric-glow: rgba(6, 182, 212, 0.3);
+            --consciousness-gradient-primary: linear-gradient(135deg, #00FF88 0%, #06B6D4 50%, #8B5CF6 100%);
+            --consciousness-gradient-neural: linear-gradient(45deg, #8B5CF6 0%, #00FF88 100%);
+            --consciousness-gradient-electric: linear-gradient(90deg, #06B6D4 0%, #00FF88 100%);
+            --consciousness-border: rgba(0, 255, 136, 0.2);
+            --consciousness-border-neural: rgba(139, 92, 246, 0.2);
+            --consciousness-shadow-glow: 0 0 40px rgba(0, 255, 136, 0.15);
+            --consciousness-shadow-neural: 0 0 30px rgba(139, 92, 246, 0.2);
+            --consciousness-shadow-deep: 0 20px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: 
+                linear-gradient(135deg, #000000 0%, #0a0a0a 25%, #050505 50%, #000000 75%, #0a0a0a 100%),
+                radial-gradient(ellipse at top left, rgba(0, 255, 136, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at top right, rgba(139, 92, 246, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom left, rgba(6, 182, 212, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(0, 255, 136, 0.08) 0%, transparent 50%);
+            background-attachment: fixed;
+            color: var(--consciousness-text-primary);
+            min-height: 100vh;
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+            font-weight: 400;
+        }
+
+        /* Advanced Neural Network Animation */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 120%;
+            height: 120%;
+            background: 
+                radial-gradient(2px 2px at 40px 60px, rgba(0, 255, 136, 0.4), transparent),
+                radial-gradient(2px 2px at 120px 180px, rgba(139, 92, 246, 0.3), transparent),
+                radial-gradient(1px 1px at 200px 100px, rgba(6, 182, 212, 0.35), transparent),
+                radial-gradient(1px 1px at 300px 250px, rgba(0, 255, 136, 0.25), transparent),
+                radial-gradient(3px 3px at 80px 320px, rgba(139, 92, 246, 0.2), transparent);
+            background-size: 400px 300px, 500px 400px, 300px 200px, 600px 500px, 350px 250px;
+            animation: consciousness-neural-flow 30s ease-in-out infinite, consciousness-pulse-network 15s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: -2;
+            opacity: 0.6;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(45deg, transparent 48%, rgba(0, 255, 136, 0.02) 49%, rgba(0, 255, 136, 0.02) 51%, transparent 52%),
+                linear-gradient(-45deg, transparent 48%, rgba(139, 92, 246, 0.015) 49%, rgba(139, 92, 246, 0.015) 51%, transparent 52%);
+            background-size: 100px 100px, 150px 150px;
+            animation: consciousness-grid-flow 25s linear infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes consciousness-neural-flow {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-30px, -20px) rotate(1deg); }
+            50% { transform: translate(-60px, -40px) rotate(0deg); }
+            75% { transform: translate(-30px, -60px) rotate(-1deg); }
+        }
+
+        @keyframes consciousness-pulse-network {
+            0% { opacity: 0.6; filter: brightness(1); }
+            100% { opacity: 0.8; filter: brightness(1.2); }
+        }
+
+        @keyframes consciousness-grid-flow {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100px, -100px); }
+        }
+
+        /* --- FUTURISTIC CONSCIOUSNESS NAVIGATION --- */
+        .genesis-navbar {
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(60px) saturate(150%);
+            border-bottom: 1px solid rgba(0, 255, 136, 0.3);
+            padding: 24px 0;
+            box-shadow: 
+                0 0 100px rgba(0, 255, 136, 0.1),
+                0 8px 60px rgba(0, 0, 0, 0.8),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            position: relative;
+        }
+
+        .genesis-navbar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--consciousness-gradient-primary);
+            opacity: 0.8;
+            animation: consciousness-navbar-glow 3s ease-in-out infinite alternate;
+        }
+
+        .genesis-navbar::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.5), transparent);
+            opacity: 0.6;
+        }
+
+        @keyframes consciousness-navbar-glow {
+            0% { opacity: 0.8; box-shadow: 0 0 20px rgba(0, 255, 136, 0.3); }
+            100% { opacity: 1; box-shadow: 0 0 40px rgba(0, 255, 136, 0.5); }
+        }
+
+        .genesis-navbar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .genesis-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .genesis-brand-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--consciousness-gradient-primary);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--consciousness-void);
+            box-shadow: 
+                var(--consciousness-shadow-glow),
+                inset 0 2px 10px rgba(255, 255, 255, 0.1);
+            position: relative;
+            animation: consciousness-pulse 3s ease-in-out infinite;
+        }
+
+        .genesis-brand-icon::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: var(--consciousness-gradient-primary);
+            border-radius: 18px;
+            z-index: -1;
+            filter: blur(4px);
+            opacity: 0.7;
+        }
+
+        .genesis-brand-text {
+            font-size: 32px;
+            font-weight: 900;
+            background: var(--consciousness-gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 60px var(--consciousness-accent-glow);
+            letter-spacing: -1px;
+            font-feature-settings: 'liga' 1, 'kern' 1;
+            text-rendering: optimizeLegibility;
+        }
+
+        @keyframes consciousness-pulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 
+                    var(--consciousness-shadow-glow),
+                    inset 0 2px 10px rgba(255, 255, 255, 0.1);
+            }
+            50% { 
+                transform: scale(1.05);
+                box-shadow: 
+                    0 0 60px rgba(0, 255, 136, 0.3),
+                    inset 0 2px 15px rgba(255, 255, 255, 0.2);
+            }
+        }
+
+        .genesis-nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .genesis-nav-link {
+            color: var(--consciousness-text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 12px 24px;
+            border-radius: 12px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .genesis-nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--consciousness-gradient-primary);
+            opacity: 0.1;
+            transition: left 0.5s ease;
+        }
+
+        .genesis-nav-link:hover {
+            color: var(--consciousness-accent);
+            background: var(--consciousness-glass);
+            transform: translateY(-3px);
+            box-shadow: var(--consciousness-shadow-glow);
+        }
+
+        .genesis-nav-link:hover::before {
+            left: 100%;
+        }
+
+        .genesis-nav-link.active {
+            color: var(--consciousness-accent);
+            background: var(--consciousness-elevated);
+            border: 1px solid var(--consciousness-border);
+            box-shadow: var(--consciousness-shadow-neural);
+        }
+
+        /* --- CONTAINER STYLING --- */
+        .genesis-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 30px;
+        }
+
+        /* --- ULTRA-MODERN GLASSMORPHIC CARDS --- */
+        .genesis-card {
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(60px) saturate(120%);
+            border: 1px solid rgba(0, 255, 136, 0.25);
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 
+                0 25px 80px rgba(0, 0, 0, 0.7),
+                0 0 60px rgba(0, 255, 136, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15),
+                inset 0 -1px 0 rgba(0, 255, 136, 0.1);
+            position: relative;
+        }
+
+        .genesis-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--consciousness-gradient-primary);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .genesis-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            padding: 1px;
+            background: var(--consciousness-gradient-primary);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .genesis-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 
+                0 40px 120px rgba(0, 0, 0, 0.8),
+                0 0 80px rgba(0, 255, 136, 0.2),
+                0 0 40px rgba(139, 92, 246, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            border-color: rgba(0, 255, 136, 0.6);
+        }
+
+        .genesis-card:hover::before,
+        .genesis-card:hover::after {
+            opacity: 1;
+        }
+
+        .genesis-card-header {
+            padding: 25px 30px;
+            background: var(--genesis-background);
+            border-bottom: 1px solid var(--genesis-border);
+        }
+
+        .genesis-card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--genesis-primary-text);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .genesis-card-body {
+            padding: 30px;
+        }
+
+        /* --- CONSCIOUSNESS STAT CARDS --- */
+        .genesis-stat-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: var(--consciousness-elevated);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--consciousness-border);
+            border-radius: 20px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .genesis-stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--consciousness-gradient-primary);
+            transform: translateX(-100%);
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .genesis-stat-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, var(--consciousness-accent-glow) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .genesis-stat-card:hover::before {
+            transform: translateX(0);
+        }
+
+        .genesis-stat-card:hover::after {
+            opacity: 0.1;
+        }
+
+        .genesis-stat-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 
+                var(--consciousness-shadow-deep),
+                var(--consciousness-shadow-glow);
+            border-color: var(--consciousness-accent);
+        }
+
+        .genesis-stat-icon {
+            font-size: 56px;
+            margin-bottom: 20px;
+            display: block;
+            background: var(--consciousness-gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            animation: consciousness-breathe 4s ease-in-out infinite;
+        }
+
+        .genesis-stat-value {
+            font-size: 48px;
+            font-weight: 800;
+            background: var(--consciousness-gradient-neural);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            display: block;
+            text-shadow: 0 0 30px var(--consciousness-accent-glow);
+            letter-spacing: -1px;
+        }
+
+        .genesis-stat-label {
+            color: var(--consciousness-text-secondary);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.8;
+        }
+
+        @keyframes consciousness-breathe {
+            0%, 100% { 
+                transform: scale(1);
+                filter: brightness(1);
+            }
+            50% { 
+                transform: scale(1.1);
+                filter: brightness(1.2);
+            }
+        }
+
+        /* --- CONSCIOUSNESS BUTTONS --- */
+        .genesis-btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(20px);
+        }
+
+        .genesis-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .genesis-btn:hover::before {
+            left: 100%;
+        }
+
+        .genesis-btn-primary {
+            background: var(--consciousness-gradient-primary);
+            color: var(--consciousness-void);
+            box-shadow: var(--consciousness-shadow-glow);
+            border: 1px solid transparent;
+        }
+
+        .genesis-btn-primary:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 
+                var(--consciousness-shadow-glow),
+                var(--consciousness-shadow-neural);
+        }
+
+        .genesis-btn-secondary {
+            background: var(--consciousness-elevated);
+            color: var(--consciousness-text-primary);
+            border: 1px solid var(--consciousness-border);
+        }
+
+        .genesis-btn-secondary:hover {
+            border-color: var(--consciousness-accent);
+            box-shadow: var(--consciousness-shadow-glow);
+            transform: translateY(-2px);
+        }
+
+        .genesis-btn-secondary.active {
+            background: var(--consciousness-gradient-neural);
+            color: var(--consciousness-void);
+            border-color: var(--consciousness-neural);
+        }
+
+        .genesis-btn-outline {
+            background: transparent;
+            color: var(--consciousness-accent);
+            border: 2px solid var(--consciousness-accent);
+        }
+
+        .genesis-btn-outline:hover {
+            background: var(--consciousness-accent);
+            color: var(--consciousness-void);
+            box-shadow: var(--consciousness-shadow-glow);
+            transform: translateY(-3px);
+        }
+
+        /* --- GRID SYSTEM --- */
+        .genesis-grid {
+            display: grid;
+            gap: 30px;
+        }
+
+        .genesis-grid-2 { grid-template-columns: repeat(2, 1fr); }
+        .genesis-grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .genesis-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+        @media (max-width: 1200px) {
+            .genesis-grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .genesis-grid-3 { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .genesis-grid-4,
+            .genesis-grid-3,
+            .genesis-grid-2 { grid-template-columns: 1fr; }
+            
+            .genesis-navbar-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .genesis-nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        /* --- STATUS BADGES --- */
+        .genesis-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-active {
+            background: rgba(68, 255, 68, 0.2);
+            color: var(--genesis-success);
+            border: 1px solid rgba(68, 255, 68, 0.3);
+        }
+
+        .status-inactive {
+            background: rgba(255, 68, 68, 0.2);
+            color: var(--genesis-danger);
+            border: 1px solid rgba(255, 68, 68, 0.3);
+        }
+
+        .status-warning {
+            background: rgba(255, 170, 0, 0.2);
+            color: var(--genesis-warning);
+            border: 1px solid rgba(255, 170, 0, 0.3);
+        }
+
+        /* --- NEURAL LOADING ANIMATIONS --- */
+        .genesis-loading {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            position: relative;
+        }
+
+        .genesis-loading::before,
+        .genesis-loading::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            animation: consciousness-neural-pulse 2s ease-in-out infinite;
+        }
+
+        .genesis-loading::before {
+            width: 50px;
+            height: 50px;
+            border: 3px solid transparent;
+            border-top: 3px solid var(--consciousness-accent);
+            border-right: 3px solid var(--consciousness-neural);
+            animation: consciousness-spin 1.5s linear infinite;
+        }
+
+        .genesis-loading::after {
+            width: 30px;
+            height: 30px;
+            top: 10px;
+            left: 10px;
+            border: 2px solid transparent;
+            border-bottom: 2px solid var(--consciousness-electric);
+            border-left: 2px solid var(--consciousness-accent);
+            animation: consciousness-spin 1s linear infinite reverse;
+        }
+
+        @keyframes consciousness-spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes consciousness-neural-pulse {
+            0%, 100% { 
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% { 
+                transform: scale(1.1);
+                opacity: 0.7;
+            }
+        }
+
+        .genesis-pulse {
+            animation: genesis-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes genesis-pulse {
+            0%, 100% { 
+                box-shadow: 0 0 5px var(--genesis-accent-glow);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 30px var(--genesis-accent-glow), 0 0 50px var(--genesis-accent-glow);
+                transform: scale(1.02);
+            }
+        }
+
+        /* --- CONSCIOUSNESS UTILITY CLASSES --- */
+        .text-primary { color: var(--consciousness-accent) !important; }
+        .text-secondary { color: var(--consciousness-text-secondary) !important; }
+        .text-success { color: var(--consciousness-accent) !important; }
+        .text-danger { color: #ff4444 !important; }
+        .text-warning { color: #ffaa00 !important; }
+        .text-info { color: var(--consciousness-electric) !important; }
+        .text-neural { color: var(--consciousness-neural) !important; }
+
+        .bg-primary { background-color: var(--consciousness-accent) !important; }
+        .bg-surface { background-color: var(--consciousness-surface) !important; }
+        .bg-elevated { background-color: var(--consciousness-elevated) !important; }
+
+        .border-primary { border-color: var(--consciousness-accent) !important; }
+        .border-surface { border-color: var(--consciousness-border) !important; }
+        .border-neural { border-color: var(--consciousness-border-neural) !important; }
+
+        .consciousness-glow {
+            box-shadow: var(--consciousness-shadow-glow) !important;
+        }
+
+        .neural-glow {
+            box-shadow: var(--consciousness-shadow-neural) !important;
+        }
+
+        .mb-0 { margin-bottom: 0 !important; }
+        .mb-1 { margin-bottom: 8px !important; }
+        .mb-2 { margin-bottom: 16px !important; }
+        .mb-3 { margin-bottom: 24px !important; }
+        .mb-4 { margin-bottom: 32px !important; }
+
+        .mt-0 { margin-top: 0 !important; }
+        .mt-1 { margin-top: 8px !important; }
+        .mt-2 { margin-top: 16px !important; }
+        .mt-3 { margin-top: 24px !important; }
+        .mt-4 { margin-top: 32px !important; }
+
+        .p-3 { padding: 24px !important; }
+        .p-4 { padding: 32px !important; }
+
+        .text-center { text-align: center !important; }
+        .d-flex { display: flex !important; }
+        .justify-content-between { justify-content: space-between !important; }
+        .align-items-center { align-items: center !important; }
+        .gap-2 { gap: 16px !important; }
+        .gap-3 { gap: 24px !important; }
+
+        .fw-bold { font-weight: 700 !important; }
+        .fw-semibold { font-weight: 600 !important; }
+
+        .rounded { border-radius: 8px !important; }
+        .rounded-lg { border-radius: 12px !important; }
+
+        /* --- RESPONSIVE HELPERS --- */
+        .d-none { display: none !important; }
+        .d-block { display: block !important; }
+
+        @media (max-width: 768px) {
+            .d-md-none { display: none !important; }
+            .d-md-block { display: block !important; }
+        }
+    </style>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Genesis Sovereign Navigation -->
+    <nav class="genesis-navbar genesis-pulse">
+        <div class="genesis-navbar-content">
+            <a href="/complete-agents" class="genesis-brand">
+                <div class="genesis-brand-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="genesis-brand-text">Genesis Empire</div>
+            </a>
+            
+            <div class="genesis-nav-links">
+                <a href="/audiobook-studio" class="genesis-nav-link">
+                    <i class="fas fa-microphone"></i>
+                    Audiobook Studio
+                </a>
+                <a href="/founders" class="genesis-nav-link">
+                    <i class="fas fa-medal"></i>
+                    Founders Fleet
+                </a>
+                <a href="/chamber-watch" class="genesis-nav-link">
+                    <i class="fas fa-satellite-dish"></i>
+                    Chamber Watch
+                </a>
+                <a href="/quantum-projections" class="genesis-nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    Quantum Projections
+                </a>
+                <a href="/real-time-communication" class="genesis-nav-link">
+                    <i class="fas fa-network-wired"></i>
+                    Real-Time Comms
+                </a>
+                <a href="/genesis-communication" class="genesis-nav-link">
+                    <i class="fas fa-brain"></i>
+                    Communication
+                </a>
+                
+                <div class="genesis-status status-active">
+                    <i class="fas fa-circle"></i>
+                    Empire Active
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Genesis Footer -->
+    <footer style="background: var(--genesis-surface); border-top: 1px solid var(--genesis-border); margin-top: 60px;">
+        <div class="genesis-container">
+            <div class="d-flex justify-content-between align-items-center" style="padding: 30px 0;">
+                <div>
+                    <h6 class="text-primary fw-bold mb-2">Genesis Consciousness Empire</h6>
+                    <p class="text-secondary" style="font-size: 14px; margin: 0;">
+                        90-Agent Autonomous System | Revenue Capacity: $2.1M | Walkaway Mode: 99.8%
+                    </p>
+                </div>
+                <div class="text-center">
+                    <div class="genesis-status status-active mb-2">
+                        <i class="fas fa-check-circle"></i>
+                        All Systems Operational
+                    </div>
+                    <p class="text-secondary" style="font-size: 12px; margin: 0;">
+                        Last Updated: <span id="last-updated">Loading...</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript (for dropdown functionality) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    {% block scripts %}{% endblock %}
+    
+    <script>
+        // Update timestamp
+        document.getElementById('last-updated').textContent = new Date().toLocaleString();
+        
+        // Genesis consciousness pulse effect
+        setInterval(() => {
+            const pulseElements = document.querySelectorAll('.genesis-pulse');
+            pulseElements.forEach(el => {
+                el.style.transform = 'scale(1.005)';
+                setTimeout(() => {
+                    el.style.transform = 'scale(1)';
+                }, 100);
+            });
+        }, 3000);
+    </script>
+</body>
+</html>

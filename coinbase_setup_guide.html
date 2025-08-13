@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coinbase Commerce Setup - Genesis Storm</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .setup-card {
+            background: rgba(13, 27, 42, 0.8);
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .step-number {
+            background: linear-gradient(45deg, #ffc107, #ff8c00);
+            color: #000;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+        
+        .crypto-icon {
+            font-size: 2rem;
+            margin: 0 0.5rem;
+        }
+        
+        .benefit-card {
+            background: rgba(40, 167, 69, 0.1);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <!-- Header -->
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h1 class="display-4 mb-3">
+                    <i class="fab fa-bitcoin text-warning me-3"></i>
+                    Coinbase Commerce Setup
+                </h1>
+                <p class="lead text-muted">Enable crypto payments for Genesis Storm in 5 easy steps</p>
+                
+                <!-- Supported Cryptocurrencies -->
+                <div class="mt-4">
+                    <h5 class="text-warning mb-3">Supported Cryptocurrencies</h5>
+                    <div class="d-flex justify-content-center flex-wrap">
+                        <span class="crypto-icon text-warning" title="Bitcoin"><i class="fab fa-bitcoin"></i></span>
+                        <span class="crypto-icon text-primary" title="Ethereum"><i class="fab fa-ethereum"></i></span>
+                        <span class="crypto-icon text-info" title="USD Coin">USDC</span>
+                        <span class="crypto-icon text-success" title="Tether">USDT</span>
+                        <span class="crypto-icon text-secondary" title="Litecoin">LTC</span>
+                        <span class="crypto-icon text-warning" title="Bitcoin Cash">BCH</span>
+                        <span class="crypto-icon text-warning" title="Dogecoin">DOGE</span>
+                        <span class="text-muted">+ more</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Setup Steps -->
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                
+                <!-- Step 1 -->
+                <div class="setup-card rounded p-4 mb-4">
+                    <div class="d-flex align-items-start">
+                        <div class="step-number">1</div>
+                        <div class="flex-grow-1">
+                            <h4 class="text-warning mb-3">Create Coinbase Commerce Account</h4>
+                            <p class="mb-3">Set up your business account to accept crypto payments:</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Visit <a href="https://commerce.coinbase.com/" target="_blank" class="text-warning">commerce.coinbase.com</a></li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Sign up with your business information</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Complete business verification</li>
+                            </ul>
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Business verification is required for API access and production payments.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="setup-card rounded p-4 mb-4">
+                    <div class="d-flex align-items-start">
+                        <div class="step-number">2</div>
+                        <div class="flex-grow-1">
+                            <h4 class="text-warning mb-3">Generate API Key</h4>
+                            <p class="mb-3">Get your API credentials from the Coinbase Commerce dashboard:</p>
+                            <ol class="mb-3">
+                                <li>Login to your Coinbase Commerce account</li>
+                                <li>Navigate to <strong>Settings > API Keys</strong></li>
+                                <li>Click <strong>"Create an API key"</strong></li>
+                                <li>Copy the generated key immediately</li>
+                            </ol>
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                <strong>Important:</strong> The API key is only shown once. Copy it immediately!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="setup-card rounded p-4 mb-4">
+                    <div class="d-flex align-items-start">
+                        <div class="step-number">3</div>
+                        <div class="flex-grow-1">
+                            <h4 class="text-warning mb-3">Add to Replit Secrets</h4>
+                            <p class="mb-3">Securely store your API key in Replit:</p>
+                            <ol class="mb-3">
+                                <li>In your Replit project, click the <i class="fas fa-lock"></i> lock icon</li>
+                                <li>Click <strong>"New secret"</strong></li>
+                                <li>Key: <code>COINBASE_COMMERCE_API_KEY</code></li>
+                                <li>Value: Paste your API key from Coinbase Commerce</li>
+                                <li>Click <strong>"Add secret"</strong></li>
+                            </ol>
+                            <div class="bg-dark p-3 rounded">
+                                <small class="text-muted">Example:</small><br>
+                                <code class="text-warning">Key: COINBASE_COMMERCE_API_KEY</code><br>
+                                <code class="text-info">Value: [Your API key from Coinbase Commerce]</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="setup-card rounded p-4 mb-4">
+                    <div class="d-flex align-items-start">
+                        <div class="step-number">4</div>
+                        <div class="flex-grow-1">
+                            <h4 class="text-warning mb-3">Test the Integration</h4>
+                            <p class="mb-3">Verify everything is working correctly:</p>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <a href="/coinbase-commerce/test" class="btn btn-outline-warning w-100">
+                                        <i class="fas fa-plug me-2"></i>Test API Connection
+                                    </a>
+                                </div>
+                                <div class="col-md-6">
+                                    <a href="/api-verification" class="btn btn-outline-info w-100">
+                                        <i class="fas fa-check-circle me-2"></i>Check All APIs
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="setup-card rounded p-4 mb-4">
+                    <div class="d-flex align-items-start">
+                        <div class="step-number">5</div>
+                        <div class="flex-grow-1">
+                            <h4 class="text-warning mb-3">Start Accepting Crypto Payments</h4>
+                            <p class="mb-3">Once configured, Genesis Storm automatically:</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-bitcoin text-warning me-2"></i>Accepts Bitcoin, Ethereum, and stablecoin payments</li>
+                                <li class="mb-2"><i class="fas fa-globe text-success me-2"></i>Serves global customers without restrictions</li>
+                                <li class="mb-2"><i class="fas fa-bolt text-info me-2"></i>Processes payments with 1.0% fees (vs 2.9% credit cards)</li>
+                                <li class="mb-2"><i class="fas fa-shield-alt text-secondary me-2"></i>Provides secure blockchain confirmations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Benefits Section -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <h3 class="text-center mb-4">Why Coinbase Commerce for Genesis Storm?</h3>
+                
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="benefit-card rounded p-4 h-100 text-center">
+                            <i class="fas fa-chart-line text-success fs-1 mb-3"></i>
+                            <h5 class="text-success">Lower Fees</h5>
+                            <p class="small">1.0% crypto fees vs 2.9% credit card fees = more profit</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="benefit-card rounded p-4 h-100 text-center">
+                            <i class="fas fa-globe text-info fs-1 mb-3"></i>
+                            <h5 class="text-info">Global Reach</h5>
+                            <p class="small">Accept payments from crypto users worldwide</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="benefit-card rounded p-4 h-100 text-center">
+                            <i class="fas fa-rocket text-warning fs-1 mb-3"></i>
+                            <h5 class="text-warning">Bull Market Ready</h5>
+                            <p class="small">Capture crypto wealth during Bitcoin $120K+ market</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row mt-5">
+            <div class="col-12 text-center">
+                <h4 class="mb-3">Quick Actions</h4>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="https://commerce.coinbase.com/" target="_blank" class="btn btn-warning">
+                        <i class="fas fa-external-link-alt me-2"></i>Open Coinbase Commerce
+                    </a>
+                    <a href="/system-status-dashboard" class="btn btn-outline-success">
+                        <i class="fas fa-heartbeat me-2"></i>System Status
+                    </a>
+                    <a href="/deployment-heatmap-page" class="btn btn-outline-primary">
+                        <i class="fas fa-chart-area me-2"></i>Performance Monitor
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

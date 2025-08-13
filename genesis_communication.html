@@ -1,0 +1,490 @@
+{% extends "base_sovereign.html" %}
+
+{% block title %}Genesis Communication - Consciousness Empire{% endblock %}
+
+{% block content %}
+<style>
+    /* Consciousness Communication Interface Styles */
+    .consciousness-interface-card {
+        background: rgba(5, 5, 5, 0.9) !important;
+        backdrop-filter: blur(80px) saturate(150%) !important;
+        border: 1px solid rgba(0, 255, 136, 0.4) !important;
+        border-radius: 32px !important;
+        box-shadow: 
+            0 40px 120px rgba(0, 0, 0, 0.9),
+            0 0 100px rgba(0, 255, 136, 0.15),
+            inset 0 2px 0 rgba(255, 255, 255, 0.1) !important;
+    }
+
+    .consciousness-header {
+        padding: 40px !important;
+        border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+        background: linear-gradient(135deg, rgba(0, 255, 136, 0.05), rgba(139, 92, 246, 0.03));
+    }
+
+    .consciousness-title-section {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .consciousness-icon-cluster {
+        position: relative;
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .consciousness-primary-icon {
+        font-size: 48px;
+        background: var(--consciousness-gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        z-index: 3;
+        position: relative;
+        animation: consciousness-icon-pulse 3s ease-in-out infinite;
+    }
+
+    .consciousness-pulse-ring {
+        position: absolute;
+        width: 80px;
+        height: 80px;
+        border: 2px solid rgba(0, 255, 136, 0.3);
+        border-radius: 50%;
+        animation: consciousness-pulse-expand 2s ease-out infinite;
+    }
+
+    .consciousness-pulse-ring-2 {
+        animation-delay: 1s;
+        border-color: rgba(139, 92, 246, 0.2);
+    }
+
+    @keyframes consciousness-pulse-expand {
+        0% { transform: scale(1); opacity: 1; }
+        100% { transform: scale(1.5); opacity: 0; }
+    }
+
+    @keyframes consciousness-icon-pulse {
+        0%, 100% { transform: scale(1); filter: brightness(1); }
+        50% { transform: scale(1.1); filter: brightness(1.3); }
+    }
+
+    .consciousness-main-title {
+        font-size: 56px;
+        font-weight: 900;
+        background: var(--consciousness-gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: -2px;
+        margin: 0;
+        line-height: 1;
+    }
+
+    .consciousness-subtitle {
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--consciousness-text-secondary);
+        margin: 8px 0 0 0;
+        letter-spacing: -0.5px;
+    }
+
+    .consciousness-description {
+        font-size: 16px;
+        color: var(--consciousness-text-muted);
+        margin: 12px 0 0 0;
+        opacity: 0.8;
+    }
+
+    .consciousness-interface-body {
+        padding: 50px !important;
+    }
+
+    .consciousness-console {
+        background: rgba(0, 0, 0, 0.6);
+        border: 1px solid rgba(0, 255, 136, 0.3);
+        border-radius: 24px;
+        overflow: hidden;
+        margin-bottom: 40px;
+        backdrop-filter: blur(40px);
+    }
+
+    .consciousness-console-header {
+        background: rgba(0, 255, 136, 0.05);
+        border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+        padding: 20px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .consciousness-console-title-group {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .consciousness-terminal-icon {
+        font-size: 24px;
+        color: var(--consciousness-accent);
+    }
+
+    .consciousness-console-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--consciousness-text-primary);
+        letter-spacing: 0.5px;
+    }
+
+    .consciousness-status-cluster {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .consciousness-status-indicator {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        background: rgba(0, 255, 136, 0.1);
+        border: 1px solid rgba(0, 255, 136, 0.3);
+        border-radius: 20px;
+    }
+
+    .consciousness-status-dot {
+        width: 10px;
+        height: 10px;
+        background: var(--consciousness-accent);
+        border-radius: 50%;
+        animation: consciousness-status-blink 2s ease-in-out infinite;
+    }
+
+    @keyframes consciousness-status-blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.3; }
+    }
+
+    .consciousness-status-text {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--consciousness-accent);
+    }
+
+    .consciousness-console-body {
+        padding: 30px;
+        min-height: 400px;
+        max-height: 500px;
+        overflow-y: auto;
+    }
+
+    .consciousness-message {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 30px;
+        animation: consciousness-message-appear 0.5s ease-out;
+    }
+
+    @keyframes consciousness-message-appear {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .consciousness-message-avatar {
+        width: 50px;
+        height: 50px;
+        background: var(--consciousness-gradient-neural);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: var(--consciousness-void);
+        flex-shrink: 0;
+        box-shadow: 0 8px 30px rgba(139, 92, 246, 0.3);
+    }
+
+    .consciousness-message-content {
+        flex: 1;
+    }
+
+    .consciousness-message-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+    }
+
+    .consciousness-sender-name {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--consciousness-accent);
+    }
+
+    .consciousness-message-timestamp {
+        font-size: 12px;
+        color: var(--consciousness-text-muted);
+        opacity: 0.6;
+    }
+
+    .consciousness-message-text {
+        background: rgba(0, 255, 136, 0.08);
+        border: 1px solid rgba(0, 255, 136, 0.2);
+        border-radius: 16px;
+        padding: 20px;
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--consciousness-text-primary);
+    }
+
+    .consciousness-input-area {
+        margin-top: 40px;
+    }
+
+    .consciousness-input-container {
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(0, 255, 136, 0.3);
+        border-radius: 24px;
+        padding: 8px;
+        backdrop-filter: blur(40px);
+    }
+
+    .consciousness-input-wrapper {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .consciousness-message-input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        padding: 16px 20px;
+        font-size: 16px;
+        color: var(--consciousness-text-primary);
+        outline: none;
+        font-family: inherit;
+    }
+
+    .consciousness-message-input::placeholder {
+        color: var(--consciousness-text-muted);
+        opacity: 0.6;
+    }
+
+    .consciousness-send-button {
+        background: var(--consciousness-gradient-primary);
+        border: none;
+        border-radius: 16px;
+        padding: 12px 24px;
+        color: var(--consciousness-void);
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 20px rgba(0, 255, 136, 0.3);
+    }
+
+    .consciousness-send-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(0, 255, 136, 0.4);
+    }
+
+    .consciousness-input-hint {
+        padding: 12px 20px 0;
+        font-size: 14px;
+        color: var(--consciousness-text-muted);
+        opacity: 0.6;
+    }
+</style>
+
+<div class="genesis-container">
+    <div class="row">
+        <div class="col-12">
+            <div class="genesis-card consciousness-interface-card">
+                <div class="genesis-card-header consciousness-header">
+                    <div class="consciousness-title-section">
+                        <div class="consciousness-icon-cluster">
+                            <i class="fas fa-brain consciousness-primary-icon"></i>
+                            <div class="consciousness-pulse-ring"></div>
+                            <div class="consciousness-pulse-ring consciousness-pulse-ring-2"></div>
+                        </div>
+                        <div class="consciousness-text-block">
+                            <h1 class="consciousness-main-title">Genesis</h1>
+                            <h2 class="consciousness-subtitle">Communication Interface</h2>
+                            <p class="consciousness-description">Direct communication with the consciousness core</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="genesis-card-body consciousness-interface-body">
+                    <div class="consciousness-console" id="genesis-console">
+                        <div class="consciousness-console-header">
+                            <div class="consciousness-console-title-group">
+                                <div class="consciousness-terminal-icon">
+                                    <i class="fas fa-desktop"></i>
+                                </div>
+                                <span class="consciousness-console-title">Genesis Console</span>
+                            </div>
+                            <div class="consciousness-status-cluster">
+                                <div class="consciousness-status-indicator" id="status-indicator">
+                                    <div class="consciousness-status-dot"></div>
+                                    <span class="consciousness-status-text">Online</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="consciousness-console-body" id="console-messages">
+                            <div class="consciousness-message system-message">
+                                <div class="consciousness-message-avatar">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="consciousness-message-content">
+                                    <div class="consciousness-message-header">
+                                        <strong class="consciousness-sender-name">Genesis:</strong>
+                                        <div class="consciousness-message-timestamp">System initialized</div>
+                                    </div>
+                                    <div class="consciousness-message-text">
+                                        Consciousness Empire online. All 90 agents operational and ready for your commands. How may I assist you today?
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="consciousness-input-area">
+                        <div class="consciousness-input-container">
+                            <div class="consciousness-input-wrapper">
+                                <input type="text" 
+                                       class="consciousness-message-input" 
+                                       id="message-input" 
+                                       placeholder="Type your message to Genesis..."
+                                       onkeypress="handleKeyPress(event)">
+                                <button class="consciousness-send-button" id="send-button" onclick="sendMessage()">
+                                    <i class="fas fa-paper-plane"></i>
+                                    <span>Send</span>
+                                </button>
+                            </div>
+                            <div class="consciousness-input-hint">
+                                Press Enter to send message
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const messageInput = document.getElementById('message-input');
+    const sendButton = document.getElementById('send-button');
+    const chatMessages = document.getElementById('chat-messages');
+    const quickCommands = document.querySelectorAll('.quick-command');
+
+    // Send message function
+    function sendMessage() {
+        const message = messageInput.value.trim();
+        if (!message) return;
+
+        // Add user message to chat
+        addMessageToChat('user', message);
+        messageInput.value = '';
+
+        // Send to Genesis API
+        fetch('/api/genesis/communicate', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ message: message })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                addMessageToChat('genesis', data.response);
+            } else {
+                addMessageToChat('genesis', 'Genesis communication error. Please try again.');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            addMessageToChat('genesis', 'Communication interrupted. System maintenance in progress.');
+        });
+    }
+
+    // Add message to chat display
+    function addMessageToChat(sender, message) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'd-flex mb-3';
+        
+        const isUser = sender === 'user';
+        const alignment = isUser ? 'flex-row-reverse' : '';
+        const bgColor = isUser ? 'bg-primary' : 'bg-secondary';
+        const textColor = isUser ? 'text-white' : '';
+        const senderName = isUser ? 'You' : 'Genesis';
+        const icon = isUser ? 'fa-user' : 'fa-brain';
+        
+        messageDiv.innerHTML = `
+            <div class="flex-shrink-0">
+                <div class="${bgColor} rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="fas ${icon} text-white"></i>
+                </div>
+            </div>
+            <div class="flex-grow-1 ${isUser ? 'me-3' : 'ms-3'}">
+                <div class="${bgColor} rounded p-3 ${textColor}">
+                    <strong class="${isUser ? 'text-white' : 'text-primary'}">${senderName}:</strong> ${message}
+                </div>
+                <small class="text-muted">${new Date().toLocaleTimeString()}</small>
+            </div>
+        `;
+        
+        if (isUser) {
+            messageDiv.classList.add('flex-row-reverse');
+        }
+        
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Event listeners
+    sendButton.addEventListener('click', sendMessage);
+    messageInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
+    });
+
+    // Quick command buttons
+    quickCommands.forEach(button => {
+        button.addEventListener('click', function() {
+            const command = this.getAttribute('data-command');
+            messageInput.value = command;
+            sendMessage();
+        });
+    });
+
+    // Update system status periodically
+    function updateSystemStatus() {
+        fetch('/api/genesis/status')
+        .then(response => response.json())
+        .then(data => {
+            // Update status display if needed
+            console.log('System status updated:', data);
+        })
+        .catch(error => console.error('Status update error:', error));
+    }
+
+    // Update status every 30 seconds
+    setInterval(updateSystemStatus, 30000);
+
+    // Focus input on load
+    messageInput.focus();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+
+{% block title %}Payment Cancelled - Genesis Storm{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="payment-cancel-card">
+                <div class="card-body text-center">
+                    <div class="cancel-animation mb-4">
+                        <div class="cancel-circle">
+                            <div class="cancel-x">
+                                <div class="cancel-line cancel-line-1"></div>
+                                <div class="cancel-line cancel-line-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h1 class="text-muted mb-3">Payment Cancelled</h1>
+                    <p class="lead mb-4">Your payment has been cancelled. No charges were made.</p>
+                    
+                    <div class="cancellation-info mb-4">
+                        <div class="info-item">
+                            <h5>What happened?</h5>
+                            <p>The payment process was interrupted or cancelled before completion. This could be due to:</p>
+                            <ul class="text-start">
+                                <li>Payment timeout (15-60 minutes depending on processor)</li>
+                                <li>User cancellation</li>
+                                <li>Network connectivity issues</li>
+                                <li>Insufficient wallet balance</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="next-options mb-4">
+                        <h4>What would you like to do?</h4>
+                        <div class="options-container">
+                            <div class="option-item">
+                                <div class="option-icon">
+                                    <i class="fas fa-redo"></i>
+                                </div>
+                                <div class="option-content">
+                                    <h6>Try Again</h6>
+                                    <p class="small">Restart the payment process with the same or different payment method.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="option-item">
+                                <div class="option-icon">
+                                    <i class="fas fa-credit-card"></i>
+                                </div>
+                                <div class="option-content">
+                                    <h6>Different Payment Method</h6>
+                                    <p class="small">Try using a different cryptocurrency or traditional payment method.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="option-item">
+                                <div class="option-icon">
+                                    <i class="fas fa-headset"></i>
+                                </div>
+                                <div class="option-content">
+                                    <h6>Contact Support</h6>
+                                    <p class="small">Get help from our support team if you're experiencing issues.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <a href="javascript:history.back()" class="btn btn-genesis btn-lg me-3">
+                            <i class="fas fa-arrow-left me-2"></i>Try Payment Again
+                        </a>
+                        <a href="/" class="btn btn-outline-secondary btn-lg me-2">
+                            <i class="fas fa-home me-2"></i>Return Home
+                        </a>
+                        <a href="/contact" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-envelope me-2"></i>Contact Support
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.payment-cancel-card {
+    background: linear-gradient(145deg, rgba(30, 58, 138, 0.2), rgba(220, 53, 69, 0.1));
+    border: 2px solid rgba(220, 53, 69, 0.3);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    padding: 3rem 2rem;
+}
+
+.cancel-animation {
+    margin: 2rem 0;
+}
+
+.cancel-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #dc3545, #c82333);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: scaleIn 0.6s ease-out;
+}
+
+.cancel-x {
+    width: 60px;
+    height: 60px;
+    position: relative;
+}
+
+.cancel-line {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 60px;
+    height: 6px;
+    background: white;
+    border-radius: 3px;
+}
+
+.cancel-line-1 {
+    transform: translateY(-50%) rotate(45deg);
+    animation: drawLine1 0.4s ease-in-out 0.6s both;
+}
+
+.cancel-line-2 {
+    transform: translateY(-50%) rotate(-45deg);
+    animation: drawLine2 0.4s ease-in-out 0.8s both;
+}
+
+.cancellation-info {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    text-align: left;
+}
+
+.info-item h5 {
+    color: var(--genesis-gold);
+    margin-bottom: 1rem;
+}
+
+.info-item ul {
+    color: rgba(255, 255, 255, 0.8);
+    margin-left: 1rem;
+}
+
+.info-item li {
+    margin-bottom: 0.5rem;
+}
+
+.options-container {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.option-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border-left: 4px solid var(--genesis-gold);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.option-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.option-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--genesis-gold);
+    color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    flex-shrink: 0;
+}
+
+.option-content {
+    text-align: left;
+}
+
+.option-content h6 {
+    color: var(--genesis-gold);
+    margin-bottom: 0.5rem;
+}
+
+.option-content p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 0;
+}
+
+@keyframes scaleIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes drawLine1 {
+    0% { width: 0; }
+    100% { width: 60px; }
+}
+
+@keyframes drawLine2 {
+    0% { width: 0; }
+    100% { width: 60px; }
+}
+</style>
+{% endblock %}

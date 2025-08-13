@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeMaster Genesis - AI Programming Tutor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .mentor-card {
+            background: linear-gradient(135deg, rgba(66, 165, 245, 0.1), rgba(156, 39, 176, 0.1));
+            border: 1px solid rgba(66, 165, 245, 0.3);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        .mentor-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(66, 165, 245, 0.2);
+        }
+        .ai-provider {
+            background: linear-gradient(135deg, rgba(46, 125, 50, 0.1), rgba(76, 175, 80, 0.1));
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+        .code-block {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid var(--bs-primary);
+            border-radius: 0 8px 8px 0;
+        }
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center p-3 bg-dark rounded">
+                    <div>
+                        <h1 class="mb-0">🤖 CodeMaster Genesis</h1>
+                        <p class="text-muted mb-0">AI Programming Tutor with 50 Legendary Mentors</p>
+                    </div>
+                    <div class="text-end">
+                        <div class="badge bg-success fs-6">ACTIVE</div>
+                        <div class="text-muted small">Multi-AI Consultation Ready</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Interface -->
+        <div class="row">
+            <!-- Chat Interface -->
+            <div class="col-lg-8">
+                <div class="card bg-dark">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-code me-2"></i>Programming Assistant
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Skill Level Selection -->
+                        <div id="skill-selection" class="mb-4">
+                            <h6>Select Your Programming Level:</h6>
+                            <div class="btn-group w-100" role="group">
+                                <button type="button" class="btn btn-outline-primary" data-skill="beginner">
+                                    <i class="fas fa-seedling"></i> Beginner
+                                </button>
+                                <button type="button" class="btn btn-outline-primary" data-skill="intermediate">
+                                    <i class="fas fa-tree"></i> Intermediate
+                                </button>
+                                <button type="button" class="btn btn-outline-primary" data-skill="advanced">
+                                    <i class="fas fa-mountain"></i> Advanced
+                                </button>
+                                <button type="button" class="btn btn-outline-primary" data-skill="expert">
+                                    <i class="fas fa-crown"></i> Expert
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- OCR Upload Section -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="card bg-secondary">
+                                    <div class="card-header py-2">
+                                        <h6 class="mb-0">📷 Image OCR</h6>
+                                    </div>
+                                    <div class="card-body py-2">
+                                        <form id="imageUploadForm" enctype="multipart/form-data">
+                                            <div class="mb-2">
+                                                <input type="file" class="form-control form-control-sm" id="imageFile" name="image" accept="image/*">
+                                            </div>
+                                            <button type="submit" class="btn btn-primary btn-sm w-100">📷 Analyze Code Image</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card bg-secondary">
+                                    <div class="card-header py-2">
+                                        <h6 class="mb-0">📄 PDF OCR</h6>
+                                    </div>
+                                    <div class="card-body py-2">
+                                        <form id="pdfUploadForm" enctype="multipart/form-data">
+                                            <div class="mb-2">
+                                                <input type="file" class="form-control form-control-sm" id="pdfFile" name="pdf" accept=".pdf">
+                                            </div>
+                                            <button type="submit" class="btn btn-success btn-sm w-100">📄 Analyze PDF</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat Messages -->
+                        <div id="chat-messages" class="mb-4" style="height: 400px; overflow-y: auto; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 15px;">
+                            <div class="text-muted text-center">
+                                <i class="fas fa-robot fa-2x mb-2"></i>
+                                <p>Welcome to CodeMaster Genesis! I'm ready to help you with programming questions, code translation, debugging, and learning.</p>
+                                <p>I combine the wisdom of OpenAI GPT-4, Claude, Gemini, and 50 legendary mentors including Linus Torvalds, Grace Hopper, and Richard Feynman.</p>
+                            </div>
+                        </div>
+
+                        <!-- Input Area -->
+                        <div class="input-group">
+                            <textarea id="user-input" class="form-control" rows="3" placeholder="Ask your programming question, paste code for review, or request code translation..."></textarea>
+                            <button class="btn btn-primary" id="send-message">
+                                <i class="fas fa-paper-plane"></i> Ask CodeMaster
+                            </button>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="mt-3">
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-sm btn-outline-info" id="translate-code">
+                                    <i class="fas fa-language"></i> Translate Code
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-warning" id="debug-help">
+                                    <i class="fas fa-bug"></i> Debug Help
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-success" id="code-review">
+                                    <i class="fas fa-search"></i> Code Review
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="explain-concept">
+                                    <i class="fas fa-lightbulb"></i> Explain Concept
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mentor & AI Panel -->
+            <div class="col-lg-4">
+                <!-- AI Providers Status -->
+                <div class="card bg-dark mb-4">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="fas fa-brain me-2"></i>AI Consultation Panel
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="ai-provider p-2 rounded mb-2">
+                            <div class="d-flex justify-content-between">
+                                <span><i class="fas fa-robot text-primary"></i> GPT-4</span>
+                                <span class="badge bg-success" id="gpt4-status">Ready</span>
+                            </div>
+                        </div>
+                        <div class="ai-provider p-2 rounded mb-2">
+                            <div class="d-flex justify-content-between">
+                                <span><i class="fas fa-brain text-info"></i> Claude</span>
+                                <span class="badge bg-success" id="claude-status">Ready</span>
+                            </div>
+                        </div>
+                        <div class="ai-provider p-2 rounded mb-2">
+                            <div class="d-flex justify-content-between">
+                                <span><i class="fas fa-sparkles text-warning"></i> Gemini</span>
+                                <span class="badge bg-success" id="gemini-status">Ready</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Mentors -->
+                <div class="card bg-dark mb-4">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="fas fa-users me-2"></i>Active Mentors (50 Legends)
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="mentor-card p-2 rounded mb-2">
+                            <strong>Linus Torvalds</strong>
+                            <small class="d-block text-muted">Systems thinking & efficiency</small>
+                        </div>
+                        <div class="mentor-card p-2 rounded mb-2">
+                            <strong>Grace Hopper</strong>
+                            <small class="d-block text-muted">Accessibility & debugging</small>
+                        </div>
+                        <div class="mentor-card p-2 rounded mb-2">
+                            <strong>Richard Feynman</strong>
+                            <small class="d-block text-muted">Learning by teaching</small>
+                        </div>
+                        <div class="mentor-card p-2 rounded mb-2">
+                            <strong>Ada Lovelace</strong>
+                            <small class="d-block text-muted">Mathematical precision</small>
+                        </div>
+                        <div class="text-center mt-2">
+                            <small class="text-muted">+46 more legendary mentors</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Session Stats -->
+                <div class="card bg-dark">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="fas fa-chart-line me-2"></i>Session Stats
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <div class="h4 text-primary mb-0" id="interaction-count">0</div>
+                                <small class="text-muted">Questions</small>
+                            </div>
+                            <div class="col-4">
+                                <div class="h4 text-success mb-0" id="skill-level">-</div>
+                                <small class="text-muted">Level</small>
+                            </div>
+                            <div class="col-4">
+                                <div class="h4 text-info mb-0" id="success-rate">100%</div>
+                                <small class="text-muted">Success</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Initialize CodeMaster interface
+        let currentSkillLevel = null;
+        let chatId = 'codemaster_' + Math.random().toString(36).substr(2, 9);
+        let interactionCount = 0;
+
+        // Skill level selection
+        document.querySelectorAll('[data-skill]').forEach(button => {
+            button.addEventListener('click', function() {
+                currentSkillLevel = this.dataset.skill;
+                document.querySelectorAll('[data-skill]').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById('skill-level').textContent = currentSkillLevel;
+                
+                // Hide skill selection after first choice
+                document.getElementById('skill-selection').style.display = 'none';
+                
+                addMessage('system', `Great! I'll tailor my responses for ${currentSkillLevel} level programming.`);
+            });
+        });
+
+        // Send message
+        document.getElementById('send-message').addEventListener('click', sendMessage);
+        document.getElementById('user-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && e.ctrlKey) {
+                sendMessage();
+            }
+        });
+
+        // Quick action buttons
+        document.getElementById('translate-code').addEventListener('click', function() {
+            document.getElementById('user-input').value = 'Translate this code from Python to JavaScript:\n\n# Paste your code here';
+        });
+
+        document.getElementById('debug-help').addEventListener('click', function() {
+            document.getElementById('user-input').value = 'Help me debug this code:\n\n# Paste your code and describe the error here';
+        });
+
+        document.getElementById('code-review').addEventListener('click', function() {
+            document.getElementById('user-input').value = 'Please review this code for best practices and improvements:\n\n# Paste your code here';
+        });
+
+        document.getElementById('explain-concept').addEventListener('click', function() {
+            document.getElementById('user-input').value = 'Explain this programming concept: ';
+        });
+
+        function sendMessage() {
+            const userInput = document.getElementById('user-input').value.trim();
+            if (!userInput) return;
+
+            if (!currentSkillLevel) {
+                addMessage('system', 'Please select your programming level first.');
+                return;
+            }
+
+            // Add user message to chat
+            addMessage('user', userInput);
+            
+            // Clear input
+            document.getElementById('user-input').value = '';
+            
+            // Show loading
+            addMessage('system', '<div class="pulse"><i class="fas fa-spinner fa-spin"></i> Consulting all AI mentors...</div>');
+            
+            // Send to CodeMaster API
+            fetch('/codemaster/help', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    chat_id: chatId,
+                    message: userInput + ` (skill level: ${currentSkillLevel})`
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Remove loading message
+                const messages = document.getElementById('chat-messages');
+                const lastMessage = messages.lastElementChild;
+                if (lastMessage && lastMessage.textContent.includes('Consulting')) {
+                    lastMessage.remove();
+                }
+                
+                if (data.success) {
+                    addMessage('codemaster', data.response);
+                    interactionCount++;
+                    document.getElementById('interaction-count').textContent = interactionCount;
+                } else {
+                    addMessage('error', 'Error: ' + data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                addMessage('error', 'Connection error. Please try again.');
+                
+                // Remove loading message
+                const messages = document.getElementById('chat-messages');
+                const lastMessage = messages.lastElementChild;
+                if (lastMessage && lastMessage.textContent.includes('Consulting')) {
+                    lastMessage.remove();
+                }
+            });
+        }
+
+        function addMessage(type, content) {
+            const messages = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `mb-3 p-3 rounded`;
+            
+            let icon, bgClass, title;
+            switch(type) {
+                case 'user':
+                    icon = 'fas fa-user';
+                    bgClass = 'bg-primary bg-opacity-25';
+                    title = 'You';
+                    break;
+                case 'codemaster':
+                    icon = 'fas fa-robot';
+                    bgClass = 'bg-success bg-opacity-25';
+                    title = 'CodeMaster Genesis';
+                    break;
+                case 'system':
+                    icon = 'fas fa-info-circle';
+                    bgClass = 'bg-info bg-opacity-25';
+                    title = 'System';
+                    break;
+                case 'error':
+                    icon = 'fas fa-exclamation-triangle';
+                    bgClass = 'bg-danger bg-opacity-25';
+                    title = 'Error';
+                    break;
+            }
+            
+            messageDiv.className += ` ${bgClass}`;
+            messageDiv.innerHTML = `
+                <div class="d-flex align-items-start">
+                    <i class="${icon} me-2 mt-1"></i>
+                    <div class="flex-grow-1">
+                        <strong>${title}</strong>
+                        <div class="mt-1">${content.replace(/\n/g, '<br>')}</div>
+                    </div>
+                </div>
+            `;
+            
+            messages.appendChild(messageDiv);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        // Handle Image Upload
+        document.getElementById('imageUploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fileInput = document.getElementById('imageFile');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                addMessage('error', 'Please select an image file first.');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('image', file);
+            formData.append('chat_id', chatId);
+            formData.append('message', 'Analyze this code image');
+            
+            addMessage('user', `📷 Uploading image: ${file.name}`);
+            addMessage('system', '🔍 Processing image with OCR...');
+            
+            fetch('/codemaster/analyze-image', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Remove processing message
+                const messages = document.getElementById('chat-messages');
+                const lastMessage = messages.lastElementChild;
+                if (lastMessage && lastMessage.textContent.includes('Processing')) {
+                    lastMessage.remove();
+                }
+                
+                if (data.success) {
+                    addMessage('codemaster', data.response);
+                    interactionCount++;
+                    document.getElementById('interaction-count').textContent = interactionCount;
+                } else {
+                    addMessage('error', 'OCR Error: ' + data.error);
+                }
+                
+                // Reset form
+                fileInput.value = '';
+            })
+            .catch(error => {
+                console.error('Image upload error:', error);
+                addMessage('error', 'Failed to process image. Please try again.');
+                
+                // Remove processing message
+                const messages = document.getElementById('chat-messages');
+                const lastMessage = messages.lastElementChild;
+                if (lastMessage && lastMessage.textContent.includes('Processing')) {
+                    lastMessage.remove();
+                }
+                
+                fileInput.value = '';
+            });
+        });
+        
+        // Handle PDF Upload
+        document.getElementById('pdfUploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fileInput = document.getElementById('pdfFile');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                addMessage('error', 'Please select a PDF file first.');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('pdf', file);
+            formData.append('chat_id', chatId);
+            formData.append('message', 'Analyze this PDF document');
+            
+            addMessage('user', `📄 Uploading PDF: ${file.name}`);
+            addMessage('system', '📖 Processing PDF with OCR...');
+            
+            fetch('/codemaster/analyze-pdf', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Remove processing message
+                const messages = document.getElementById('chat-messages');
+                const lastMessage = messages.lastElementChild;
+                if (lastMessage && lastMessage.textContent.includes('Processing')) {
+                    lastMessage.remove();
+                }
+                
+                if (data.success) {
+                    addMessage('codemaster', data.response);
+                    interactionCount++;
+                    document.getElementById('interaction-count').textContent = interactionCount;
+                } else {
+                    addMessage('error', 'PDF Error: ' + data.error);
+                }
+                
+                // Reset form
+                fileInput.value = '';
+            })
+            .catch(error => {
+                console.error('PDF upload error:', error);
+                addMessage('error', 'Failed to process PDF. Please try again.');
+                
+                // Remove processing message
+                const messages = document.getElementById('chat-messages');
+                const lastMessage = messages.lastElementChild;
+                if (lastMessage && lastMessage.textContent.includes('Processing')) {
+                    lastMessage.remove();
+                }
+                
+                fileInput.value = '';
+            });
+        });
+
+        // Initialize with welcome message
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🤖 CodeMaster Genesis Dashboard Initialized with OCR');
+            
+            // Check OCR status
+            fetch('/codemaster/ocr-status')
+            .then(response => response.json())
+            .then(data => {
+                if (data.ocr_available) {
+                    console.log('✅ OCR Engine Ready');
+                } else {
+                    console.log('❌ OCR Engine Not Available:', data.error);
+                    addMessage('system', '⚠️ OCR functionality limited - some features may not work properly.');
+                }
+            })
+            .catch(error => {
+                console.log('OCR status check failed:', error);
+            });
+        });
+    </script>
+</body>
+</html>

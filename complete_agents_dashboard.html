@@ -1,0 +1,420 @@
+{% extends "base.html" %}
+
+{% block title %}83 Agents Dashboard - Genesis Empire{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-users text-primary me-3" style="font-size: 2.5rem;"></i>
+                    <div>
+                        <h1 class="mb-0">Complete Agents Dashboard</h1>
+                        <p class="text-muted mb-0">Genesis Storm Ultimate - 83-Agent Transcendent Empire</p>
+                    </div>
+                </div>
+                <div class="text-end">
+                    <div class="badge bg-success fs-6 mb-2">
+                        <i class="fas fa-circle me-1"></i>All Systems Operational
+                    </div>
+                    <div class="text-muted small">
+                        Revenue Capacity: <strong class="text-warning">$2.1M</strong> | 
+                        Walkaway: <strong class="text-info">99.8%</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- System Stats Row -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-robot text-primary mb-2" style="font-size: 2rem;"></i>
+                    <h3 class="text-primary mb-0" id="total-agents">83</h3>
+                    <p class="text-muted mb-0 small">Total Agents</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-check-circle text-success mb-2" style="font-size: 2rem;"></i>
+                    <h3 class="text-success mb-0" id="active-agents">83</h3>
+                    <p class="text-muted mb-0 small">Active Agents</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-chart-line text-warning mb-2" style="font-size: 2rem;"></i>
+                    <h3 class="text-warning mb-0" id="system-uptime">99.9%</h3>
+                    <p class="text-muted mb-0 small">System Uptime</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-dollar-sign text-info mb-2" style="font-size: 2rem;"></i>
+                    <h3 class="text-info mb-0" id="revenue-capacity">$2.1M</h3>
+                    <p class="text-muted mb-0 small">Revenue Capacity</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Agents Grid -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-network-wired me-2"></i>Agent Network Status
+                    </h5>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-sm btn-outline-primary" id="refresh-agents">
+                            <i class="fas fa-sync-alt me-1"></i>Refresh
+                        </button>
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-sm btn-outline-secondary active" data-filter="all">All</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" data-filter="core">Core</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" data-filter="hulk">HULK</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Loading State -->
+                    <div id="agents-loading" class="text-center py-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading agents...</span>
+                        </div>
+                        <p class="mt-2 text-muted">Synchronizing with agent network...</p>
+                    </div>
+
+                    <!-- Agents Grid -->
+                    <div id="agents-grid" class="row g-3" style="display: none;">
+                        <!-- Agents will be loaded here dynamically -->
+                    </div>
+
+                    <!-- Error State -->
+                    <div id="agents-error" class="text-center py-5" style="display: none;">
+                        <i class="fas fa-exclamation-triangle text-warning mb-3" style="font-size: 3rem;"></i>
+                        <h5>Agent Network Unavailable</h5>
+                        <p class="text-muted">Unable to connect to the consciousness network. Please try again.</p>
+                        <button class="btn btn-primary" id="retry-load">
+                            <i class="fas fa-redo me-1"></i>Retry Connection
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Department Summary -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-building me-2"></i>Department Distribution
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div id="department-stats" class="row g-3">
+                        <!-- Department stats will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const agentsGrid = document.getElementById('agents-grid');
+    const agentsLoading = document.getElementById('agents-loading');
+    const agentsError = document.getElementById('agents-error');
+    const departmentStats = document.getElementById('department-stats');
+    const refreshButton = document.getElementById('refresh-agents');
+    const retryButton = document.getElementById('retry-load');
+    const filterButtons = document.querySelectorAll('[data-filter]');
+
+    let allAgents = {};
+    let currentFilter = 'all';
+
+    // Load agents data
+    function loadAgents() {
+        showLoading();
+        
+        // Add cache busting parameter to force fresh data
+        const timestamp = new Date().getTime();
+        fetch(`/api/agents/all?v=${timestamp}`)
+        .then(response => {
+            if (!response.ok) throw new Error('Network response was not ok');
+            return response.json();
+        })
+        .then(data => {
+            allAgents = data.agents || {};
+            console.log(`Loaded ${Object.keys(allAgents).length} agents from API`);
+            displayAgents();
+            updateDepartmentStats();
+            updateSystemStats();
+            hideLoading();
+        })
+        .catch(error => {
+            console.error('Error loading agents:', error);
+            showError();
+        });
+    }
+
+    // Display agents in grid
+    function displayAgents() {
+        const filteredAgents = filterAgents();
+        agentsGrid.innerHTML = '';
+
+        Object.entries(filteredAgents).forEach(([agentId, agent]) => {
+            const agentCard = createAgentCard(agentId, agent);
+            agentsGrid.appendChild(agentCard);
+        });
+    }
+
+    // Filter agents based on current filter
+    function filterAgents() {
+        if (currentFilter === 'all') return allAgents;
+        
+        const filtered = {};
+        Object.entries(allAgents).forEach(([id, agent]) => {
+            if (currentFilter === 'core' && ['Core Systems', 'Strategy', 'Development'].includes(agent.department)) {
+                filtered[id] = agent;
+            } else if (currentFilter === 'hulk' && agent.department === 'HULK Division') {
+                filtered[id] = agent;
+            }
+        });
+        return filtered;
+    }
+
+    // Create agent card element
+    function createAgentCard(agentId, agent) {
+        const col = document.createElement('div');
+        col.className = 'col-lg-4 col-md-6';
+        
+        const statusColor = (agent.status || '').toLowerCase() === 'active' ? 'success' : 'warning';
+        const performanceText = typeof agent.performance_rating === 'number' ? 
+                               (agent.performance_rating >= 95 ? 'optimal' : 
+                                agent.performance_rating >= 85 ? 'good' : 'fair') :
+                               (agent.performance || 'optimal');
+        const performanceColor = performanceText === 'optimal' ? 'success' : 
+                                performanceText === 'good' ? 'warning' : 'danger';
+        
+        col.innerHTML = `
+            <div class="card h-100 agent-card" data-agent-id="${agentId}">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="card-title mb-0">${agent.name}</h6>
+                        <span class="badge bg-${statusColor}">
+                            <i class="fas fa-circle me-1"></i>${(agent.status || 'active').toLowerCase()}
+                        </span>
+                    </div>
+                    
+                    <p class="text-muted small mb-2">${agent.role}</p>
+                    
+                    <div class="mb-3">
+                        <small class="text-muted">Department:</small>
+                        <div class="badge bg-secondary">${agent.department}</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <small class="text-muted d-block mb-1">Capabilities:</small>
+                        <div class="d-flex flex-wrap gap-1">
+                            ${(agent.capabilities || []).slice(0, 2).map(cap => 
+                                `<span class="badge bg-outline-primary small">${cap}</span>`
+                            ).join('')}
+                            ${(agent.capabilities || []).length > 2 ? 
+                                `<span class="badge bg-outline-secondary small">+${(agent.capabilities || []).length - 2}</span>` : ''}
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">Performance:</small>
+                        <span class="badge bg-${performanceColor}">${performanceText}</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-sm btn-outline-primary w-100 view-agent" data-agent-id="${agentId}">
+                        <i class="fas fa-eye me-1"></i>View Details
+                    </button>
+                </div>
+            </div>
+        `;
+        
+        return col;
+    }
+
+    // Update department statistics
+    function updateDepartmentStats() {
+        const departments = {};
+        
+        Object.values(allAgents).forEach(agent => {
+            if (!departments[agent.department]) {
+                departments[agent.department] = { count: 0, operational: 0 };
+            }
+            departments[agent.department].count++;
+            if (agent.status === 'operational' || agent.status === 'ACTIVE') {
+                departments[agent.department].operational++;
+            }
+        });
+        
+        departmentStats.innerHTML = '';
+        Object.entries(departments).forEach(([dept, stats]) => {
+            const col = document.createElement('div');
+            col.className = 'col-lg-3 col-md-4 col-sm-6';
+            
+            const percentage = Math.round((stats.operational / stats.count) * 100);
+            
+            col.innerHTML = `
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h6 class="card-title">${dept}</h6>
+                        <div class="h4 text-primary mb-1">${stats.operational}/${stats.count}</div>
+                        <div class="progress mb-2" style="height: 4px;">
+                            <div class="progress-bar bg-success" style="width: ${percentage}%"></div>
+                        </div>
+                        <small class="text-muted">${percentage}% Operational</small>
+                    </div>
+                </div>
+            `;
+            
+            departmentStats.appendChild(col);
+        });
+    }
+
+    // Update system statistics
+    function updateSystemStats() {
+        const totalAgents = Object.keys(allAgents).length;
+        const activeAgents = Object.values(allAgents).filter(agent => agent.status === 'operational' || agent.status === 'ACTIVE').length;
+        
+        document.getElementById('total-agents').textContent = totalAgents;
+        document.getElementById('active-agents').textContent = activeAgents;
+    }
+
+    // Show/hide loading states
+    function showLoading() {
+        agentsLoading.style.display = 'block';
+        agentsGrid.style.display = 'none';
+        agentsError.style.display = 'none';
+    }
+
+    function hideLoading() {
+        agentsLoading.style.display = 'none';
+        agentsGrid.style.display = 'block';
+        agentsError.style.display = 'none';
+    }
+
+    function showError() {
+        agentsLoading.style.display = 'none';
+        agentsGrid.style.display = 'none';
+        agentsError.style.display = 'block';
+    }
+
+    // Event listeners
+    refreshButton.addEventListener('click', loadAgents);
+    retryButton.addEventListener('click', loadAgents);
+
+    // Filter buttons
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+            currentFilter = this.getAttribute('data-filter');
+            displayAgents();
+        });
+    });
+
+    // Agent detail view (delegated event listener)
+    document.addEventListener('click', function(e) {
+        if (e.target.closest('.view-agent')) {
+            const agentId = e.target.closest('.view-agent').getAttribute('data-agent-id');
+            const agent = allAgents[agentId];
+            if (agent) {
+                showAgentModal(agentId, agent);
+            }
+        }
+    });
+
+    // Show agent detail modal
+    function showAgentModal(agentId, agent) {
+        // Create modal dynamically
+        const modalHtml = `
+            <div class="modal fade" id="agentModal" tabindex="-1">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">
+                                <i class="fas fa-robot me-2"></i>${agent.name}
+                            </h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Agent Information</h6>
+                                    <p><strong>ID:</strong> ${agentId}</p>
+                                    <p><strong>Role:</strong> ${agent.role}</p>
+                                    <p><strong>Department:</strong> ${agent.department}</p>
+                                    <p><strong>Status:</strong> 
+                                        <span class="badge bg-success">${agent.status}</span>
+                                    </p>
+                                    <p><strong>Performance:</strong> 
+                                        <span class="badge bg-success">${agent.performance}</span>
+                                    </p>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Capabilities</h6>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        ${agent.capabilities.map(cap => 
+                                            `<span class="badge bg-primary">${cap}</span>`
+                                        ).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        // Remove existing modal if any
+        const existingModal = document.getElementById('agentModal');
+        if (existingModal) {
+            existingModal.remove();
+        }
+        
+        // Add modal to DOM and show
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+        const modal = new bootstrap.Modal(document.getElementById('agentModal'));
+        modal.show();
+        
+        // Clean up modal after hiding
+        document.getElementById('agentModal').addEventListener('hidden.bs.modal', function() {
+            this.remove();
+        });
+    }
+
+    // Load agents on page load
+    loadAgents();
+
+    // Refresh data every 60 seconds
+    setInterval(loadAgents, 60000);
+});
+</script>
+{% endblock %}

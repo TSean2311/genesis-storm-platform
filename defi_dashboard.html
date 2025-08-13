@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genesis Storm - DeFi Operations Dashboard</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .defi-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            min-height: 40vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .defi-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="defi" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(0,255,255,0.2)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs><circle cx="300" cy="200" r="100" fill="url(%23defi)" opacity="0.6"><animate attributeName="r" values="100;150;100" dur="4s" repeatCount="indefinite"/></circle><circle cx="700" cy="400" r="80" fill="url(%23defi)" opacity="0.4"><animate attributeName="r" values="80;120;80" dur="5s" repeatCount="indefinite"/></circle></svg>') repeat;
+        }
+        
+        .metric-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(0, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00ffff, #0080ff);
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ffff;
+            box-shadow: 0 20px 40px rgba(0, 255, 255, 0.1);
+        }
+        
+        .status-dormant {
+            color: #6c757d;
+        }
+        
+        .status-active {
+            color: #00ff00;
+            animation: pulse-green 2s infinite;
+        }
+        
+        .status-error {
+            color: #ff0000;
+            animation: pulse-red 2s infinite;
+        }
+        
+        @keyframes pulse-green {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        @keyframes pulse-red {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .activation-panel {
+            background: rgba(0, 255, 255, 0.1);
+            border: 2px solid #00ffff;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .activate-btn {
+            background: linear-gradient(45deg, #00ffff, #0080ff);
+            border: none;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .activate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 255, 255, 0.3);
+            color: white;
+        }
+        
+        .activate-btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+        }
+        
+        .emergency-btn {
+            background: linear-gradient(45deg, #ff4757, #ff6b7a);
+            border: none;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+        
+        .emergency-btn:hover {
+            background: linear-gradient(45deg, #ff3742, #ff5757);
+            color: white;
+        }
+        
+        .agent-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .agent-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+        }
+        
+        .agent-status-active {
+            color: #00ff00;
+        }
+        
+        .agent-status-inactive {
+            color: #ff6b6b;
+        }
+        
+        .performance-chart {
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-chart-line me-2"></i>Genesis DeFi Operations
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/">Dashboard</a>
+                <a class="nav-link" href="/dna-dashboard">DNA Knowledge</a>
+                <a class="nav-link" href="/lifetime-tiers">Memberships</a>
+                <a class="nav-link active" href="/defi-dashboard">DeFi Operations</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- DeFi Header -->
+    <section class="defi-header d-flex align-items-center">
+        <div class="container position-relative">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="mb-4">
+                        <i class="fas fa-robot text-info" style="font-size: 4rem;"></i>
+                    </div>
+                    <h1 class="display-3 fw-bold text-white mb-4">
+                        Autonomous DeFi Operations
+                    </h1>
+                    <h2 class="h3 text-info mb-4">AI-Powered Trading Orchestration</h2>
+                    <p class="lead text-light mb-4">
+                        Advanced multi-agent system for autonomous DeFi trading operations.
+                        Post-launch activation ready.
+                    </p>
+                    
+                    <div class="d-flex justify-content-center align-items-center mb-4">
+                        <h4 class="text-light me-3">System Status:</h4>
+                        <h3 class="status-dormant" id="system-status">Dormant - Ready for Activation</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics Dashboard -->
+    <section class="py-5">
+        <div class="container">
+            
+            <!-- Activation Panel -->
+            <div class="activation-panel" id="activation-panel">
+                <h3 class="text-light mb-3">Post-Launch Activation</h3>
+                <p class="text-muted mb-4">
+                    DeFi orchestration system is ready for deployment. 
+                    Activate after Genesis Storm launch for autonomous trading operations.
+                </p>
+                <button class="activate-btn" id="activate-btn" onclick="activateDefi()">
+                    <i class="fas fa-rocket me-2"></i>Activate DeFi Operations
+                </button>
+                <button class="emergency-btn ms-3" id="emergency-btn" onclick="emergencyStop()" style="display:none;">
+                    <i class="fas fa-stop me-2"></i>Emergency Stop
+                </button>
+            </div>
+
+            <!-- Performance Metrics -->
+            <div class="row mb-5">
+                <div class="col-md-3 mb-4">
+                    <div class="metric-card">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-exchange-alt text-info me-2"></i>
+                            <h6 class="mb-0 text-light">Total Trades</h6>
+                        </div>
+                        <h2 class="text-info mb-0" id="total-trades">0</h2>
+                        <small class="text-muted">Executed Positions</small>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 mb-4">
+                    <div class="metric-card">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-percentage text-success me-2"></i>
+                            <h6 class="mb-0 text-light">Success Rate</h6>
+                        </div>
+                        <h2 class="text-success mb-0" id="success-rate">0%</h2>
+                        <small class="text-muted">Profitable Trades</small>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 mb-4">
+                    <div class="metric-card">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-dollar-sign text-warning me-2"></i>
+                            <h6 class="mb-0 text-light">Total PnL</h6>
+                        </div>
+                        <h2 class="text-warning mb-0" id="total-pnl">$0.00</h2>
+                        <small class="text-muted">Profit & Loss</small>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 mb-4">
+                    <div class="metric-card">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-chart-line text-primary me-2"></i>
+                            <h6 class="mb-0 text-light">Sharpe Ratio</h6>
+                        </div>
+                        <h2 class="text-primary mb-0" id="sharpe-ratio">0.00</h2>
+                        <small class="text-muted">Risk-Adjusted Returns</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agent Status -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="metric-card">
+                        <h4 class="text-light mb-4">
+                            <i class="fas fa-users me-2"></i>Agent Network Status
+                        </h4>
+                        <div class="row mb-3">
+                            <div class="col-md-4 text-center">
+                                <h3 class="text-info" id="total-agents">0</h3>
+                                <p class="text-muted">Total Agents</p>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <h3 class="text-success" id="active-agents">0</h3>
+                                <p class="text-muted">Active Agents</p>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <h3 class="text-warning" id="consensus-threshold">67%</h3>
+                                <p class="text-muted">Consensus Threshold</p>
+                            </div>
+                        </div>
+                        
+                        <div class="agent-grid" id="agents-list">
+                            <!-- Agents will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Chart -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="metric-card">
+                        <h4 class="text-light mb-4">
+                            <i class="fas fa-chart-area me-2"></i>Performance Overview
+                        </h4>
+                        <div class="performance-chart">
+                            <div class="text-center">
+                                <i class="fas fa-chart-line" style="font-size: 3rem; opacity: 0.3;"></i>
+                                <p class="mt-3">Performance data will appear here once DeFi operations are active</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let defiActive = false;
+        
+        // Update dashboard data
+        async function updateDashboard() {
+            try {
+                // Fetch system status
+                const statusResponse = await fetch('/api/defi/status');
+                const status = await statusResponse.json();
+                
+                updateSystemStatus(status);
+                
+                // Fetch metrics
+                const metricsResponse = await fetch('/api/defi/metrics');
+                const metrics = await metricsResponse.json();
+                
+                updateMetrics(metrics);
+                
+                // Fetch agents
+                const agentsResponse = await fetch('/api/defi/agents');
+                const agents = await agentsResponse.json();
+                
+                updateAgents(agents);
+                
+            } catch (error) {
+                console.error('Error updating dashboard:', error);
+            }
+        }
+        
+        function updateSystemStatus(status) {
+            const statusElement = document.getElementById('system-status');
+            const activateBtn = document.getElementById('activate-btn');
+            const emergencyBtn = document.getElementById('emergency-btn');
+            
+            if (status.active) {
+                statusElement.textContent = 'Active - Autonomous Trading';
+                statusElement.className = 'status-active';
+                activateBtn.style.display = 'none';
+                emergencyBtn.style.display = 'inline-block';
+                defiActive = true;
+            } else if (status.ready_for_activation) {
+                statusElement.textContent = 'Dormant - Ready for Activation';
+                statusElement.className = 'status-dormant';
+                activateBtn.style.display = 'inline-block';
+                emergencyBtn.style.display = 'none';
+                defiActive = false;
+            } else {
+                statusElement.textContent = 'Error - Check System';
+                statusElement.className = 'status-error';
+            }
+        }
+        
+        function updateMetrics(metrics) {
+            document.getElementById('total-trades').textContent = metrics.total_trades || 0;
+            
+            const successRate = metrics.total_trades > 0 
+                ? Math.round((metrics.successful_trades / metrics.total_trades) * 100)
+                : 0;
+            document.getElementById('success-rate').textContent = successRate + '%';
+            
+            document.getElementById('total-pnl').textContent = 
+                '$' + (metrics.total_pnl || 0).toFixed(2);
+            
+            document.getElementById('sharpe-ratio').textContent = 
+                (metrics.sharpe_ratio || 0).toFixed(2);
+        }
+        
+        function updateAgents(agentData) {
+            document.getElementById('total-agents').textContent = agentData.total_agents || 0;
+            document.getElementById('active-agents').textContent = agentData.active_agents || 0;
+            
+            const agentsList = document.getElementById('agents-list');
+            agentsList.innerHTML = '';
+            
+            if (agentData.agents && agentData.agents.length > 0) {
+                agentData.agents.forEach(agent => {
+                    const agentCard = document.createElement('div');
+                    agentCard.className = 'agent-card';
+                    agentCard.innerHTML = `
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h6 class="text-light mb-0">${agent.agent_id}</h6>
+                            <span class="${agent.active ? 'agent-status-active' : 'agent-status-inactive'}">
+                                <i class="fas fa-circle" style="font-size: 0.8rem;"></i>
+                            </span>
+                        </div>
+                        <p class="text-muted mb-1">${agent.specialization.replace('_', ' ').toUpperCase()}</p>
+                        <small class="text-info">Score: ${agent.performance_score.toFixed(2)}</small>
+                    `;
+                    agentsList.appendChild(agentCard);
+                });
+            } else {
+                agentsList.innerHTML = '<p class="text-muted text-center">No agents available</p>';
+            }
+        }
+        
+        async function activateDefi() {
+            const activateBtn = document.getElementById('activate-btn');
+            activateBtn.disabled = true;
+            activateBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Activating...';
+            
+            try {
+                const response = await fetch('/api/defi/activate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'activated') {
+                    alert('DeFi Operations Successfully Activated!');
+                    updateDashboard();
+                } else {
+                    alert('Failed to activate: ' + result.message);
+                    activateBtn.disabled = false;
+                    activateBtn.innerHTML = '<i class="fas fa-rocket me-2"></i>Activate DeFi Operations';
+                }
+            } catch (error) {
+                alert('Error activating DeFi operations: ' + error.message);
+                activateBtn.disabled = false;
+                activateBtn.innerHTML = '<i class="fas fa-rocket me-2"></i>Activate DeFi Operations';
+            }
+        }
+        
+        async function emergencyStop() {
+            if (confirm('Are you sure you want to stop all DeFi operations? This will halt all trading immediately.')) {
+                try {
+                    const response = await fetch('/api/defi/emergency-stop', {
+                        method: 'POST'
+                    });
+                    
+                    const result = await response.json();
+                    alert('Emergency Stop Activated: ' + result.message);
+                    updateDashboard();
+                } catch (error) {
+                    alert('Error stopping DeFi operations: ' + error.message);
+                }
+            }
+        }
+        
+        // Initialize dashboard
+        updateDashboard();
+        
+        // Update every 5 seconds
+        setInterval(updateDashboard, 5000);
+    </script>
+</body>
+</html>

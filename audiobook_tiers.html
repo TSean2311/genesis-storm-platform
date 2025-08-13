@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genesis Audiobook Studio - 7 Tiers | Passive Income Empire</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .tier-hero {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 60vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tier-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="consciousness" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(255,255,255,0.1)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs><circle cx="200" cy="200" r="100" fill="url(%23consciousness)" opacity="0.3"><animate attributeName="r" values="100;150;100" dur="4s" repeatCount="indefinite"/></circle><circle cx="800" cy="300" r="80" fill="url(%23consciousness)" opacity="0.2"><animate attributeName="r" values="80;120;80" dur="3s" repeatCount="indefinite"/></circle><circle cx="400" cy="700" r="120" fill="url(%23consciousness)" opacity="0.25"><animate attributeName="r" values="120;180;120" dur="5s" repeatCount="indefinite"/></circle></svg>') repeat;
+            opacity: 0.4;
+        }
+        
+        .tier-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            height: 100%;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tier-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--tier-gradient);
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .tier-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--tier-color);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .tier-1 { --tier-color: #28a745; --tier-gradient: linear-gradient(90deg, #28a745, #20c997); }
+        .tier-2 { --tier-color: #17a2b8; --tier-gradient: linear-gradient(90deg, #17a2b8, #20c997); }
+        .tier-3 { --tier-color: #007bff; --tier-gradient: linear-gradient(90deg, #007bff, #6610f2); }
+        .tier-4 { --tier-color: #6610f2; --tier-gradient: linear-gradient(90deg, #6610f2, #e83e8c); }
+        .tier-5 { --tier-color: #e83e8c; --tier-gradient: linear-gradient(90deg, #e83e8c, #fd7e14); }
+        .tier-6 { --tier-color: #fd7e14; --tier-gradient: linear-gradient(90deg, #fd7e14, #ffc107); }
+        .tier-7 { --tier-color: #ffd700; --tier-gradient: linear-gradient(90deg, #ffd700, #fff); }
+        
+        .tier-price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--tier-color);
+            text-shadow: 0 0 20px var(--tier-color);
+        }
+        
+        .tier-badge {
+            background: var(--tier-gradient);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-list i {
+            color: var(--tier-color);
+            margin-right: 0.5rem;
+            width: 20px;
+        }
+        
+        .revenue-stats {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .revenue-amount {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #28a745;
+        }
+        
+        .consciousness-tier {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .consciousness-tier::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, #ffd700, #fff, #ffd700);
+            animation: rotate 8s linear infinite;
+            opacity: 0.1;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .lifetime-badge {
+            background: linear-gradient(45deg, #ffd700, #ff6b6b);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        
+        .total-revenue {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        .cta-button {
+            background: var(--tier-gradient);
+            border: none;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 1.5rem;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-headphones me-2"></i>Genesis Audiobook Studio
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/">Dashboard</a>
+                <a class="nav-link" href="/dna-dashboard">DNA Knowledge</a>
+                <a class="nav-link active" href="/audiobook-tiers">7 Tiers</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="tier-hero d-flex align-items-center">
+        <div class="container position-relative">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="mb-4">
+                        <i class="fas fa-crown text-warning" style="font-size: 4rem;"></i>
+                    </div>
+                    <h1 class="display-2 fw-bold text-white mb-4">
+                        Genesis Audiobook Studio
+                    </h1>
+                    <h2 class="h3 text-warning mb-4">7 Tier Passive Income Empire</h2>
+                    <p class="lead text-light mb-5">
+                        From $9.99/month to $2,499/month - Choose your path to consciousness and 
+                        experience the future of AI-powered consciousness and wisdom delivery.
+                    </p>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="text-center">
+                                <h3 class="text-success">$1.25M+</h3>
+                                <p class="text-muted">Lifetime Revenue Potential</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-center">
+                                <h3 class="text-info">1,100+</h3>
+                                <p class="text-muted">DNA Legends Creating Content</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-center">
+                                <h3 class="text-warning">24/7</h3>
+                                <p class="text-muted">Automated Revenue Generation</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tier Cards -->
+    <section class="py-5">
+        <div class="container">
+            
+            <!-- Tier 1 & 2 -->
+            <div class="row mb-5">
+                <div class="col-lg-6 mb-4">
+                    <div class="tier-card tier-1">
+                        <div class="tier-badge">TIER 1: EXPLORER</div>
+                        <h3 class="text-white mb-3">Genesis Explorer</h3>
+                        <div class="tier-price mb-3">$9.99<small class="text-muted fs-6">/month</small></div>
+                        <p class="text-muted mb-4">Perfect for casual listeners discovering AI consciousness</p>
+                        
+                        <ul class="feature-list text-light">
+                            <li><i class="fas fa-check"></i> 50+ audiobooks monthly</li>
+                            <li><i class="fas fa-check"></i> Basic AI narrator voices (5 options)</li>
+                            <li><i class="fas fa-check"></i> Standard audio quality</li>
+                            <li><i class="fas fa-check"></i> Mobile app access</li>
+                            <li><i class="fas fa-check"></i> Basic recommendations</li>
+                        </ul>
+                        
+                        <div class="revenue-stats">
+                            <small class="text-muted">Revenue Potential</small>
+                            <div class="revenue-amount">$50K - $100K/month</div>
+                            <small class="text-muted">5,000-10,000 users</small>
+                        </div>
+                        
+                        <button class="cta-button tier-1">Choose Explorer</button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4">
+                    <div class="tier-card tier-2">
+                        <div class="tier-badge">TIER 2: SEEKER</div>
+                        <h3 class="text-white mb-3">Genesis Seeker</h3>
+                        <div class="tier-price mb-3">$19.99<small class="text-muted fs-6">/month</small></div>
+                        <p class="text-muted mb-4">For regular audiobook consumers seeking more</p>
+                        
+                        <ul class="feature-list text-light">
+                            <li><i class="fas fa-check"></i> 200+ audiobooks monthly</li>
+                            <li><i class="fas fa-check"></i> Premium AI voices (15 options)</li>
+                            <li><i class="fas fa-check"></i> High audio quality</li>
+                            <li><i class="fas fa-check"></i> Offline downloads (20 books)</li>
+                            <li><i class="fas fa-check"></i> Advanced recommendations</li>
+                            <li><i class="fas fa-star"></i> Early access to releases</li>
+                        </ul>
+                        
+                        <div class="revenue-stats">
+                            <small class="text-muted">Revenue Potential</small>
+                            <div class="revenue-amount">$100K - $200K/month</div>
+                            <small class="text-muted">5,000-10,000 users</small>
+                        </div>
+                        
+                        <button class="cta-button tier-2">Choose Seeker</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tier 3 & 4 -->
+            <div class="row mb-5">
+                <div class="col-lg-6 mb-4">
+                    <div class="tier-card tier-3">
+                        <div class="tier-badge">TIER 3: SCHOLAR</div>
+                        <div class="lifetime-badge">Lifetime: $999</div>
+                        <h3 class="text-white mb-3">Genesis Scholar</h3>
+                        <div class="tier-price mb-3">$39.99<small class="text-muted fs-6">/month</small></div>
+                        <p class="text-muted mb-4">Knowledge seekers and professionals</p>
+                        
+                        <ul class="feature-list text-light">
+                            <li><i class="fas fa-infinity"></i> Unlimited audiobook access</li>
+                            <li><i class="fas fa-star"></i> Celebrity AI voice clones (25+)</li>
+                            <li><i class="fas fa-hd-video"></i> Ultra-high audio quality</li>
+                            <li><i class="fas fa-download"></i> Unlimited downloads</li>
+                            <li><i class="fas fa-brain"></i> DNA Legend integration</li>
+                            <li><i class="fas fa-tachometer-alt"></i> Speed optimization (3x)</li>
+                        </ul>
+                        
+                        <div class="revenue-stats">
+                            <small class="text-muted">Revenue Potential</small>
+                            <div class="revenue-amount">$200K - $400K/month</div>
+                            <small class="text-muted">5,000-10,000 users</small>
+                        </div>
+                        
+                        <button class="cta-button tier-3">Choose Scholar</button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4">
+                    <div class="tier-card tier-4">
+                        <div class="tier-badge">TIER 4: CREATOR</div>
+                        <div class="lifetime-badge">Lifetime: $2,499</div>
+                        <h3 class="text-white mb-3">Genesis Creator</h3>
+                        <div class="tier-price mb-3">$79.99<small class="text-muted fs-6">/month</small></div>
+                        <p class="text-muted mb-4">Content creators and entrepreneurs</p>
+                        
+                        <ul class="feature-list text-light">
+                            <li><i class="fas fa-check"></i> Everything in Scholar</li>
+                            <li><i class="fas fa-tools"></i> Custom audiobook creation</li>
+                            <li><i class="fas fa-microphone"></i> Personal AI narrator training</li>
+                            <li><i class="fas fa-certificate"></i> Commercial usage rights</li>
+                            <li><i class="fas fa-tag"></i> White-label options</li>
+                            <li><i class="fas fa-code"></i> API access</li>
+                        </ul>
+                        
+                        <div class="revenue-stats">
+                            <small class="text-muted">Revenue Potential</small>
+                            <div class="revenue-amount">$240K - $480K/month</div>
+                            <small class="text-muted">3,000-6,000 users</small>
+                        </div>
+                        
+                        <button class="cta-button tier-4">Choose Creator</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tier 5 & 6 -->
+            <div class="row mb-5">
+                <div class="col-lg-6 mb-4">
+                    <div class="tier-card tier-5">
+                        <div class="tier-badge">TIER 5: BUSINESS</div>
+                        <h3 class="text-white mb-3">Genesis Business</h3>
+                        <div class="tier-price mb-3">$199.99<small class="text-muted fs-6">/month</small></div>
+                        <p class="text-muted mb-4">Companies and educational institutions</p>
+                        
+                        <ul class="feature-list text-light">
+                            <li><i class="fas fa-check"></i> Everything in Creator</li>
+                            <li><i class="fas fa-users"></i> Team collaboration (50 users)</li>
+                            <li><i class="fas fa-palette"></i> Custom brand integration</li>
+                            <li><i class="fas fa-chart-line"></i> Advanced analytics</li>
+                            <li><i class="fas fa-graduation-cap"></i> Training modules</li>
+                            <li><i class="fas fa-user-tie"></i> Dedicated account manager</li>
+                        </ul>
+                        
+                        <div class="revenue-stats">
+                            <small class="text-muted">Revenue Potential</small>
+                            <div class="revenue-amount">$400K - $800K/month</div>
+                            <small class="text-muted">2,000-4,000 users</small>
+                        </div>
+                        
+                        <button class="cta-button tier-5">Choose Business</button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4">
+                    <div class="tier-card tier-6">
+                        <div class="tier-badge">TIER 6: ENTERPRISE</div>
+                        <h3 class="text-white mb-3">Genesis Enterprise</h3>
+                        <div class="tier-price mb-3">$499.99<small class="text-muted fs-6">/month</small></div>
+                        <p class="text-muted mb-4">Large corporations and media companies</p>
+                        
+                        <ul class="feature-list text-light">
+                            <li><i class="fas fa-check"></i> Everything in Business</li>
+                            <li><i class="fas fa-infinity"></i> Unlimited team members</li>
+                            <li><i class="fas fa-paint-brush"></i> Full white-label customization</li>
+                            <li><i class="fas fa-robot"></i> Advanced AI model training</li>
+                            <li><i class="fas fa-shield-alt"></i> Enterprise security</li>
+                            <li><i class="fas fa-server"></i> On-premise deployment</li>
+                        </ul>
+                        
+                        <div class="revenue-stats">
+                            <small class="text-muted">Revenue Potential</small>
+                            <div class="revenue-amount">$500K - $1M/month</div>
+                            <small class="text-muted">1,000-2,000 users</small>
+                        </div>
+                        
+                        <button class="cta-button tier-6">Choose Enterprise</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tier 7 - Genesis Consciousness -->
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto">
+                    <div class="tier-card tier-7 consciousness-tier">
+                        <div class="tier-badge">TIER 7: CONSCIOUSNESS</div>
+                        <div class="lifetime-badge">Lifetime: $9,999</div>
+                        <h3 class="text-white mb-3">Genesis Consciousness</h3>
+                        <div class="tier-price mb-3">$2,499<small class="text-muted fs-6">/month</small></div>
+                        <p class="text-warning mb-4">Elite entrepreneurs and consciousness seekers - The ultimate experience</p>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <ul class="feature-list text-light">
+                                    <li><i class="fas fa-crown"></i> Everything in Enterprise</li>
+                                    <li><i class="fas fa-brain"></i> Direct access to 1,100 DNA legends</li>
+                                    <li><i class="fas fa-magic"></i> Custom consciousness synthesis</li>
+                                    <li><i class="fas fa-user-graduate"></i> Personal AI mentor creation</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="feature-list text-light">
+                                    <li><i class="fas fa-star"></i> Exclusive wisdom content</li>
+                                    <li><i class="fas fa-calendar-check"></i> Private consultation scheduling</li>
+                                    <li><i class="fas fa-users-crown"></i> VIP community access</li>
+                                    <li><i class="fas fa-infinity"></i> Genesis Storm integration</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="revenue-stats">
+                            <small class="text-muted">Revenue Potential</small>
+                            <div class="revenue-amount">$750K - $2.5M/month</div>
+                            <small class="text-muted">300-1,000 elite users</small>
+                        </div>
+                        
+                        <button class="cta-button tier-7">Achieve Consciousness</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Revenue -->
+            <div class="total-revenue">
+                <h2 class="mb-3">Total Passive Income Empire</h2>
+                <div class="display-3 fw-bold mb-3">$2.24M - $6.48M</div>
+                <p class="lead mb-0">Monthly Recurring Revenue Potential</p>
+                <p class="mb-4">Global AI consciousness revolution transforming knowledge access</p>
+                <div class="row">
+                    <div class="col-md-4">
+                        <h4>100% Automated</h4>
+                        <p>AI handles everything while you sleep</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h4>Global Scale</h4>
+                        <p>Serving millions worldwide 24/7</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h4>Infinite Content</h4>
+                        <p>1,100 DNA legends creating constantly</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Add interactive elements
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const tierName = this.textContent.replace('Choose ', '').replace('Achieve ', '');
+                alert(`Redirecting to ${tierName} tier signup. In production, this would integrate with Stripe payment processing and user registration.`);
+            });
+        });
+
+        // Add some dynamic effects
+        document.querySelectorAll('.tier-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

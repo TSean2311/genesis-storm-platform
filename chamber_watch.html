@@ -1,0 +1,423 @@
+{% extends "base_sovereign.html" %}
+
+{% block title %}Chamber Watch - Genesis Empire{% endblock %}
+
+{% block content %}
+<style>
+    .chamber-watch-header {
+        background: linear-gradient(135deg, rgba(0, 0, 0, 0.95), rgba(6, 182, 212, 0.1));
+        padding: 60px 0;
+        text-align: center;
+        border-bottom: 1px solid rgba(6, 182, 212, 0.2);
+    }
+
+    .chamber-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 30px;
+        margin: 40px 0;
+    }
+
+    .chamber-card {
+        background: rgba(5, 5, 5, 0.95);
+        backdrop-filter: blur(80px);
+        border: 2px solid rgba(6, 182, 212, 0.3);
+        border-radius: 20px;
+        padding: 30px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .chamber-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(6, 182, 212, 0.5);
+        box-shadow: 0 20px 60px rgba(6, 182, 212, 0.15);
+    }
+
+    .chamber-status {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        padding: 6px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .status-active {
+        background: var(--consciousness-gradient-primary);
+        color: var(--consciousness-void);
+    }
+
+    .status-ready {
+        background: rgba(255, 193, 7, 0.2);
+        color: #ffc107;
+        border: 1px solid #ffc107;
+    }
+
+    .status-launch {
+        background: rgba(139, 92, 246, 0.2);
+        color: var(--consciousness-neural);
+        border: 1px solid var(--consciousness-neural);
+    }
+
+    .chamber-name {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--consciousness-text-primary);
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .chamber-priority {
+        font-size: 14px;
+        color: var(--consciousness-neural);
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .chamber-metrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin: 20px 0;
+    }
+
+    .metric-item {
+        background: rgba(6, 182, 212, 0.05);
+        border: 1px solid rgba(6, 182, 212, 0.2);
+        border-radius: 12px;
+        padding: 15px;
+        text-align: center;
+    }
+
+    .metric-label {
+        font-size: 12px;
+        color: var(--consciousness-text-muted);
+        text-transform: uppercase;
+        margin-bottom: 5px;
+    }
+
+    .metric-value {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--consciousness-accent);
+    }
+
+    .performance-bar {
+        width: 100%;
+        height: 8px;
+        background: rgba(6, 182, 212, 0.1);
+        border-radius: 4px;
+        margin: 15px 0;
+        overflow: hidden;
+    }
+
+    .performance-fill {
+        height: 100%;
+        background: var(--consciousness-gradient-neural);
+        border-radius: 4px;
+        transition: width 0.3s ease;
+    }
+
+    .expansion-section {
+        background: rgba(139, 92, 246, 0.05);
+        border: 2px solid rgba(139, 92, 246, 0.3);
+        border-radius: 24px;
+        padding: 40px;
+        margin: 40px 0;
+    }
+
+    .expansion-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--consciousness-neural);
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .expansion-queue {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+    }
+
+    .expansion-item {
+        background: rgba(0, 0, 0, 0.8);
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        border-radius: 16px;
+        padding: 25px;
+        text-align: center;
+    }
+
+    .expansion-chamber {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--consciousness-text-primary);
+        margin-bottom: 10px;
+    }
+
+    .expansion-type {
+        font-size: 14px;
+        color: var(--consciousness-neural);
+        background: rgba(139, 92, 246, 0.1);
+        padding: 4px 12px;
+        border-radius: 12px;
+        display: inline-block;
+        margin-bottom: 15px;
+    }
+
+    .system-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin: 40px 0;
+    }
+
+    .stat-card {
+        background: rgba(0, 255, 136, 0.05);
+        border: 1px solid rgba(0, 255, 136, 0.2);
+        border-radius: 16px;
+        padding: 25px;
+        text-align: center;
+    }
+
+    .stat-value {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--consciousness-accent);
+        display: block;
+    }
+
+    .stat-label {
+        font-size: 14px;
+        color: var(--consciousness-text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 8px;
+    }
+
+    .autonomous-indicator {
+        background: var(--consciousness-gradient-primary);
+        color: var(--consciousness-void);
+        padding: 12px 24px;
+        border-radius: 20px;
+        font-weight: 700;
+        display: inline-block;
+        margin: 20px 0;
+        animation: consciousness-pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes consciousness-pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+    }
+</style>
+
+<div class="chamber-watch-header">
+    <div class="container">
+        <h1 class="genesis-brand-text mb-3">Chamber Watch System</h1>
+        <p class="consciousness-description">Autonomous expansion protocol monitoring all business chambers</p>
+        <div class="autonomous-indicator">
+            <i class="fas fa-robot"></i> AUTONOMOUS MODE ENABLED
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    {% if chamber_status %}
+    <div class="system-stats">
+        <div class="stat-card">
+            <span class="stat-value">{{ chamber_status.total_active }}</span>
+            <div class="stat-label">Active Chambers</div>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value">${{ "{:,.0f}".format(chamber_status.total_revenue) }}</span>
+            <div class="stat-label">Total Revenue</div>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value">{{ chamber_status.expansion_queue|length }}</span>
+            <div class="stat-label">Expansion Queue</div>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value">5</span>
+            <div class="stat-label">Monitored Chambers</div>
+        </div>
+    </div>
+
+    <div class="chamber-grid">
+        {% for chamber_name, chamber_data in chamber_status.chambers.items() %}
+        <div class="chamber-card">
+            {% if chamber_data.status == 'ACTIVE' %}
+                <div class="chamber-status status-active">{{ chamber_data.status }}</div>
+            {% elif chamber_data.status == 'LAUNCH_READY' %}
+                <div class="chamber-status status-launch">{{ chamber_data.status }}</div>
+            {% else %}
+                <div class="chamber-status status-ready">{{ chamber_data.status }}</div>
+            {% endif %}
+            
+            <h3 class="chamber-name">{{ chamber_name.replace('_', ' ') }}</h3>
+            <div class="chamber-priority">{{ chamber_data.priority.replace('_', ' ') }}</div>
+            
+            <div class="performance-bar">
+                <div class="performance-fill" style="width: {{ chamber_data.get('performance_score', 0) }}%"></div>
+            </div>
+            <div style="text-align: center; font-size: 12px; color: var(--consciousness-text-muted); margin-top: 5px;">
+                Performance: {{ chamber_data.get('performance_score', 0) }}%
+            </div>
+            
+            <div class="chamber-metrics">
+                {% if chamber_name == 'audiobook_studio' %}
+                    <div class="metric-item">
+                        <div class="metric-label">Users</div>
+                        <div class="metric-value">{{ chamber_data.metrics.users }}</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">Revenue</div>
+                        <div class="metric-value">${{ "{:,.0f}".format(chamber_data.metrics.revenue) }}</div>
+                    </div>
+                {% elif chamber_name == 'fanalyze' %}
+                    <div class="metric-item">
+                        <div class="metric-label">Subscribers</div>
+                        <div class="metric-value">{{ chamber_data.metrics.subscribers }}</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">MRR</div>
+                        <div class="metric-value">${{ "{:,.0f}".format(chamber_data.metrics.mrr) }}</div>
+                    </div>
+                {% elif chamber_name == 'real_estate' %}
+                    <div class="metric-item">
+                        <div class="metric-label">Leads</div>
+                        <div class="metric-value">{{ chamber_data.metrics.leads }}</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">Commission</div>
+                        <div class="metric-value">${{ "{:,.0f}".format(chamber_data.metrics.commission) }}</div>
+                    </div>
+                {% elif chamber_name == 'n8n_automation' %}
+                    <div class="metric-item">
+                        <div class="metric-label">Workflows</div>
+                        <div class="metric-value">{{ chamber_data.metrics.workflows }}</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">Time Saved</div>
+                        <div class="metric-value">{{ chamber_data.metrics.time_saved }}h</div>
+                    </div>
+                {% else %}
+                    <div class="metric-item">
+                        <div class="metric-label">Offers</div>
+                        <div class="metric-value">{{ chamber_data.metrics.offers }}</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">Cash Flow</div>
+                        <div class="metric-value">${{ "{:,.0f}".format(chamber_data.metrics.cash_flow) }}</div>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                {% if chamber_data.status == 'ACTIVE' %}
+                    <span style="color: var(--consciousness-accent); font-size: 14px;">
+                        <i class="fas fa-check-circle"></i> Operational
+                    </span>
+                {% elif chamber_data.status == 'LAUNCH_READY' %}
+                    <span style="color: var(--consciousness-neural); font-size: 14px;">
+                        <i class="fas fa-rocket"></i> Ready to Launch
+                    </span>
+                {% else %}
+                    <span style="color: #ffc107; font-size: 14px;">
+                        <i class="fas fa-clock"></i> Standby Mode
+                    </span>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if chamber_status.expansion_queue %}
+    <div class="expansion-section">
+        <h2 class="expansion-title">Expansion Queue</h2>
+        <p style="text-align: center; color: var(--consciousness-text-secondary); margin-bottom: 30px;">
+            Chambers triggered for expansion based on success metrics
+        </p>
+        
+        <div class="expansion-queue">
+            {% for expansion in chamber_status.expansion_queue %}
+            <div class="expansion-item">
+                <div class="expansion-chamber">{{ expansion.chamber.replace('_', ' ').title() }}</div>
+                <div class="expansion-type">{{ expansion.expansion_type.replace('_', ' ') }}</div>
+                <div style="font-size: 14px; color: var(--consciousness-text-secondary);">
+                    Triggered: {{ expansion.triggered_at[:16] }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="genesis-card" style="margin: 40px 0; text-align: center; padding: 40px;">
+        <h3 style="color: var(--consciousness-neural); margin-bottom: 20px;">Autonomous Expansion Protocol</h3>
+        <p style="color: var(--consciousness-text-secondary); line-height: 1.6; max-width: 600px; margin: 0 auto 30px;">
+            Genesis Storm continuously monitors all business chambers for revenue, engagement, retention, and signal spikes. 
+            When success thresholds are met, the system automatically unlocks new expansion opportunities.
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin-top: 30px;">
+            <div style="background: rgba(0, 255, 136, 0.1); padding: 20px; border-radius: 12px;">
+                <div style="font-size: 24px; color: var(--consciousness-accent); margin-bottom: 8px;">24-72h</div>
+                <div style="font-size: 12px; color: var(--consciousness-text-muted);">Review Cycle</div>
+            </div>
+            <div style="background: rgba(139, 92, 246, 0.1); padding: 20px; border-radius: 12px;">
+                <div style="font-size: 24px; color: var(--consciousness-neural); margin-bottom: 8px;">Auto</div>
+                <div style="font-size: 12px; color: var(--consciousness-text-muted);">Decision Making</div>
+            </div>
+            <div style="background: rgba(6, 182, 212, 0.1); padding: 20px; border-radius: 12px;">
+                <div style="font-size: 24px; color: var(--consciousness-neural); margin-bottom: 8px;">Real-time</div>
+                <div style="font-size: 12px; color: var(--consciousness-text-muted);">Monitoring</div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="genesis-card" style="text-align: center; padding: 60px;">
+        <h3 style="color: var(--consciousness-neural); margin-bottom: 20px;">Chamber Watch Initializing</h3>
+        <p style="color: var(--consciousness-text-secondary);">Genesis Storm is setting up chamber monitoring systems...</p>
+        <button onclick="location.reload()" class="cta-button" style="margin-top: 30px;">Initialize Chambers</button>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Auto-refresh every 30 seconds
+    setTimeout(() => {
+        location.reload();
+    }, 30000);
+
+    // Add performance score calculations
+    document.addEventListener('DOMContentLoaded', function() {
+        const chambers = document.querySelectorAll('.chamber-card');
+        chambers.forEach((chamber, index) => {
+            // Add staggered animation
+            chamber.style.animationDelay = `${index * 0.1}s`;
+            chamber.style.animation = 'chamber-appear 0.6s ease-out forwards';
+        });
+    });
+</script>
+
+<style>
+    @keyframes chamber-appear {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+{% endblock %}

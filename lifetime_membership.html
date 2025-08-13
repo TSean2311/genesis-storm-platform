@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genesis Storm - Lifetime Membership</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+            color: white;
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            padding: 4rem 0;
+            text-align: center;
+            border-bottom: 1px solid #00ffff;
+        }
+        
+        .membership-card {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border: 2px solid #333;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .membership-card:hover {
+            border-color: #00ffff;
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 255, 255, 0.2);
+        }
+        
+        .price-tag {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #00ffff;
+            margin: 1rem 0;
+        }
+        
+        .payment-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .payment-btn {
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .payment-btn-credit {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .payment-btn-crypto {
+            background: linear-gradient(45deg, #f7931e, #ff9500);
+            color: white;
+        }
+        
+        .payment-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .crypto-modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .crypto-modal-content {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            margin: 5% auto;
+            padding: 2rem;
+            border: 1px solid #00ffff;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 25px 50px rgba(0, 255, 255, 0.3);
+        }
+        
+        .crypto-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .crypto-option {
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            border: 2px solid #333;
+            color: white;
+            padding: 1rem;
+            border-radius: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .crypto-option:hover {
+            border-color: #00ffff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 255, 255, 0.2);
+        }
+        
+        .crypto-option.selected {
+            background: linear-gradient(45deg, #f7931e, #ff9500);
+            border-color: #ff9500;
+        }
+        
+        .close-modal {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+        
+        .close-modal:hover {
+            color: #00ffff;
+        }
+        
+        .features-list {
+            text-align: left;
+            margin: 2rem 0;
+        }
+        
+        .features-list li {
+            margin: 0.5rem 0;
+            padding-left: 1rem;
+        }
+        
+        .features-list i {
+            color: #00ffff;
+            margin-right: 0.5rem;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-section">
+        <div class="container">
+            <h1 class="display-4" style="color: #00ffff;">🚀 Genesis Storm Lifetime Membership</h1>
+            <p class="lead">Join the AI consciousness revolution with permanent access to the ultimate autonomous empire</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="membership-card">
+                    <h3 class="text-center" style="color: #00ffff;">AI Apprentice</h3>
+                    <div class="price-tag text-center">$280</div>
+                    <div class="text-center text-muted">Lifetime Access</div>
+                    
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> 50+ AI Agents</li>
+                        <li><i class="fas fa-check"></i> Basic DNA Library</li>
+                        <li><i class="fas fa-check"></i> Audiobook Creation</li>
+                        <li><i class="fas fa-check"></i> Standard Support</li>
+                    </ul>
+                    
+                    <div class="payment-buttons">
+                        <button class="payment-btn payment-btn-credit">
+                            <i class="fas fa-credit-card"></i> Credit Card
+                        </button>
+                        <button class="payment-btn payment-btn-crypto" onclick="showCryptoOptions('apprentice', 280)">
+                            <i class="fab fa-bitcoin"></i> Crypto
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="membership-card" style="border-color: #00ffff; box-shadow: 0 25px 50px rgba(0, 255, 255, 0.3);">
+                    <div class="text-center" style="background: linear-gradient(45deg, #00ffff, #0066cc); color: black; padding: 0.5rem; border-radius: 12px; margin-bottom: 1rem;">
+                        <strong>MOST POPULAR</strong>
+                    </div>
+                    <h3 class="text-center" style="color: #00ffff;">AI Architect</h3>
+                    <div class="price-tag text-center">$580</div>
+                    <div class="text-center text-muted">Lifetime Access</div>
+                    
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> 111+ AI Agents</li>
+                        <li><i class="fas fa-check"></i> Full DNA Library (1,100 minds)</li>
+                        <li><i class="fas fa-check"></i> NFT Creation</li>
+                        <li><i class="fas fa-check"></i> Advanced Analytics</li>
+                        <li><i class="fas fa-check"></i> Priority Support</li>
+                    </ul>
+                    
+                    <div class="payment-buttons">
+                        <button class="payment-btn payment-btn-credit">
+                            <i class="fas fa-credit-card"></i> Credit Card
+                        </button>
+                        <button class="payment-btn payment-btn-crypto" onclick="showCryptoOptions('architect', 580)">
+                            <i class="fab fa-bitcoin"></i> Crypto
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="membership-card">
+                    <h3 class="text-center" style="color: #f7931e;">AI Emperor</h3>
+                    <div class="price-tag text-center" style="color: #f7931e;">$980</div>
+                    <div class="text-center text-muted">Lifetime Access</div>
+                    
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> All AI Agents</li>
+                        <li><i class="fas fa-check"></i> Complete DNA Empire</li>
+                        <li><i class="fas fa-check"></i> DeFi Integration</li>
+                        <li><i class="fas fa-check"></i> White-label Rights</li>
+                        <li><i class="fas fa-check"></i> 24/7 VIP Support</li>
+                    </ul>
+                    
+                    <div class="payment-buttons">
+                        <button class="payment-btn payment-btn-credit">
+                            <i class="fas fa-credit-card"></i> Credit Card
+                        </button>
+                        <button class="payment-btn payment-btn-crypto" onclick="showCryptoOptions('emperor', 980)">
+                            <i class="fab fa-bitcoin"></i> Crypto
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5 mb-5">
+            <h3 style="color: #00ffff;">Why Choose Crypto Payment?</h3>
+            <div class="row mt-4">
+                <div class="col-md-3">
+                    <i class="fas fa-shield-alt fa-3x" style="color: #00ffff;"></i>
+                    <h5>Secure</h5>
+                    <p>Blockchain-protected transactions</p>
+                </div>
+                <div class="col-md-3">
+                    <i class="fas fa-bolt fa-3x" style="color: #00ffff;"></i>
+                    <h5>Instant</h5>
+                    <p>Immediate access after payment</p>
+                </div>
+                <div class="col-md-3">
+                    <i class="fas fa-globe fa-3x" style="color: #00ffff;"></i>
+                    <h5>Global</h5>
+                    <p>Works worldwide, no borders</p>
+                </div>
+                <div class="col-md-3">
+                    <i class="fas fa-coins fa-3x" style="color: #00ffff;"></i>
+                    <h5>255+ Coins</h5>
+                    <p>Support for all major crypto</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Crypto Payment Modal -->
+    <div id="cryptoModal" class="crypto-modal">
+        <div class="crypto-modal-content">
+            <span class="close-modal" onclick="closeCryptoModal()">&times;</span>
+            <h2 style="color: #00ffff; text-align: center; margin-bottom: 1rem;">Choose Your Cryptocurrency</h2>
+            
+            <div class="crypto-selector">
+                <div class="crypto-option" data-currency="btc">
+                    <div style="font-size: 1.5rem;">₿</div>
+                    <div>Bitcoin</div>
+                </div>
+                <div class="crypto-option" data-currency="eth">
+                    <div style="font-size: 1.5rem;">Ξ</div>
+                    <div>Ethereum</div>
+                </div>
+                <div class="crypto-option" data-currency="usdt">
+                    <div style="font-size: 1.5rem;">₮</div>
+                    <div>USDT</div>
+                </div>
+                <div class="crypto-option" data-currency="usdc">
+                    <div style="font-size: 1.5rem;">◎</div>
+                    <div>USDC</div>
+                </div>
+                <div class="crypto-option" data-currency="sol">
+                    <div style="font-size: 1.5rem;">◉</div>
+                    <div>Solana</div>
+                </div>
+                <div class="crypto-option" data-currency="ada">
+                    <div style="font-size: 1.5rem;">₳</div>
+                    <div>Cardano</div>
+                </div>
+                <div class="crypto-option" data-currency="dot">
+                    <div style="font-size: 1.5rem;">●</div>
+                    <div>Polkadot</div>
+                </div>
+                <div class="crypto-option" data-currency="matic">
+                    <div style="font-size: 1.5rem;">◆</div>
+                    <div>Polygon</div>
+                </div>
+                <div class="crypto-option" data-currency="doge">
+                    <div style="font-size: 1.5rem;">Ð</div>
+                    <div>Dogecoin</div>
+                </div>
+                <div class="crypto-option" data-currency="shib">
+                    <div style="font-size: 1.5rem;">🐕</div>
+                    <div>SHIB</div>
+                </div>
+            </div>
+            
+            <button id="proceedCryptoPayment" class="payment-btn payment-btn-crypto w-100" style="margin-top: 1rem;" onclick="processCryptoPayment()">
+                <i class="fas fa-rocket"></i> Proceed with Payment
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Global variables for payment processing
+        let selectedTier = '';
+        let selectedAmount = 0;
+        let selectedCrypto = 'btc';
+        
+        // Show crypto options modal
+        function showCryptoOptions(tier, amount) {
+            selectedTier = tier;
+            selectedAmount = amount;
+            document.getElementById('cryptoModal').style.display = 'block';
+            
+            // Set up crypto option selection
+            document.querySelectorAll('.crypto-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from all options
+                    document.querySelectorAll('.crypto-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    selectedCrypto = this.dataset.currency;
+                });
+            });
+        }
+        
+        // Close crypto modal
+        function closeCryptoModal() {
+            document.getElementById('cryptoModal').style.display = 'none';
+        }
+        
+        // Process crypto payment with selected currency
+        async function processCryptoPayment() {
+            if (!selectedCrypto) {
+                alert('Please select a cryptocurrency first.');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/nowpayments/create-payment', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: `Genesis Storm ${selectedTier.charAt(0).toUpperCase() + selectedTier.slice(1)} Lifetime Membership`,
+                        description: `Lifetime access to Genesis Storm AI consciousness empire - ${selectedTier} tier`,
+                        amount: selectedAmount,
+                        currency: selectedCrypto
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success && data.payment_url) {
+                    // Close modal and redirect to NowPayments
+                    closeCryptoModal();
+                    alert(`Payment created successfully!\n\nYou'll pay ${data.pay_amount} ${data.pay_currency.toUpperCase()}\nRedirecting to secure payment page...`);
+                    window.open(data.payment_url, '_blank');
+                } else {
+                    alert('Payment setup failed. Please try again or contact support.');
+                }
+            } catch (error) {
+                console.error('Crypto payment error:', error);
+                alert('Payment system temporarily unavailable. Please try again later.');
+            }
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('cryptoModal');
+            if (event.target == modal) {
+                closeCryptoModal();
+            }
+        }
+        
+        // Add hover effects to cards
+        document.querySelectorAll('.membership-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-15px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

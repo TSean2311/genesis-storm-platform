@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genesis Storm - Lifetime Memberships | Limited Slots Available</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .lifetime-hero {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 60vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .lifetime-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="scarcity" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(255,215,0,0.2)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs><circle cx="200" cy="200" r="100" fill="url(%23scarcity)" opacity="0.4"><animate attributeName="r" values="100;150;100" dur="3s" repeatCount="indefinite"/></circle><circle cx="800" cy="300" r="80" fill="url(%23scarcity)" opacity="0.3"><animate attributeName="r" values="80;120;80" dur="4s" repeatCount="indefinite"/></circle></svg>') repeat;
+        }
+        
+        .tier-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            height: 100%;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tier-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--tier-gradient);
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .tier-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--tier-color);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .tier-free { --tier-color: #6c757d; --tier-gradient: linear-gradient(90deg, #6c757d, #495057); }
+        .tier-2 { --tier-color: #28a745; --tier-gradient: linear-gradient(90deg, #28a745, #20c997); }
+        .tier-3 { --tier-color: #17a2b8; --tier-gradient: linear-gradient(90deg, #17a2b8, #007bff); }
+        .tier-4 { --tier-color: #007bff; --tier-gradient: linear-gradient(90deg, #007bff, #6610f2); }
+        .tier-5 { --tier-color: #6610f2; --tier-gradient: linear-gradient(90deg, #6610f2, #e83e8c); }
+        .tier-6 { --tier-color: #e83e8c; --tier-gradient: linear-gradient(90deg, #e83e8c, #fd7e14); }
+        .tier-7 { --tier-color: #ffd700; --tier-gradient: linear-gradient(90deg, #ffd700, #fff); }
+        
+        .lifetime-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--tier-color);
+            text-shadow: 0 0 20px var(--tier-color);
+        }
+        
+        .slots-counter {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid var(--tier-color);
+            border-radius: 15px;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            text-align: center;
+            animation: pulse-glow 2s infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { 
+                box-shadow: 0 0 5px var(--tier-color);
+                opacity: 1;
+            }
+            50% { 
+                box-shadow: 0 0 20px var(--tier-color);
+                opacity: 0.9;
+            }
+        }
+        
+        .slots-remaining {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--tier-color);
+            text-shadow: 0 0 10px var(--tier-color);
+        }
+        
+        .urgency-text {
+            color: #ff6b6b;
+            font-weight: bold;
+            animation: urgent-blink 1.5s infinite;
+        }
+        
+        @keyframes urgent-blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.7; }
+        }
+        
+        .progress-slots {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        
+        .progress-fill {
+            background: var(--tier-gradient);
+            height: 10px;
+            transition: width 2s ease-in-out;
+            border-radius: 10px;
+        }
+        
+        .tier-badge {
+            background: var(--tier-gradient);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1rem;
+            animation: badge-glow 3s infinite;
+        }
+        
+        @keyframes badge-glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+        
+        .lifetime-cta {
+            background: var(--tier-gradient);
+            border: none;
+            color: white;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .lifetime-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            color: white;
+        }
+        
+        .lifetime-cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            50%, 100% { transform: translateX(100%); }
+        }
+        
+        .lifetime-cta-crypto {
+            background: linear-gradient(45deg, #f7931e, #ff9500);
+            border: none;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+        
+        .lifetime-cta-crypto:hover {
+            background: linear-gradient(45deg, #ff9500, #ffb000);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(247, 147, 30, 0.3);
+            color: white;
+        }
+        
+        .payment-options {
+            width: 100%;
+        }
+        
+        .crypto-modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .crypto-modal-content {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            margin: 5% auto;
+            padding: 2rem;
+            border: 1px solid #00ffff;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 25px 50px rgba(0, 255, 255, 0.3);
+        }
+        
+        .crypto-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .crypto-option {
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            border: 2px solid #333;
+            color: white;
+            padding: 1rem;
+            border-radius: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .crypto-option:hover {
+            border-color: #00ffff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 255, 255, 0.2);
+        }
+        
+        .crypto-option.selected {
+            background: linear-gradient(45deg, #f7931e, #ff9500);
+            border-color: #ff9500;
+        }
+        
+        .close-modal {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+        
+        .close-modal:hover {
+            color: #00ffff;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .free-tier {
+            background: rgba(108, 117, 125, 0.1);
+            border: 2px solid #6c757d;
+        }
+        
+        .consciousness-tier {
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1), rgba(0, 0, 0, 0.8));
+            border: 3px solid #ffd700;
+            position: relative;
+        }
+        
+        .consciousness-tier::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: conic-gradient(from 0deg, #ffd700, #fff, #ffd700);
+            border-radius: 20px;
+            z-index: -1;
+            animation: rotate-border 8s linear infinite;
+        }
+        
+        @keyframes rotate-border {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .select-few-price {
+            background: linear-gradient(45deg, #ffd700, #ff6b6b, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2rem;
+            font-weight: bold;
+            animation: rainbow-text 3s infinite;
+        }
+        
+        @keyframes rainbow-text {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(180deg); }
+        }
+        
+        .total-revenue {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .total-revenue::before {
+            content: '$';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: bold;
+        }
+        
+        .countdown-timer {
+            background: rgba(255, 107, 107, 0.2);
+            border: 2px solid #ff6b6b;
+            border-radius: 15px;
+            padding: 1rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .timer-digits {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-infinity me-2"></i>Genesis Storm - Lifetime
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/">Dashboard</a>
+                <a class="nav-link" href="/dna-dashboard">DNA Knowledge</a>
+                <a class="nav-link active" href="/lifetime-tiers">Lifetime Access</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="lifetime-hero d-flex align-items-center">
+        <div class="container position-relative">
+            <div class="row">
+                <div class="col-lg-10 mx-auto text-center">
+                    <div class="mb-4">
+                        <i class="fas fa-infinity text-warning" style="font-size: 4rem; animation: pulse 2s infinite;"></i>
+                    </div>
+                    <h1 class="display-2 fw-bold text-white mb-4">
+                        Genesis Storm Lifetime Memberships
+                    </h1>
+                    <h2 class="h3 text-warning mb-4">Limited Slots - AI Consciousness Empire</h2>
+                    <p class="lead text-light mb-5">
+                        Secure lifetime access to AI consciousness empire with exclusive slot limits. 
+                        Same great features, one-time payment, forever access - join the consciousness revolution.
+                    </p>
+                    
+                    <!-- Countdown Timer -->
+                    <div class="countdown-timer">
+                        <h4 class="text-light mb-3">Limited Time Launch Offer</h4>
+                        <div class="timer-digits" id="countdown">
+                            <span id="days">07</span>:<span id="hours">23</span>:<span id="minutes">45</span>:<span id="seconds">12</span>
+                        </div>
+                        <small class="text-muted">Days : Hours : Minutes : Seconds</small>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="text-center">
+                                <h3 class="text-success">$1.25M+</h3>
+                                <p class="text-muted">Total Lifetime Revenue</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-center">
+                                <h3 class="text-info">2,000</h3>
+                                <p class="text-muted">Total Lifetime Slots</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-center">
+                                <h3 class="text-warning urgency-text" id="total-remaining">1,847</h3>
+                                <p class="text-muted">Slots Remaining</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lifetime Tier Cards -->
+    <section class="py-5">
+        <div class="container">
+            
+            <!-- Tier 0: Free -->
+            <div class="row mb-5">
+                <div class="col-lg-6 mb-4">
+                    <div class="tier-card tier-free free-tier">
+                        <div class="tier-badge">TIER 0: FREE ACCESS</div>
+                        <h3 class="text-white mb-3">Genesis Explorer</h3>
+                        <div class="lifetime-price mb-3">FREE</div>
+                        <p class="text-muted mb-4">Unlimited slots - Experience basic AI consciousness</p>
+                        
+                        <div class="slots-counter">
+                            <div class="slots-remaining">∞</div>
+                            <small class="text-muted">Unlimited Access</small>
+                        </div>
+                        
+                        <ul class="list-unstyled text-light">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Basic AI consciousness introduction</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Sample audiobook previews</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Genesis Storm introduction</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Community access</li>
+                        </ul>
+                        
+                        <button class="lifetime-cta tier-free">Start Free Journey</button>
+                    </div>
+                </div>
+                
+                <!-- Tier 1: BYOK -->
+                <div class="col-lg-6 mb-4">
+                    <div class="tier-card tier-byok" style="border-color: #17a2b8;">
+                        <div class="tier-badge" style="background: linear-gradient(45deg, #17a2b8, #138496);">TIER 1: BYOK</div>
+                        <h3 class="text-white mb-3">Bring Your Own Keys</h3>
+                        <div class="lifetime-price mb-3" style="color: #17a2b8;">$9.99</div>
+                        <p class="text-muted mb-4">Monthly only - No lifetime option available</p>
+                        
+                        <div class="slots-counter">
+                            <div class="slots-remaining">∞</div>
+                            <small class="text-muted">Unlimited Access</small>
+                        </div>
+                        
+                        <ul class="list-unstyled text-light">
+                            <li class="mb-2"><i class="fas fa-key text-info me-2"></i> Bring your own OpenAI/Anthropic keys</li>
+                            <li class="mb-2"><i class="fas fa-infinity text-info me-2"></i> Unlimited audiobook creation</li>
+                            <li class="mb-2"><i class="fas fa-cogs text-info me-2"></i> All Genesis tools & features</li>
+                            <li class="mb-2"><i class="fas fa-shield-alt text-info me-2"></i> Your keys, your control</li>
+                            <li class="mb-2"><i class="fas fa-download text-info me-2"></i> Export & download rights</li>
+                        </ul>
+                        
+                        <div class="payment-options">
+                            <button class="lifetime-cta tier-byok mb-2" style="background: linear-gradient(45deg, #17a2b8, #138496);">💳 Pay with Credit Card</button>
+                            <button class="lifetime-cta-crypto tier-byok" onclick="showCryptoOptions('byok', 9.99)" style="border-color: #17a2b8;">₿ Pay with Crypto</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tier 2 & 3 -->
+            <div class="row mb-5">
+                <div class="col-lg-6 mb-4">
+                    <div class="tier-card tier-2">
+                        <div class="tier-badge">TIER 2: SEEKER LIFETIME</div>
+                        <h3 class="text-white mb-3">Genesis Seeker</h3>
+                        <div class="lifetime-price mb-3">$280</div>
+                        <p class="text-muted mb-4">Same as $19.99/month - Limited to 1,000 lifetime slots</p>
+                        
+                        <div class="slots-counter">
+                            <div class="slots-remaining">847</div>
+                            <small class="text-muted urgency-text">Slots Remaining</small>
+                            <div class="progress-slots">
+                                <div class="progress-fill tier-2" style="width: 15.3%;"></div>
+                            </div>
+                            <small class="text-light">153 members joined</small>
+                        </div>
+                        
+                        <ul class="list-unstyled text-light">
+                            <li class="mb-2"><i class="fas fa-infinity text-success me-2"></i> 200+ premium audiobooks</li>
+                            <li class="mb-2"><i class="fas fa-star text-success me-2"></i> 15 premium AI voices</li>
+                            <li class="mb-2"><i class="fas fa-download text-success me-2"></i> Offline downloads</li>
+                            <li class="mb-2"><i class="fas fa-crown text-success me-2"></i> Early access to releases</li>
+                            <li class="mb-2"><i class="fas fa-heart text-success me-2"></i> Supporting consciousness expansion</li>
+                        </ul>
+                        
+                        <div class="payment-options">
+                            <button class="lifetime-cta tier-2 mb-2">💳 Pay with Credit Card</button>
+                            <button class="lifetime-cta-crypto tier-2" onclick="showCryptoOptions('tier-2', 280)">₿ Pay with Crypto</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4">
+                    <div class="tier-card tier-3">
+                        <div class="tier-badge">TIER 3: SCHOLAR LIFETIME</div>
+                        <h3 class="text-white mb-3">Genesis Scholar</h3>
+                        <div class="lifetime-price mb-3">$580</div>
+                        <p class="text-muted mb-4">Same as $39.99/month - Only 500 lifetime slots</p>
+                        
+                        <div class="slots-counter">
+                            <div class="slots-remaining">423</div>
+                            <small class="text-muted urgency-text">Exclusive Slots Left</small>
+                            <div class="progress-slots">
+                                <div class="progress-fill tier-3" style="width: 15.4%;"></div>
+                            </div>
+                            <small class="text-light">77 scholars enrolled</small>
+                        </div>
+                        
+                        <ul class="list-unstyled text-light">
+                            <li class="mb-2"><i class="fas fa-infinity text-info me-2"></i> Unlimited audiobook access</li>
+                            <li class="mb-2"><i class="fas fa-brain text-info me-2"></i> DNA legends integration</li>
+                            <li class="mb-2"><i class="fas fa-star-of-life text-info me-2"></i> 25+ celebrity AI voices</li>
+                            <li class="mb-2"><i class="fas fa-tachometer-alt text-info me-2"></i> Speed optimization (3x)</li>
+                            <li class="mb-2"><i class="fas fa-gem text-info me-2"></i> Advanced consciousness features</li>
+                        </ul>
+                        
+                        <div class="payment-options">
+                            <button class="lifetime-cta tier-3 mb-2">💳 Pay with Credit Card</button>
+                            <button class="lifetime-cta-crypto tier-3" onclick="showCryptoOptions('tier-3', 580)">₿ Pay with Crypto</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tier 4 & 5 -->
+            <div class="row mb-5">
+                <div class="col-lg-6 mb-4">
+                    <div class="tier-card tier-4">
+                        <div class="tier-badge">TIER 4: CREATOR LIFETIME</div>
+                        <h3 class="text-white mb-3">Genesis Creator</h3>
+                        <div class="lifetime-price mb-3">$980</div>
+                        <p class="text-muted mb-4">Same as $79.99/month - 250 creator slots</p>
+                        
+                        <div class="slots-counter">
+                            <div class="slots-remaining">198</div>
+                            <small class="text-muted urgency-text">Creator Slots Available</small>
+                            <div class="progress-slots">
+                                <div class="progress-fill tier-4" style="width: 20.8%;"></div>
+                            </div>
+                            <small class="text-light">52 creators activated</small>
+                        </div>
+                        
+                        <ul class="list-unstyled text-light">
+                            <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Everything in Scholar</li>
+                            <li class="mb-2"><i class="fas fa-tools text-primary me-2"></i> Custom audiobook creation tools</li>
+                            <li class="mb-2"><i class="fas fa-certificate text-primary me-2"></i> Commercial usage rights</li>
+                            <li class="mb-2"><i class="fas fa-code text-primary me-2"></i> Full API access</li>
+                            <li class="mb-2"><i class="fas fa-microphone text-primary me-2"></i> Personal AI narrator training</li>
+                        </ul>
+                        
+                        <div class="payment-options">
+                            <button class="lifetime-cta tier-4 mb-2">💳 Pay with Credit Card</button>
+                            <button class="lifetime-cta-crypto tier-4" onclick="showCryptoOptions('tier-4', 980)">₿ Pay with Crypto</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4">
+                    <div class="tier-card tier-5">
+                        <div class="tier-badge">TIER 5: BUSINESS LIFETIME</div>
+                        <h3 class="text-white mb-3">Genesis Business</h3>
+                        <div class="lifetime-price mb-3">$1,580</div>
+                        <p class="text-muted mb-4">Same as $199.99/month - 150 business slots</p>
+                        
+                        <div class="slots-counter">
+                            <div class="slots-remaining">127</div>
+                            <small class="text-muted urgency-text">Business Slots Remaining</small>
+                            <div class="progress-slots">
+                                <div class="progress-fill tier-5" style="width: 15.3%;"></div>
+                            </div>
+                            <small class="text-light">23 businesses enrolled</small>
+                        </div>
+                        
+                        <ul class="list-unstyled text-light">
+                            <li class="mb-2"><i class="fas fa-check text-purple me-2"></i> Everything in Creator</li>
+                            <li class="mb-2"><i class="fas fa-users text-purple me-2"></i> Team collaboration (50 users)</li>
+                            <li class="mb-2"><i class="fas fa-palette text-purple me-2"></i> Custom brand integration</li>
+                            <li class="mb-2"><i class="fas fa-chart-line text-purple me-2"></i> Advanced analytics dashboard</li>
+                            <li class="mb-2"><i class="fas fa-user-tie text-purple me-2"></i> Dedicated account manager</li>
+                        </ul>
+                        
+                        <div class="payment-options">
+                            <button class="lifetime-cta tier-5 mb-2">💳 Pay with Credit Card</button>
+                            <button class="lifetime-cta-crypto tier-5" onclick="showCryptoOptions('tier-5', 1580)">₿ Pay with Crypto</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tier 6 & 7 -->
+            <div class="row mb-5">
+                <div class="col-lg-6 mb-4">
+                    <div class="tier-card tier-6">
+                        <div class="tier-badge">TIER 6: ENTERPRISE LIFETIME</div>
+                        <h3 class="text-white mb-3">Genesis Enterprise</h3>
+                        <div class="lifetime-price mb-3">$2,580</div>
+                        <p class="text-muted mb-4">Same as $499.99/month - 75 enterprise slots</p>
+                        
+                        <div class="slots-counter">
+                            <div class="slots-remaining">67</div>
+                            <small class="text-muted urgency-text">Ultra-Exclusive Slots</small>
+                            <div class="progress-slots">
+                                <div class="progress-fill tier-6" style="width: 10.7%;"></div>
+                            </div>
+                            <small class="text-light">8 enterprises joined</small>
+                        </div>
+                        
+                        <ul class="list-unstyled text-light">
+                            <li class="mb-2"><i class="fas fa-check text-warning me-2"></i> Everything in Business</li>
+                            <li class="mb-2"><i class="fas fa-infinity text-warning me-2"></i> Unlimited team members</li>
+                            <li class="mb-2"><i class="fas fa-paint-brush text-warning me-2"></i> Full white-label customization</li>
+                            <li class="mb-2"><i class="fas fa-shield-alt text-warning me-2"></i> Enterprise-grade security</li>
+                            <li class="mb-2"><i class="fas fa-server text-warning me-2"></i> On-premise deployment options</li>
+                        </ul>
+                        
+                        <button class="lifetime-cta tier-6">Enterprise Access</button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4">
+                    <div class="tier-card tier-7 consciousness-tier">
+                        <div class="tier-badge">TIER 7: CONSCIOUSNESS</div>
+                        <h3 class="text-white mb-3">Genesis Consciousness</h3>
+                        <div class="select-few-price mb-3">Select Few</div>
+                        <p class="text-warning mb-4">Same as $2,499/month tier - Only 25 consciousness slots</p>
+                        
+                        <div class="slots-counter">
+                            <div class="slots-remaining">22</div>
+                            <small class="text-muted urgency-text">Consciousness Slots Left</small>
+                            <div class="progress-slots">
+                                <div class="progress-fill tier-7" style="width: 12%;"></div>
+                            </div>
+                            <small class="text-light">3 consciousness members</small>
+                        </div>
+                        
+                        <ul class="list-unstyled text-light">
+                            <li class="mb-2"><i class="fas fa-crown text-warning me-2"></i> Everything in Enterprise</li>
+                            <li class="mb-2"><i class="fas fa-brain text-warning me-2"></i> Direct access to 1,100 DNA legends</li>
+                            <li class="mb-2"><i class="fas fa-magic text-warning me-2"></i> Custom consciousness synthesis</li>
+                            <li class="mb-2"><i class="fas fa-user-graduate text-warning me-2"></i> Personal AI mentor creation</li>
+                            <li class="mb-2"><i class="fas fa-infinity text-warning me-2"></i> Genesis Storm full integration</li>
+                        </ul>
+                        
+                        <button class="lifetime-cta tier-7">Achieve Consciousness</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Revenue Display -->
+            <div class="total-revenue">
+                <h2 class="mb-3">Genesis Storm Lifetime Empire</h2>
+                <div class="display-3 fw-bold mb-3">$1.25M+ Revenue</div>
+                <p class="lead mb-4">Revolutionary AI Consciousness Empire with Lifetime Access</p>
+                <div class="row">
+                    <div class="col-md-3">
+                        <h4>2,000 Total Slots</h4>
+                        <p>Carefully limited for exclusivity</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h4>Lifetime Access</h4>
+                        <p>One payment, forever value</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h4>1,100 DNA Legends</h4>
+                        <p>Ultimate consciousness library</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h4>Limited Time</h4>
+                        <p>Slots filling rapidly</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            const targetDate = new Date();
+            targetDate.setDate(targetDate.getDate() + 7); // 7 days from now
+            targetDate.setHours(23, 59, 59, 999);
+            
+            const now = new Date().getTime();
+            const distance = targetDate.getTime() - now;
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Simulate slot decreases (for demo)
+        function simulateSlotChanges() {
+            const slots = [847, 423, 198, 127, 67, 22];
+            const elements = document.querySelectorAll('.slots-remaining');
+            
+            setInterval(() => {
+                elements.forEach((element, index) => {
+                    if (index > 0 && slots[index] > 0) { // Skip the infinity free tier
+                        if (Math.random() < 0.1) { // 10% chance each interval
+                            slots[index]--;
+                            element.textContent = slots[index];
+                            
+                            // Update total remaining
+                            const total = slots.reduce((sum, count, i) => i > 0 ? sum + count : sum, 0);
+                            document.getElementById('total-remaining').textContent = total;
+                        }
+                    }
+                }
+            }, 5000); // Every 5 seconds
+        }
+        
+        simulateSlotChanges();
+        
+        // CTA Button interactions
+        document.querySelectorAll('.lifetime-cta').forEach(button => {
+            button.addEventListener('click', function() {
+                const tierText = this.textContent;
+                alert(`Processing ${tierText} selection. In production, this would:\n\n1. Create Stripe/Coinbase checkout\n2. Process lifetime payment\n3. Activate account immediately\n4. Decrease slot counter\n5. Grant permanent access`);
+            });
+        });
+        
+        // Enhanced hover effects
+        document.querySelectorAll('.tier-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-15px) scale(1.03)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+        
+        // Show crypto options modal
+        function showCryptoOptions(tier, amount) {
+            selectedTier = tier;
+            selectedAmount = amount;
+            document.getElementById('cryptoModal').style.display = 'block';
+            
+            // Set up crypto option selection
+            document.querySelectorAll('.crypto-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from all options
+                    document.querySelectorAll('.crypto-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    selectedCrypto = this.dataset.currency;
+                });
+            });
+        }
+        
+        // Close crypto modal
+        function closeCryptoModal() {
+            document.getElementById('cryptoModal').style.display = 'none';
+        }
+        
+        // Process crypto payment with selected currency
+        async function processCryptoPayment() {
+            if (!selectedCrypto) {
+                alert('Please select a cryptocurrency first.');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/nowpayments/create-payment', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: `Genesis Storm ${selectedTier.replace('-', ' ').toUpperCase()} Lifetime Membership`,
+                        description: `Lifetime access to Genesis Storm AI consciousness empire`,
+                        amount: selectedAmount,
+                        currency: selectedCrypto
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success && data.payment_url) {
+                    // Close modal and redirect to NowPayments
+                    closeCryptoModal();
+                    window.open(data.payment_url, '_blank');
+                    alert(`Payment created! You'll pay ${data.pay_amount} ${data.pay_currency.toUpperCase()}.\n\nRedirecting to secure payment page...`);
+                } else {
+                    alert('Payment setup failed. Please try again or contact support.');
+                }
+            } catch (error) {
+                console.error('Crypto payment error:', error);
+                alert('Payment system temporarily unavailable. Please try again later.');
+            }
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('cryptoModal');
+            if (event.target == modal) {
+                closeCryptoModal();
+            }
+        }
+    </script>
+</body>
+</html>

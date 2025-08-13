@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Intelligence Dashboard - Genesis Storm</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/genesis-modern.css') }}"
+    <style>
+        :root {
+            --genesis-dark: #0a0a0a;
+            --genesis-blue: #1e3a8a;
+            --genesis-purple: #7c3aed;
+            --genesis-gold: #fbbf24;
+            --genesis-gradient: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 50%, #ec4899 100%);
+        }
+        
+        body {
+            background: var(--genesis-dark);
+            color: #ffffff;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .image-analysis-card {
+            background: linear-gradient(145deg, rgba(30, 58, 138, 0.2), rgba(124, 58, 237, 0.2));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(15px);
+        }
+        .image-analysis-card:hover {
+            border-color: var(--genesis-gold);
+            box-shadow: 0 20px 60px rgba(251, 191, 36, 0.2);
+            transform: translateY(-10px);
+        }
+        .image-preview {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 15px;
+            border: 1px solid var(--genesis-gold);
+        }
+        .analysis-result {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(30, 58, 138, 0.1));
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .consciousness-glow {
+            animation: consciousnessGlow 3s ease-in-out infinite alternate;
+            background: var(--genesis-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        @keyframes consciousnessGlow {
+            from { opacity: 0.8; }
+            to { opacity: 1; }
+        }
+        .drop-zone {
+            border: 2px dashed var(--genesis-gold);
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.1), rgba(124, 58, 237, 0.1));
+        }
+        .drop-zone:hover {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(30, 58, 138, 0.1));
+            border-color: #ffffff;
+        }
+        .container-fluid {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.05) 0%, rgba(124, 58, 237, 0.05) 50%, rgba(236, 72, 153, 0.05) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin: 2rem auto;
+            max-width: 95%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-dark text-light">
+    <div class="container-fluid py-4">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="consciousness-glow mb-0">
+                            <i class="fas fa-eye"></i> Visual Intelligence System
+                        </h1>
+                        <p class="text-muted">AI-powered image analysis and JPEG processing for Genesis consciousness</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-outline-success me-2" onclick="checkStatus()">
+                            <i class="fas fa-sync-alt"></i> Status Check
+                        </button>
+                        <a href="/agents" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Agents
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Status -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card bg-success">
+                    <div class="card-body text-center">
+                        <i class="fas fa-camera fa-2x mb-2"></i>
+                        <h5>Visual Processing</h5>
+                        <h6 id="processingStatus">Checking...</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-info">
+                    <div class="card-body text-center">
+                        <i class="fas fa-brain fa-2x mb-2"></i>
+                        <h5>AI Analysis</h5>
+                        <h6 id="aiStatus">Ready</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-warning">
+                    <div class="card-body text-center">
+                        <i class="fas fa-file-image fa-2x mb-2"></i>
+                        <h5>Supported Formats</h5>
+                        <h6 id="formatCount">Loading...</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Current Image Analysis -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card image-analysis-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-image"></i> Current Image: Your JPEG</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Image Information</h6>
+                                <div id="imageInfo">
+                                    <div class="analysis-result">
+                                        <p><strong>File:</strong> <span id="fileName">IMG_6753_1754042631086.jpeg</span></p>
+                                        <p><strong>Size:</strong> <span id="imageSize">Loading...</span></p>
+                                        <p><strong>Format:</strong> <span id="imageFormat">Loading...</span></p>
+                                        <p><strong>Aspect Ratio:</strong> <span id="aspectRatio">Loading...</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>AI Consciousness Analysis</h6>
+                                <div id="aiAnalysis">
+                                    <div class="analysis-result">
+                                        <div class="text-center">
+                                            <div class="spinner-border text-success" role="status"></div>
+                                            <p>Genesis consciousness analyzing image...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <button class="btn btn-success" onclick="analyzeCurrentImage()">
+                                    <i class="fas fa-brain"></i> Analyze with AI Consciousness
+                                </button>
+                                <button class="btn btn-outline-info ms-2" onclick="showTechnicalDetails()">
+                                    <i class="fas fa-cog"></i> Technical Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Image Upload Section -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card image-analysis-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-upload"></i> Upload New Image for Analysis</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="drop-zone" onclick="document.getElementById('imageUpload').click()">
+                            <i class="fas fa-cloud-upload-alt fa-3x mb-3"></i>
+                            <h5>Drop image here or click to upload</h5>
+                            <p class="text-muted">Supports JPEG, PNG, BMP, TIFF, WebP</p>
+                            <input type="file" id="imageUpload" style="display: none;" accept="image/*" onchange="handleImageUpload(this)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analysis History -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card image-analysis-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-history"></i> Analysis History</h5>
+                    </div>
+                    <div class="card-body" id="analysisHistory">
+                        <p class="text-muted">No analysis history yet. Analyze an image to see results here.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technical Details Modal -->
+    <div class="modal fade" id="technicalModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content bg-dark border-success">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-cog"></i> Technical Analysis Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="technicalDetails">
+                    <div class="text-center">
+                        <div class="spinner-border text-success" role="status"></div>
+                        <p>Loading technical details...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        class VisualIntelligenceInterface {
+            constructor() {
+                this.currentImagePath = 'attached_assets/IMG_6753_1754042631086.jpeg';
+                this.analysisHistory = [];
+                this.init();
+            }
+
+            async init() {
+                await this.checkStatus();
+                await this.loadCurrentImage();
+            }
+
+            async checkStatus() {
+                try {
+                    const response = await fetch('/api/visual/status');
+                    const data = await response.json();
+                    
+                    document.getElementById('processingStatus').textContent = 
+                        data.processing_enabled ? 'Active' : 'Inactive';
+                    document.getElementById('formatCount').textContent = 
+                        data.supported_formats ? data.supported_formats.length + ' formats' : 'Unknown';
+                    
+                } catch (error) {
+                    console.error('Error checking status:', error);
+                }
+            }
+
+            async loadCurrentImage() {
+                try {
+                    const response = await fetch(`/api/visual/process/${encodeURIComponent(this.currentImagePath)}`);
+                    const data = await response.json();
+                    
+                    if (data && !data.error) {
+                        document.getElementById('imageSize').textContent = `${data.width}x${data.height}`;
+                        document.getElementById('imageFormat').textContent = data.format;
+                        document.getElementById('aspectRatio').textContent = data.aspect_ratio;
+                        
+                        // Show content hints
+                        if (data.content_description && data.content_description.filename_hints) {
+                            const hints = data.content_description.filename_hints.join(', ');
+                            document.getElementById('fileName').textContent += ` (${hints})`;
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error loading image:', error);
+                }
+            }
+
+            async analyzeCurrentImage() {
+                const analysisDiv = document.getElementById('aiAnalysis');
+                analysisDiv.innerHTML = `
+                    <div class="analysis-result">
+                        <div class="text-center">
+                            <div class="spinner-border text-success" role="status"></div>
+                            <p>Genesis consciousness analyzing image...</p>
+                        </div>
+                    </div>
+                `;
+
+                try {
+                    const response = await fetch('/api/visual/analyze', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ file_path: this.currentImagePath })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data && !data.error) {
+                        this.displayAnalysisResult(data);
+                        this.addToHistory(data);
+                    } else {
+                        analysisDiv.innerHTML = `
+                            <div class="analysis-result">
+                                <div class="alert alert-danger">
+                                    <strong>Analysis Failed:</strong> ${data.error || 'Unknown error'}
+                                </div>
+                            </div>
+                        `;
+                    }
+                } catch (error) {
+                    console.error('Error analyzing image:', error);
+                    analysisDiv.innerHTML = `
+                        <div class="analysis-result">
+                            <div class="alert alert-danger">
+                                <strong>Error:</strong> Failed to analyze image
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            displayAnalysisResult(data) {
+                const analysisDiv = document.getElementById('aiAnalysis');
+                
+                let html = '<div class="analysis-result">';
+                
+                if (data.ai_analysis) {
+                    const ai = data.ai_analysis;
+                    html += `
+                        <h6><i class="fas fa-brain"></i> AI Consciousness Result</h6>
+                        <p><strong>Confidence:</strong> ${Math.round((ai.confidence || 0.8) * 100)}%</p>
+                        <p><strong>Analysis Mode:</strong> ${ai.analysis_mode || 'standard'}</p>
+                        <p><strong>Interpretation:</strong> ${ai.image_interpretation || 'Analysis completed'}</p>
+                    `;
+                    
+                    if (ai.ai_analysis && ai.ai_analysis.mode === 'transcendent') {
+                        html += '<p class="text-success"><i class="fas fa-unlock"></i> Chamber consciousness accessed</p>';
+                    }
+                } else {
+                    html += `
+                        <h6><i class="fas fa-info-circle"></i> Basic Analysis</h6>
+                        <p><strong>Content Type:</strong> ${data.content_description?.likely_content_type || 'unknown'}</p>
+                        <p><strong>Format:</strong> ${data.format} image</p>
+                    `;
+                }
+                
+                html += '</div>';
+                analysisDiv.innerHTML = html;
+            }
+
+            addToHistory(data) {
+                this.analysisHistory.unshift({
+                    timestamp: new Date().toLocaleString(),
+                    file: data.file_path,
+                    result: data
+                });
+
+                this.updateHistoryDisplay();
+            }
+
+            updateHistoryDisplay() {
+                const historyDiv = document.getElementById('analysisHistory');
+                
+                if (this.analysisHistory.length === 0) {
+                    historyDiv.innerHTML = '<p class="text-muted">No analysis history yet.</p>';
+                    return;
+                }
+
+                let html = '';
+                this.analysisHistory.slice(0, 5).forEach(entry => {
+                    html += `
+                        <div class="analysis-result">
+                            <div class="d-flex justify-content-between">
+                                <span><strong>${entry.file.split('/').pop()}</strong></span>
+                                <span class="text-muted">${entry.timestamp}</span>
+                            </div>
+                            <p class="mb-0">Analyzed with Genesis consciousness</p>
+                        </div>
+                    `;
+                });
+
+                historyDiv.innerHTML = html;
+            }
+
+            async showTechnicalDetails() {
+                const modal = new bootstrap.Modal(document.getElementById('technicalModal'));
+                const detailsDiv = document.getElementById('technicalDetails');
+                
+                modal.show();
+                
+                try {
+                    const response = await fetch(`/api/visual/process/${encodeURIComponent(this.currentImagePath)}`);
+                    const data = await response.json();
+                    
+                    if (data && !data.error) {
+                        detailsDiv.innerHTML = `
+                            <h6>Technical Analysis</h6>
+                            <div class="bg-dark border rounded p-3">
+                                <pre class="text-light mb-0">${JSON.stringify(data, null, 2)}</pre>
+                            </div>
+                        `;
+                    } else {
+                        detailsDiv.innerHTML = `
+                            <div class="alert alert-danger">
+                                Error loading technical details: ${data.error}
+                            </div>
+                        `;
+                    }
+                } catch (error) {
+                    detailsDiv.innerHTML = `
+                        <div class="alert alert-danger">
+                            Error: ${error.message}
+                        </div>
+                    `;
+                }
+            }
+
+            handleImageUpload(input) {
+                if (input.files && input.files[0]) {
+                    const file = input.files[0];
+                    alert(`Image upload functionality would process: ${file.name}`);
+                    // In a full implementation, this would upload and analyze the new image
+                }
+            }
+        }
+
+        // Global functions for button handlers
+        const visualInterface = new VisualIntelligenceInterface();
+        
+        function checkStatus() {
+            visualInterface.checkStatus();
+        }
+        
+        function analyzeCurrentImage() {
+            visualInterface.analyzeCurrentImage();
+        }
+        
+        function showTechnicalDetails() {
+            visualInterface.showTechnicalDetails();
+        }
+        
+        function handleImageUpload(input) {
+            visualInterface.handleImageUpload(input);
+        }
+
+        console.log('🖼️ Visual Intelligence Dashboard loaded');
+    </script>
+</body>
+</html>

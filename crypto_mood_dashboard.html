@@ -1,0 +1,255 @@
+{% extends "base.html" %}
+
+{% block title %}Crypto Market Mood - Genesis Storm{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gradient">
+            <i class="fas fa-chart-line me-2"></i>Crypto Market Mood Intelligence
+        </h1>
+        <div class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
+            <i class="fas fa-sync-alt fa-sm text-white-50"></i> Live Data
+        </div>
+    </div>
+
+    <!-- Market Overview Alert -->
+    <div class="alert alert-info alert-modern mb-4">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h5 class="alert-heading mb-1">
+                    <i class="fas fa-brain me-2"></i>Genesis AI Market Analysis
+                </h5>
+                <p class="mb-0">Real-time cryptocurrency market sentiment analysis powered by Genesis Storm intelligence algorithms. Data updates every 60 seconds.</p>
+            </div>
+            <div class="col-md-4 text-end">
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-outline-primary btn-sm" onclick="refreshMoodData()">
+                        <i class="fas fa-refresh"></i> Refresh
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" onclick="toggleAutoRefresh()">
+                        <i class="fas fa-play" id="autoRefreshIcon"></i> Auto
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Crypto Market Mood Widget -->
+    {% include 'crypto_mood_widget.html' %}
+
+    <!-- Additional Analysis Section -->
+    <div class="row mt-4">
+        <div class="col-lg-6 mb-4">
+            <div class="card crypto-mood-card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-chart-area"></i> Market Trends
+                    </h5>
+                    <div class="trend-chart" id="trendChart">
+                        <canvas id="moodTrendCanvas" width="400" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6 mb-4">
+            <div class="card crypto-mood-card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-lightbulb"></i> AI Insights
+                    </h5>
+                    <div class="ai-insights" id="aiInsights">
+                        <div class="insight-item">
+                            <div class="insight-icon">🧠</div>
+                            <div class="insight-text">
+                                <strong>Genesis Analysis:</strong> Monitoring market psychology for optimal entry points...
+                            </div>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-icon">📊</div>
+                            <div class="insight-text">
+                                <strong>Sentiment Score:</strong> Real-time Fear & Greed Index correlation analysis
+                            </div>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-icon">🎯</div>
+                            <div class="insight-text">
+                                <strong>Trading Signal:</strong> AI-powered buy/sell recommendations based on market mood
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Sources Information -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card crypto-mood-card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-info-circle"></i> Data Sources & Methodology
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-thermometer-half me-2"></i>Fear & Greed Index</h6>
+                            <p class="small text-muted">Alternative.me API providing market sentiment analysis based on volatility, volume, social media, and market momentum.</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-coins me-2"></i>Market Data</h6>
+                            <p class="small text-muted">CoinGecko API delivering real-time cryptocurrency prices, market caps, and 24-hour change percentages.</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-brain me-2"></i>Genesis AI</h6>
+                            <p class="small text-muted">Proprietary Genesis Storm algorithms combining multiple indicators for comprehensive market mood analysis.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.alert-modern {
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg, rgba(13, 110, 253, 0.1), rgba(111, 66, 193, 0.1));
+    border-left: 4px solid var(--genesis-primary);
+}
+
+.insight-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.insight-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.insight-icon {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+    min-width: 40px;
+}
+
+.insight-text {
+    flex: 1;
+    font-size: 0.9rem;
+}
+
+#moodTrendCanvas {
+    width: 100% !important;
+    height: 200px !important;
+}
+
+.trend-chart {
+    position: relative;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+}
+</style>
+
+<script>
+let autoRefreshEnabled = true;
+let refreshInterval;
+
+document.addEventListener('DOMContentLoaded', function() {
+    initializeCryptoMoodDashboard();
+});
+
+function initializeCryptoMoodDashboard() {
+    // Start auto-refresh
+    startAutoRefresh();
+    
+    // Initialize trend chart placeholder
+    initializeTrendChart();
+}
+
+function startAutoRefresh() {
+    if (refreshInterval) clearInterval(refreshInterval);
+    
+    refreshInterval = setInterval(() => {
+        if (autoRefreshEnabled) {
+            refreshMoodData();
+        }
+    }, 60000); // Refresh every minute
+}
+
+function refreshMoodData() {
+    // This will trigger the existing CryptoMoodWidget update
+    if (window.CryptoMoodWidget) {
+        window.CryptoMoodWidget.updateMoodData();
+    }
+    
+    // Show visual feedback
+    const refreshBtn = document.querySelector('[onclick="refreshMoodData()"]');
+    if (refreshBtn) {
+        refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Updating...';
+        setTimeout(() => {
+            refreshBtn.innerHTML = '<i class="fas fa-refresh"></i> Refresh';
+        }, 2000);
+    }
+}
+
+function toggleAutoRefresh() {
+    autoRefreshEnabled = !autoRefreshEnabled;
+    const icon = document.getElementById('autoRefreshIcon');
+    
+    if (autoRefreshEnabled) {
+        icon.className = 'fas fa-pause';
+        startAutoRefresh();
+    } else {
+        icon.className = 'fas fa-play';
+        if (refreshInterval) clearInterval(refreshInterval);
+    }
+}
+
+function initializeTrendChart() {
+    const canvas = document.getElementById('moodTrendCanvas');
+    if (!canvas) return;
+    
+    const ctx = canvas.getContext('2d');
+    const width = canvas.width;
+    const height = canvas.height;
+    
+    // Draw placeholder trend line
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.5)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    
+    // Generate sample trend data
+    const points = 20;
+    for (let i = 0; i < points; i++) {
+        const x = (i / (points - 1)) * width;
+        const y = height/2 + Math.sin(i * 0.3) * 30 + Math.random() * 20 - 10;
+        
+        if (i === 0) {
+            ctx.moveTo(x, y);
+        } else {
+            ctx.lineTo(x, y);
+        }
+    }
+    
+    ctx.stroke();
+    
+    // Add text overlay
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+    ctx.font = '14px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText('Market Mood Trend (Live Chart Coming Soon)', width/2, height/2);
+}
+</script>
+{% endblock %}
